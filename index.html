@@ -3,6 +3,8 @@
 <title>새해 소원 나무와 양 목장</title>
 <meta name="claude:search" content="새해 인사를 모으는 참여형 페이지. 눈 덮인 소원 나무에 복주머니를 달거나, 편지를 품은 양을 눈밭에 보낸다. 보낸 사람이 편지가 열리는 달을 고르고 약속 쿠폰을 붙일 수 있으며, 주인은 답장하고 소원을 응원받는다. 해돋이 설경의 롤링페이퍼이자 타임캡슐.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="img/icon-192.png"><link rel="icon" href="img/icon-192.png"><meta name="theme-color" content="#b01f2e">
+<link rel="alternate" hreflang="ko" href="https://yky1234x.github.io/sowon/"><link rel="alternate" hreflang="en" href="https://yky1234x.github.io/sowon/en/">
 <meta property="og:type" content="website"><meta property="og:title" content="새해 소원 나무와 양 목장">
 <meta property="og:description" content="2027 정미년 붉은 양의 해, 행복하고 건강하소서. 복주머니를 달거나 양에게 편지를 맡겨 주세요.">
 <meta property="og:image" content="https://yky1234x.github.io/sowon/og.jpg?v=3"><meta name="twitter:card" content="summary_large_image">
@@ -24,7 +26,7 @@ small{font-size:14px;color:var(--soft);line-height:1.5;display:block}
 
 </style></head><body>
 <style>
-#luck{background:var(--red);color:#fff6e6;font:700 clamp(21px,3.4vw,30px)/1.35 var(--h);text-align:center;padding:14px 16px}#luck span{display:inline-block}
+#luck{background:var(--red);color:#fff6e6;font:700 clamp(21px,3.4vw,30px)/1.35 var(--h);text-align:center;padding:14px 16px}#luck span{display:inline-block}#lang{display:block;width:max-content;margin:4px auto 0;font:700 15px/1 "Gowun Dodum",sans-serif;color:#fff6e6;padding:9px 14px;border:1.5px solid #fff6e699;border-radius:999px;text-decoration:none}@media(min-width:700px){#luck{position:relative}#lang{position:absolute;right:16px;top:50%;margin:0;transform:translateY(-50%)}}
 #trial{background:var(--ink);color:#fff;padding:8px 16px;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}#trial select{width:auto;padding:4px 8px;font-size:16px;min-height:44px}
 main{display:grid}
 #stage{position:relative;aspect-ratio:1280/1547;overflow:hidden;container-type:inline-size;background:#e7a7a0 url(img/scene.jpg) center/100% 100%;user-select:none}
@@ -39,9 +41,11 @@ main{display:grid}
 .sheep .m{left:71%;top:40%;right:auto;bottom:auto;width:19%;rotate:8deg}
 .l1{clip-path:polygon(0 66%,11.2% 66%,11.2% 100%,0 100%);transform-origin:6% 60.9%}.l2{clip-path:polygon(15% 73%,25.4% 73%,25.4% 100%,15% 100%);transform-origin:20% 56.9%}
 .l3{clip-path:polygon(58% 77%,65.6% 77%,65.6% 100%,58% 100%);transform-origin:62% 69.6%}.l4{clip-path:polygon(65.8% 76%,75% 76%,75% 100%,65.8% 100%);transform-origin:68% 65.2%}
-#say{position:absolute;left:0;top:0;width:max-content;max-width:min(68%,340px);background:var(--card);border-radius:18px;padding:12px 16px;box-shadow:0 6px 20px #5a203045;z-index:3000;font-size:16px;line-height:1.5}#say b{color:var(--red);font-family:var(--h)}#say p{white-space:pre-wrap;max-height:36cqw;overflow:auto}#say::after{content:"";position:absolute;left:var(--ax,50%);bottom:-7px;width:16px;height:16px;margin-left:-8px;background:var(--card);rotate:45deg}#say.under::after{bottom:auto;top:-7px}#hill{position:absolute;inset:0;z-index:10;pointer-events:none;background:url(img/scene.jpg) center/100% 100%;clip-path:polygon(0.00% 59.41%,7.81% 58.56%,15.62% 57.40%,24.22% 55.59%,31.25% 53.39%,37.50% 51.71%,42.19% 50.81%,53.91% 50.42%,62.50% 52.49%,70.31% 54.49%,76.56% 55.98%,85.94% 57.72%,93.75% 59.08%,100.00% 60.25%,100% 100%,0 100%)}#snow{position:absolute;inset:0;width:100%;height:100%;z-index:2800;pointer-events:none}.baa{position:absolute;z-index:2700;translate:-50% -100%;font:700 16px var(--h);color:#7a2738;text-shadow:0 0 4px #fff,0 0 8px #fff;pointer-events:none;animation:baa 1.9s ease-out forwards}@keyframes baa{0%{opacity:0;transform:translateY(8px)}18%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}#prints{z-index:11;position:absolute;left:0;bottom:0;width:100%;height:49.58%;pointer-events:none}#mv{right:12px;top:12px;z-index:2900}#stage #mv{padding:6px 14px;min-height:44px;border-radius:999px;background:#fffaf7d9;font-size:15px}
+#say{position:absolute;left:0;top:0;width:max-content;max-width:min(68%,340px);background:var(--card);border-radius:18px;padding:12px 16px;box-shadow:0 6px 20px #5a203045;z-index:3000;font-size:16px;line-height:1.5}#say .sg{text-align:right;font-weight:700;margin-top:6px}#say b{color:var(--red);font-family:var(--h)}#say p{white-space:pre-wrap;max-height:44cqw;overflow:auto}#say::after{content:"";position:absolute;left:var(--ax,50%);bottom:-7px;width:16px;height:16px;margin-left:-8px;background:var(--card);rotate:45deg}#say.under::after{bottom:auto;top:-7px}#hill{position:absolute;inset:0;z-index:10;pointer-events:none;background:url(img/scene.jpg) center/100% 100%;clip-path:polygon(0.00% 59.41%,7.81% 58.56%,15.62% 57.40%,24.22% 55.59%,31.25% 53.39%,37.50% 51.71%,42.19% 50.81%,53.91% 50.42%,62.50% 52.49%,70.31% 54.49%,76.56% 55.98%,85.94% 57.72%,93.75% 59.08%,100.00% 60.25%,100% 100%,0 100%)}#snow{position:absolute;inset:0;width:100%;height:100%;z-index:2800;pointer-events:none}.baa{position:absolute;z-index:2700;translate:-50% -100%;font:700 16px var(--h);color:#7a2738;text-shadow:0 0 4px #fff,0 0 8px #fff;pointer-events:none;animation:baa 1.9s ease-out forwards}@keyframes baa{0%{opacity:0;transform:translateY(8px)}18%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}#prints{z-index:11;position:absolute;left:0;bottom:0;width:100%;height:49.58%;pointer-events:none}#mv{right:12px;top:12px;z-index:2900}#stage #mv{padding:6px 14px;min-height:44px;border-radius:999px;background:#fffaf7d9;font-size:15px}
 #stage #say button{position:static;min-height:44px;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;margin-top:8px}
-#act{display:grid;grid-template-columns:1fr 1fr;gap:10px}#act button{background:var(--red);border-color:var(--red);color:#fff;font-weight:700;font-size:18px;min-height:60px;gap:8px;padding:6px 10px}#act button+button{background:#fffaf7;color:var(--red)}#act img{height:44px;width:auto}
+#act{display:grid;grid-template-columns:1fr 1fr;gap:10px}#act button{background:var(--red);border-color:var(--red);color:#fff;font-weight:700;font-size:18px;min-height:60px;gap:8px;padding:6px 10px}#act #as{background:#fffaf7;color:var(--red)}#act img{height:44px;width:auto}
+.sns{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.sns>*{border:0;border-radius:14px;min-height:54px;font-weight:700;font-size:17px;color:#fff;background:var(--ink)}.sns .kk{background:#fee500;color:#2a1a1a}.sns .bd{background:#0b8f3c}.sns .nv{background:#027a37}.sns .sm{background:#2f6db3}.sns .wa{background:#0b7a5b}.sns .fb{background:#1b62c9}.sns .tg{background:#1a7aa8}.sns .xx{background:#1d1d1f}.sns .cp2,.sns .qr{background:#fffaf7;color:var(--ink);border:1.5px solid var(--ink)}#top h2{margin-bottom:10px}#act button{word-break:keep-all}
+.box{background:var(--card);border-radius:22px;padding:20px 18px}#cnt{text-align:right}
 #how{margin:0 0 22px;padding:14px 16px 14px 36px;background:var(--card);border-radius:18px;display:grid;gap:4px}#how b{color:var(--red)}
 @media(max-width:899px){#stage{width:min(100%,calc(66vh*.827));margin:auto}#act{position:fixed;left:0;right:0;bottom:0;z-index:4000;padding:10px 16px max(10px,env(safe-area-inset-bottom));background:#fdeee9f2;box-shadow:0 -4px 16px #5a203030}body{padding-bottom:84px}}
 #side{padding:22px 16px 40px;display:grid;gap:26px;align-content:start}
@@ -51,32 +55,29 @@ main{display:grid}
 #goals{list-style:none;margin:0;padding:0;display:grid;gap:8px}#goals li{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:16px;padding:8px 8px 8px 16px}#goals span{flex:1}#goals .d span{text-decoration:line-through;opacity:.65}#goals button{flex:none;font-size:15px;min-height:44px}
 #months{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}#months div{background:var(--card);border-radius:12px;padding:6px 2px;text-align:center;font-size:14px;line-height:1.35}#months b{display:block;font-size:19px}#months .o{background:#ffd9a8}
 .note{background:var(--card);border-radius:18px;padding:14px 16px;margin-top:10px;display:grid;gap:8px}.note p{white-space:pre-wrap}.note button{font-size:15px;min-height:44px;padding:8px 14px}.row{display:flex;gap:8px;flex-wrap:wrap}.cp{background:#ffe9c9;border-radius:12px;padding:8px 12px}.used{opacity:.6;text-decoration:line-through}
-dialog{border:0;border-radius:26px;padding:22px;width:min(480px,calc(100vw - 24px));max-height:92vh;background:var(--card);color:var(--ink)}dialog::backdrop{background:#3b1a28aa}
+#dw{width:min(620px,calc(100vw - 24px))}#act #open{grid-column:1/-1;font-size:21px;min-height:62px;background:var(--red);color:#fff}dialog{border:0;border-radius:26px;padding:22px;width:min(480px,calc(100vw - 24px));max-height:92vh;background:var(--card);color:var(--ink)}dialog::backdrop{background:#3b1a28aa}
 .car span{flex-direction:column;gap:6px;padding:14px}.car img{height:84px;width:auto}.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.chips button{font-size:15px;min-height:44px;padding:6px 14px}
 #toast{position:fixed;left:50%;top:84px;translate:-50% 0;background:var(--ink);color:#fff;padding:12px 20px;border-radius:18px;width:max-content;max-width:calc(100vw - 32px);opacity:0;transition:opacity .2s;pointer-events:none;z-index:9999}#toast.on{opacity:1}
 </style>
-<p id="luck">2027 정미년 붉은 양의 해, <span>행복하고 건강하소서</span></p>
+<p id="luck">2027 정미년 붉은 양의 해, <span>행복하고 건강하소서</span><a id="lang" href="en/" lang="en">English</a></p>
 <div id="trial" hidden><label for="tm">시험판 (이 기기에만 저장)</label><select id="tm"></select></div>
 <main>
 <div id="stage"><div id="hill"></div><canvas id="prints" width="1280" height="767" aria-hidden="true"></canvas><div id="things"></div><div id="say" role="status" hidden></div><canvas id="snow" aria-hidden="true"></canvas><button id="mv" type="button"></button></div>
 <div id="side">
-<div id="act"><button type="button" id="ap"><img src="img/p0.png" alt="">복주머니 달기</button><button type="button" id="as"><img src="img/sheep.png" alt="">양 보내기</button></div>
-<form id="home" hidden>
-<h1>새해 소원 나무와 양 목장</h1><p style="margin:10px 0 20px">친구들은 나무에 복주머니를 달거나 양에게 편지를 맡겨요. 편지는 고른 달에 하나씩 열려 일 년 내내 도착합니다.</p>
-<ol id="how"><li><b>처음이라면</b> 아래에 이름을 적고 내 나무와 목장을 만들어요.</li><li><b>복주머니 달기</b>나 <b>양 보내기</b>를 눌러 새해 편지를 써요.</li><li>링크를 친구에게 보내면 친구도 같은 버튼으로 참여해요.</li><li>눈밭의 <b>붉은 양</b>을 찾아 눌러 보세요. 새해 덕담이 기다려요.</li></ol>
-<label class="f"><span>이름 또는 별명</span><input id="title" maxlength="16" required autocomplete="off" placeholder="예: 상석"></label>
-<fieldset><legend>응원받고 싶은 새해 소원 (선택, 모두에게 보여요)</legend><div style="display:grid;gap:8px"><input id="g0" maxlength="40" aria-label="소원 1" placeholder="예: 매일 30분 걷기"><input id="g1" maxlength="40" aria-label="소원 2"><input id="g2" maxlength="40" aria-label="소원 3"></div></fieldset>
-<button class="go" id="makeb">내 나무와 목장 만들기</button><small style="margin-top:10px">그림에 보이는 복주머니와 양은 예시예요.</small>
-<div class="sec" id="minebox" style="margin-top:24px" hidden><h2>이 기기에서 만든 곳</h2><div id="mine"></div></div></form>
+<div id="act"><button class="go" id="open" type="button">내 나무 만들기</button><button type="button" id="ap"><img src="img/p0.png" alt="">복주머니 달기</button><button type="button" id="as"><img src="img/sheep.png" alt="">양 보내기</button></div>
+<section id="top"><h2 id="sh"></h2><div class="sns" id="sns"></div></section>
+<div id="home" hidden>
+<h1>새해 소원 나무와 양 목장</h1><p style="margin:10px 0 20px">내 나무를 만들어 링크를 보내면, 친구들이 새해 편지를 걸어 줘요.</p>
+<small>지금 보이는 것은 예시예요. 붉은 양을 눌러 새해 덕담도 받아 보세요.</small>
+<div class="sec" id="minebox" style="margin-top:24px" hidden><h2>이 기기에서 만든 곳</h2><div id="mine"></div></div></div>
 <div id="garden" hidden style="display:grid;gap:26px">
 <div><h1 id="gt"></h1><p id="gs" style="margin-top:8px"></p></div>
 <p id="closed" hidden>지금은 편지를 받지 않고 있어요.</p>
-<section class="sec" id="share"><h2>친구 초대하기</h2><div class="two"><button id="shareb">공유하기</button><button id="copy">초대 링크 복사</button><a class="btn" id="tg" target="_blank" rel="noopener">텔레그램</a><a class="btn" id="fb" target="_blank" rel="noopener">페이스북</a><a class="btn" id="x" target="_blank" rel="noopener">X</a><button id="card">QR 초대 카드</button></div></section>
 <section class="sec" id="gbox"><h2>함께 응원할 소원</h2><ul id="goals"></ul></section>
 <section class="sec"><h2>달마다 열리는 편지</h2><div id="months"></div></section>
 <section class="sec" id="sentbox" hidden><h2>내가 보낸 편지</h2><div id="sent"></div></section>
-<section class="sec" id="owner" hidden><h2>주인 편지함</h2><p id="obs"></p><div id="box"></div>
-<div class="two" style="margin-top:16px"><button id="recv"></button><a class="btn" id="cal" target="_blank" rel="noopener">매달 1일 알림</a></div>
+<section class="sec" id="owner" hidden><h2>내 편지함</h2><div class="box" id="nbox" style="margin-bottom:14px"><p style="margin-bottom:10px"><b>편지가 열리는 달 1일 아침에 알려 드려요.</b></p><button id="push" class="go" type="button"></button><small id="ptip" style="margin-top:10px" hidden></small></div><p id="obs"></p><div id="box"></div>
+<div class="two" style="margin-top:16px"><button id="recv"></button><a class="btn" id="cal" target="_blank" rel="noopener">구글 캘린더에 넣기</a></div>
 <p style="margin-top:10px"><button id="ck" style="width:100%">내 열쇠 링크 복사</button></p><small style="margin-top:8px">열쇠 링크가 있어야 편지를 읽을 수 있고, 잃어버리면 되찾을 수 없어요. 나에게만 보관하고 친구에게는 초대 링크를 보내세요.</small></section>
 <button id="own">나도 만들기</button></div>
 </div></main>
@@ -84,16 +85,22 @@ dialog{border:0;border-radius:26px;padding:22px;width:min(480px,calc(100vw - 24p
 <dialog id="dw" aria-labelledby="dt"><form id="wf"><h2 id="dt"></h2>
 <div data-s="0"><fieldset><legend>누구에게 맡길까요?</legend><div class="two car"><label class="pick"><input type="radio" name="k" id="k-p" value="pouch" checked><span><img src="img/p0.png" alt="">나무에 다는 복주머니</span></label><label class="pick"><input type="radio" name="k" id="k-s" value="sheep"><span><img src="img/sheep.png" alt="" style="height:auto;width:112px">눈밭을 걷는 양</span></label></div></fieldset>
 <fieldset><legend>언제 열리면 좋을까요?</legend><div class="mg" id="mg"></div></fieldset></div>
-<div data-s="1" hidden><p style="font-weight:700;margin-bottom:6px">첫마디가 어렵다면 골라 보세요</p><div class="chips" id="chips"></div><label class="f"><span>새해 편지</span><textarea id="body" rows="6" maxlength="300"></textarea></label></div>
-<div data-s="2" hidden><label class="f"><span>약속 하나 붙이기 (선택)</span><input id="promise" maxlength="30" autocomplete="off" placeholder="예: 커피 한 잔 사기"></label><div class="chips" id="pchips"></div>
-<label class="f"><span>보내는 이름 (선택)</span><input id="sender" maxlength="20" autocomplete="off" placeholder="비우면 익명으로 전해져요"></label>
+<div data-s="1" hidden><p style="font-weight:700;margin-bottom:6px">첫마디가 어렵다면 골라 보세요</p><div class="chips" id="chips"></div><label class="f" style="margin-bottom:6px"><span>새해 편지</span><textarea id="body" rows="11" maxlength="2000" placeholder="짧은 덕담도, 긴 편지도 좋아요. 천천히 적어 보세요."></textarea></label><small id="cnt" style="margin-bottom:14px"></small></div>
+<div data-s="2" hidden><label class="f"><span>약속 하나 붙이기 (선택)</span><input id="promise" maxlength="50" autocomplete="off" placeholder="예: 커피 한 잔 사기"></label><div class="chips" id="pchips"></div>
+<label class="f"><span>보내는 이름 (선택)</span><input id="sender" maxlength="24" autocomplete="off" placeholder="비우면 익명으로 전해져요"></label>
 <small style="margin-bottom:14px">열리는 달과 약속이 있는지는 모두에게 보이고, 편지는 그 달부터 주인만 읽어요. 관리를 위해 운영자가 내용을 확인할 수 있으니 연락처나 주민등록번호는 적지 마세요.</small></div>
 <div class="two"><button type="button" id="back"></button><button class="go" id="next" style="min-height:48px"></button></div></form></dialog>
+<dialog id="dm" aria-labelledby="mt"><form id="mf"><h2 id="mt">내 나무 만들기</h2>
+<label class="f" id="tl"><span>내 이름</span><input id="title" maxlength="20" required autocomplete="off" placeholder="예: 상석"></label>
+<label class="f"><span>붉은 양이 친구들에게 전할 덕담</span><textarea id="bless" rows="5" maxlength="800"></textarea></label>
+<label class="f"><span>보내는 사람</span><input id="signer" maxlength="24" autocomplete="off" placeholder="비우면 내 이름으로 나와요"></label>
+<div class="two"><button type="button" id="mx">닫기</button><button class="go" id="makeb" style="min-height:48px"></button></div></form></dialog>
 <dialog id="dc" aria-label="QR 초대 카드"><img id="ci" alt="QR 초대 카드" style="width:100%;border-radius:14px;display:block"><small style="margin:10px 0">그림을 길게 누르거나 저장 버튼으로 받아 인스타그램, 단체방, 인쇄물에 쓰세요.</small><div class="two"><a class="btn" id="cd" download="sowon-card.jpg">저장</a><button id="cx">닫기</button></div></dialog>
 <div id="toast" role="status"></div>
 <script src="config.js"></script><script src="qrcode.js"></script>
 <script>
 {
+const SWP='sw.js',SWS='./';
 const $=i=>document.getElementById(i),C=window.SOWON||{},LIVE=!!(C.url&&C.key);
 const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
 const ERR={closed:'지금은 편지를 받지 않아요.',full:'자리가 가득 찼어요.',busy:'잠시 사람이 몰렸어요. 1분 뒤에 다시 해 주세요.',past:'이미 지난 달이에요. 다른 달을 골라 주세요.',not_owner:'열쇠가 맞지 않아요. 열쇠 링크로 다시 들어와 주세요.',not_found:'없는 곳이에요. 링크를 확인해 주세요.'};
@@ -110,8 +117,9 @@ const isOpen=m=>opens(g.year,m)<=now(),past=(y,m)=>(m==12?opens(y+1,1):opens(y,m
 const rid=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>b.toString(16).padStart(2,'0')).join('');
 const L={db:()=>ls('wish-db')||{},
  u(id,key,f){const d=L.db(),x=d[id]||E('not_found');if(key!==null&&x.key!==key)E('not_owner');const r=f(x);ls('wish-db',d);return r},
+ start(a){const r=L.create({p_title:a.p_title,p_goals:[]}),d=L.db();d[r.id].b=a.p_blessing;d[r.id].s=a.p_signer;ls('wish-db',d);return r},bless:a=>L.u(a.p_id,a.p_key,x=>{x.b=a.p_blessing;x.s=a.p_signer}),
  create(a){const d=L.db(),id=rid(),key=rid(),k=new Date(+now()+324e5);d[id]={id,key,title:a.p_title,year:k.getUTCFullYear()+(k.getUTCMonth()==11?1:0),receiving:true,goals:a.p_goals.filter(Boolean).map(t=>({t,d:false,c:0})),notes:[]};ls('wish-db',d);return{id,key}},
- get(a){const x=L.db()[a.p_id];return x?{id:x.id,title:x.title,year:x.year,receiving:x.receiving,goals:x.goals,items:x.notes.map(n=>({id:n.id,k:n.k,m:n.m,p:!!n.promise}))}:null},
+ get(a){const x=L.db()[a.p_id];return x?{id:x.id,title:x.title,year:x.year,receiving:x.receiving,b:x.b,s:x.s,goals:x.goals,items:x.notes.map(n=>({id:n.id,k:n.k,m:n.m,p:!!n.promise}))}:null},
  add:a=>L.u(a.p_id,null,x=>{if(!x.receiving)E('closed');if(past(x.year,a.p_month))E('past');const n={id:rid(),r:rid(),k:a.p_carrier,m:a.p_month,sender:a.p_sender,body:a.p_body,promise:a.p_promise,used:false,reply:''};x.notes.push(n);return{id:n.id,receipt:n.r}}),
  read:a=>L.u(a.p_id,a.p_key,x=>x.notes.filter(n=>opens(x.year,n.m)<=now()).reverse().sort((p,q)=>q.m-p.m)),
  receive:a=>L.u(a.p_id,a.p_key,x=>x.receiving=a.p_on),remove:a=>L.u(a.p_id,a.p_key,x=>{x.notes=x.notes.filter(n=>n.id!=a.p_note)}),
@@ -180,15 +188,17 @@ const RED={id:'red',k:'sheep',red:1},LUCK=[
 '애쓴 만큼 돌아오고, 나눈 만큼 채워지는 새해 되소서.',
 '곁에 있는 사람들과 웃을 일이 많은 한 해 되소서.',
 '눈밭에 찍힌 발자국처럼, 걸어온 길이 모두 의미 있었음을 기억하소서.'];let lk=0;
-function bless(b){if(held==b)return hush();hush();held=b;baa(herd.get('red'));const p=el('p'),s=$('say'),show=()=>{p.textContent=LUCK[lk++%LUCK.length];follow()};
- s.replaceChildren(el('b',{textContent:'유상석이 전하는 새해 덕담'}),p,el('div',{className:'row'},el('button',{textContent:'덕담 하나 더',onclick:show}),el('button',{textContent:'닫기',onclick:hush})));s.hidden=false;show()}
+function bless(b){if(held==b)return hush();hush();held=b;baa(herd.get('red'));const s=$('say'),own=g&&g.b;
+ if(own){const bt=[el('button',{textContent:'닫기',onclick:hush})];if(key)bt.unshift(el('button',{textContent:'덕담 고치기',onclick:()=>make(1)}));s.replaceChildren(el('b',{textContent:'새해 덕담'}),el('p',{textContent:g.b}),el('p',{className:'sg',textContent:`${g.s||g.title} 드림`}),el('div',{className:'row'},...bt));s.hidden=false;return follow()}
+ const p=el('p'),show=()=>{p.textContent=LUCK[lk++%LUCK.length];follow()},bt=[el('button',{textContent:'덕담 하나 더',onclick:show}),el('button',{textContent:'닫기',onclick:hush})];if(key)bt.unshift(el('button',{textContent:'내 덕담 쓰기',onclick:()=>make(1)}));
+ s.replaceChildren(el('b',{textContent:'새해 덕담'}),p,el('p',{className:'sg',textContent:'아이디어컨설턴트 유상석 드림'}),el('div',{className:'row'},...bt));s.hidden=false;show()}
 function scene(items,fresh){
  const P=items.filter(i=>i.k=='pouch').slice(-SL.length),H=items.filter(i=>i.k=='sheep').slice(-MAXS),T=$('things'),old=new Map([...T.children].map(b=>[b.dataset.id,b])),keep=new Set;
  P.forEach((i,n)=>{let b=old.get(i.id);if(!b){b=el('button',{className:'pouch'+(i.id==fresh?' new':'')});b.dataset.id=i.id;b.innerHTML=`<img src="img/p${n%3}.png" alt="">`;b.style.animationDelay=i.id==fresh?'0s':-(n*.7)+'s';T.append(b)}
   b.style.left=(SL[n][0]-45)/12.8+'%';b.style.top=(SL[n][1]-6)/15.47+'%';b.setAttribute('aria-label',`${i.m}월에 열리는 복주머니`);b.onclick=()=>tap(i,b);keep.add(i.id)});
  H.unshift(RED);H.forEach(i=>{let b=old.get(i.id);if(!b){b=el('button',{className:'sheep'});b.dataset.id=i.id;b.innerHTML='<span class="b"><img class="l2" src="img/'+(i.red?'red':'sheep')+'.png" alt=""><img class="l4" src="img/'+(i.red?'red':'sheep')+'.png" alt=""><img class="l1" src="img/'+(i.red?'red':'sheep')+'.png" alt=""><img class="l3" src="img/'+(i.red?'red':'sheep')+'.png" alt=""><span class="t"><img src="img/'+(i.red?'redbody':'body')+'.png" alt="">'+(i.red?env.replace('#fff8ec','#ffd873'):env).replace('class="m"','class="m" style="position:absolute"')+'</span></span>';T.append(b);
    const q={b,leg:['.l1','.l2','.l3','.l4','.t'].map(c=>b.querySelector(c))},[x,y]=i.red?[R(480,760),R(1130,1210)]:spot(q);q.red=i.red;q.x=q.tx=x;q.y=q.ty=y;herd.set(i.id,q);if(i.id==fresh&&!still){q.x=-150;q.y=R(1150,1260);aim(q,85)}else{b.classList.toggle('flip',Math.random()<.4);if(Math.random()<.3)q.wait=R(1,4);else aim(q)}if(!i.red&&i.id!=fresh&&!still&&field()>floor0(H.length))hide(q);if(!i.red&&i.id!=fresh&&still&&field()>MAXF)hide(q);place(q)}
-  b.setAttribute('aria-label',i.red?'유상석의 덕담을 전하는 붉은 양':`${i.m}월에 열리는 편지를 가진 양`);b.onclick=()=>i.red?bless(b):tap(i,b);keep.add(i.id)});
+  b.setAttribute('aria-label',i.red?'새해 덕담을 전하는 붉은 양':`${i.m}월에 열리는 편지를 가진 양`);b.onclick=()=>i.red?bless(b):tap(i,b);keep.add(i.id)});
  for(const[k,b]of old)if(!keep.has(k)){b.remove();herd.delete(k);if(held==b)hush()}}
 let held=null;function hush(){$('say').hidden=true;held=null}
 /* 말풍선은 누른 양이나 복주머니를 따라다닌다 */
@@ -222,20 +232,20 @@ const DEMO=['pouch','pouch','sheep','pouch','pouch','sheep','pouch','pouch','pou
 
 /* 화면 */
 let g=null,key='',notes=null;
-const link=()=>location.origin+location.pathname+'?t='+g.id,url=u=>{if(LIVE)try{history.pushState(null,'',u)}catch{}};
-function home(){$('act').hidden=false;g=null;key='';hush();$('garden').hidden=true;$('garden').style.display='none';$('home').hidden=false;$('things').replaceChildren();herd.clear();marks=[];scene(DEMO);
+const base=()=>location.origin+location.pathname,link=()=>g?base()+'?t='+g.id:base(),url=u=>{if(LIVE)try{history.pushState(null,'',u)}catch{}};
+function bar(h){$('open').hidden=!h;$('ap').hidden=$('as').hidden=h}
+function home(){setTimeout(sns);$('act').hidden=false;bar(true);g=null;key='';hush();$('garden').hidden=true;$('garden').style.display='none';$('home').hidden=false;$('things').replaceChildren();herd.clear();marks=[];scene(DEMO);
  const l=ls('wish-mine')||[];$('minebox').hidden=!l.length;$('mine').replaceChildren(...l.map(o=>el('button',{type:'button',textContent:`${o.title}님의 나무와 목장`,onclick(){url('?t='+o.id);enter(o.id,o.key)}})));scrollTo(0,0)}
-function draw(fresh){scene(g.items,fresh);const p=g.items.filter(i=>i.k=='pouch').length,s=g.items.length-p,hid=Math.max(0,p-SL.length)+Math.max(0,s-MAXS),beh=s>3;
+function draw(fresh){sns();scene(g.items,fresh);const p=g.items.filter(i=>i.k=='pouch').length,s=g.items.length-p,hid=Math.max(0,p-SL.length)+Math.max(0,s-MAXS),beh=s>3;
  $('gt').textContent=`${g.title}님의 소원 나무와 양 목장`;$('gs').textContent=g.items.length?`복주머니 ${p}개, 편지를 품은 양 ${s}마리${hid?`. 그림에는 최근 것부터 보여요.`:`가 모였어요.${beh?' 언덕 너머에도 양이 있어요.':''}`}`:'아직 비어 있어요. 복주머니를 달거나 양을 보내 첫 편지를 남겨 주세요.';
- $('act').hidden=!g.receiving;$('closed').hidden=g.receiving;$('owner').hidden=!key;$('recv').textContent=g.receiving?'편지 그만 받기':'편지 다시 받기';
+ $('act').hidden=!g.receiving;bar(false);$('closed').hidden=g.receiving;$('owner').hidden=!key;pushUI();$('recv').textContent=g.receiving?'편지 그만 받기':'편지 다시 받기';
  $('gbox').hidden=!g.goals.length;const ch=ls('wish-cheer')||{};
  $('goals').replaceChildren(...g.goals.map((w,i)=>{const b=el('button',{type:'button'}),id=g.id+i;
   if(key){b.textContent=w.d?'다시 도전':'이뤘어요';b.onclick=()=>busy(b,async()=>{await api('done',{p_id:g.id,p_key:key,p_pos:i,p_on:!w.d});await load()})}
   else{b.textContent=ch[id]?'응원했어요':'응원하기';b.disabled=!!ch[id];b.onclick=()=>busy(b,async()=>{await api('cheer',{p_id:g.id,p_pos:i});ls('wish-cheer',{...ch,[id]:1});await load();draw()})}
   return el('li',{className:w.d?'d':''},el('span',{textContent:w.t}),el('small',{textContent:`응원 ${w.c}`}),b)}));
  $('months').replaceChildren(...Array.from({length:12},(_,i)=>el('div',{className:isOpen(i+1)?'o':''},`${i+1}월`,el('b',{textContent:g.items.filter(n=>n.m==i+1).length}))));
- const u=encodeURIComponent(link()),m=encodeURIComponent(`${g.title}님의 소원 나무와 양 목장에 새해 편지를 남겨 주세요.`);
- $('tg').href=`https://t.me/share/url?url=${u}&text=${m}`;$('fb').href=`https://www.facebook.com/sharer/sharer.php?u=${u}`;$('x').href=`https://twitter.com/intent/tweet?url=${u}&text=${m}`;
+ const u=encodeURIComponent(link());
  const nx=Array.from({length:12},(_,i)=>i+1).filter(m=>!isOpen(m)),c0=nx[0];$('cal').hidden=!c0;if(c0){const d=`${g.year}${String(c0).padStart(2,'0')}01`;$('cal').href=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('소원 나무 편지 열어 보는 날')}&dates=${d}T090000/${d}T091500&ctz=Asia/Seoul&recur=RRULE:FREQ=MONTHLY;COUNT=${nx.length}&details=${u}`}
  if(key)letters().catch(fail);sent().catch(()=>{})}
 async function load(){const id=g.id,r=await api('get',{p_id:id});if(!r)E('not_found');if(g&&g.id==id&&JSON.stringify(r)!=JSON.stringify(g)){g=r;draw()}}
@@ -246,36 +256,65 @@ let boxs='';async function letters(force){notes=await api('read',{p_id:g.id,p_ke
   const card=el('article',{className:'note'},el('b',{textContent:`${n.m}월, ${n.sender||'익명'}님이 ${n.k=='sheep'?'양 편에':'복주머니에'}`}),el('p',{textContent:n.body}));
   if(n.promise){const u=el('button',{textContent:n.used?'되돌리기':'약속 지켜졌어요',onclick:()=>busy(u,async()=>{await a('use',{p_note:n.id,p_on:!n.used});await letters()})});card.append(el('div',{className:'cp'+(n.used?' used':''),textContent:`약속: ${n.promise}`}));r.append(u)}
   if(n.reply)card.append(el('p',{textContent:`내 답장: ${n.reply}`}));
-  q.onclick=()=>{const t=el('textarea',{maxLength:200,rows:3,value:n.reply});t.setAttribute('aria-label','답장');const s=el('button',{textContent:'답장 보내기',onclick:()=>busy(s,async()=>{if(!t.value.trim())return toast('답장을 적어 주세요.');await a('reply',{p_note:n.id,p_text:t.value.trim()});toast('답장을 보냈어요.');await letters()})});r.replaceWith(t,s);t.focus()};
+  q.onclick=()=>{const t=el('textarea',{maxLength:1500,rows:6,value:n.reply});t.setAttribute('aria-label','답장');const s=el('button',{textContent:'답장 보내기',onclick:()=>busy(s,async()=>{if(!t.value.trim())return toast('답장을 적어 주세요.');await a('reply',{p_note:n.id,p_text:t.value.trim()});toast('답장을 보냈어요.');await letters()})});r.replaceWith(t,s);t.focus()};
   x.onclick=()=>{if(!sure){sure=1;x.textContent='정말 지울까요?';setTimeout(()=>{sure=0;x.textContent='지우기'},4000);return}busy(x,async()=>{await a('remove',{p_note:n.id});await load();await letters()})};
   r.append(q,x);card.append(r);return card}))}
 async function sent(){const l=(ls('wish-sent')||{})[g.id]||[],id=g.id;$('sentbox').hidden=!l.length;if(!l.length)return;const r=await api('replies',{p_receipts:l.slice(-50)});if(!g||g.id!=id)return;
  $('sent').replaceChildren(...r.map(n=>el('div',{className:'note'},el('b',{textContent:`${n.m}월에 열리는 편지`}),el('p',{textContent:n.reply?`답장: ${n.reply}`:'아직 답장이 없어요.'}))))}
-$('home').onsubmit=e=>{e.preventDefault();busy($('makeb'),async()=>{const title=$('title').value.trim();if(!title)return toast('이름을 적어 주세요.');const r=await api('create',{p_title:title,p_goals:['g0','g1','g2'].map(i=>$(i).value.trim())});
- ls('wish-mine',[{...r,title},...(ls('wish-mine')||[])]);e.target.reset();url('?t='+r.id);await enter(r.id,r.key);if(want&&g){write(want);want=''}else toast('만들었어요. 복주머니를 달거나 양을 보내 보세요.')})};
+const DEF='2027년 붉은 양의 해, 행복하고 건강하세요. 찾아와 주셔서 고맙습니다.';let edit=false;
+function make(e){edit=!!e;$('mt').textContent=edit?'붉은 양의 덕담 고치기':'내 나무 만들기';$('makeb').textContent=edit?'저장':'만들기';$('tl').hidden=edit;$('title').required=!edit;$('bless').value=edit?(g.b||DEF):DEF;$('signer').value=edit?(g.s||''):'';hush();$('dm').showModal();(edit?$('bless'):$('title')).focus()}
+$('open').onclick=()=>make();$('mx').onclick=()=>$('dm').close();$('dm').onclose=()=>{if(!g)setTimeout(()=>{if(!g)want=''},3000)};
+$('mf').onsubmit=e=>{e.preventDefault();busy($('makeb'),async()=>{const b=$('bless').value.trim(),n=$('signer').value.trim();
+ if(edit){await api('bless',{p_id:g.id,p_key:key,p_blessing:b,p_signer:n});$('dm').close();await load();return toast('붉은 양이 새 덕담을 전할 거예요.')}
+ const title=$('title').value.trim();if(!title)return toast('이름을 적어 주세요.');const r=await api('start',{p_title:title,p_blessing:b,p_signer:n});
+ ls('wish-mine',[{...r,title},...(ls('wish-mine')||[])]);$('title').value='';$('dm').close();url('?t='+r.id);await enter(r.id,r.key);if(want&&g){write(want);want=''}else toast('만들었어요. 이제 카톡이나 밴드로 친구를 초대하세요.')})};
 
 /* 편지 쓰기 */
 let step=0;const TT=['어떻게 보낼까요?','마음을 적어 주세요','마지막으로'];
 function go(n){step=n;$('dt').textContent=TT[n];document.querySelectorAll('[data-s]').forEach(d=>d.hidden=d.dataset.s!=n);$('back').textContent=n?'이전':'닫기';$('next').textContent=n<2?'다음':'보내기'}
-let want='';function ask(k){if(!g){want=k;$('title').scrollIntoView({block:'center'});$('title').focus({preventScroll:true});return toast('먼저 이름을 적고 만들면 바로 편지를 쓸 수 있어요.')}write(k)}
+let want='';function ask(k){if(!g){want=k;return make()}write(k)}
 $('ap').onclick=()=>ask('pouch');$('as').onclick=()=>ask('sheep');
 function write(k){$(k=='sheep'?'k-s':'k-p').checked=true;let first=1;$('mg').replaceChildren(...Array.from({length:12},(_,i)=>{const m=i+1,p=past(g.year,m),r=el('input',{type:'radio',name:'m',id:'m-'+m,value:m,disabled:p,checked:!p&&!!first});if(!p)first=0;return el('label',{className:'pick'},r,el('span',{textContent:m+'월'}))}));go(0);$('dw').showModal()};
-for(const[t,s]of[['가족에게','늘 곁에 있어 줘서 고마워요. 새해에는 '],['친구에게','올해도 네 덕분에 많이 웃었어. 새해에는 '],['동료에게','함께 일해서 든든했습니다. 새해에는 '],['고객·이웃에게','한 해 동안 믿고 찾아 주셔서 감사합니다. 새해에는 '],['힘든 사람에게','여기까지 온 것만으로도 참 애썼어요. 새해에는 ']])$('chips').append(el('button',{type:'button',textContent:t,onclick(){const b=$('body');if(b.value&&!b.dataset.a)return toast('이미 적은 글이 있어 그대로 두었어요.');b.value=s;b.dataset.a=1;b.focus()}}));
-$('body').oninput=e=>{delete e.target.dataset.a};
+for(const[t,s]of[['가족에게','늘 곁에 있어 줘서 고마워요. 새해에는 '],['친구에게','올해도 네 덕분에 많이 웃었어. 새해에는 '],['동료에게','함께 일해서 든든했습니다. 새해에는 '],['고객·이웃에게','한 해 동안 믿고 찾아 주셔서 감사합니다. 새해에는 '],['힘든 사람에게','여기까지 온 것만으로도 참 애썼어요. 새해에는 ']])$('chips').append(el('button',{type:'button',textContent:t,onclick(){const b=$('body');if(b.value&&!b.dataset.a)return toast('이미 적은 글이 있어 그대로 두었어요.');b.value=s;b.dataset.a=1;cnt();b.focus()}}));
+const cnt=()=>{$('cnt').textContent=`${$('body').value.length.toLocaleString()} / 2,000자`};$('body').oninput=e=>{delete e.target.dataset.a;cnt()};cnt();
 for(const t of['커피 한 잔','밥 한 끼','함께 산책','고민 들어주기','일손 돕기'])$('pchips').append(el('button',{type:'button',textContent:t,onclick(){$('promise').value=t}}));
 $('back').onclick=()=>step?go(step-1):$('dw').close();
 $('wf').onsubmit=e=>{e.preventDefault();if(step==1&&!$('body').value.trim())return toast('편지를 적어 주세요.');if(step<2)return go(step+1);
  busy($('next'),async()=>{const f=new FormData(e.target),r=await api('add',{p_id:g.id,p_carrier:f.get('k'),p_month:+f.get('m'),p_sender:$('sender').value.trim(),p_body:$('body').value.trim(),p_promise:$('promise').value.trim()});
- const s=ls('wish-sent')||{};ls('wish-sent',{...s,[g.id]:[...(s[g.id]||[]),r.receipt]});$('body').value=$('promise').value='';$('dw').close();hush();g=await api('get',{p_id:g.id});$('stage').scrollIntoView({block:'start'});draw(r.id);toast(f.get('k')=='sheep'?'양이 편지를 품고 눈밭으로 들어왔어요.':'복주머니를 나무에 달았어요.')})};
+ const s=ls('wish-sent')||{};ls('wish-sent',{...s,[g.id]:[...(s[g.id]||[]),r.receipt]});$('body').value=$('promise').value='';cnt();$('dw').close();hush();g=await api('get',{p_id:g.id});$('stage').scrollIntoView({block:'start'});draw(r.id);toast(f.get('k')=='sheep'?'양이 편지를 품고 눈밭으로 들어왔어요.':'복주머니를 나무에 달았어요.')})};
 
 /* 공유 */
 const copy=async(s,m)=>{try{await navigator.clipboard.writeText(s);toast(m)}catch{toast('복사가 막혀 있어요. 주소창의 링크를 복사해 주세요.')}};
-$('copy').onclick=()=>copy(link(),'초대 링크를 복사했어요.');$('ck').onclick=()=>copy(link()+'#k-'+key,'열쇠 링크를 복사했어요. 나에게만 보관하세요.');
-$('shareb').onclick=async()=>{const t=`${g.title}님의 소원 나무와 양 목장`;if(navigator.share)try{return await navigator.share({title:t,text:t+'에 새해 편지를 남겨 주세요.',url:link()})}catch(e){if(e.name=='AbortError')return}copy(link(),'초대 링크를 복사했어요. 대화방에 붙여 넣어 주세요.')};
+$('ck').onclick=()=>copy(link()+'#k-'+key,'열쇠 링크를 복사했어요. 나에게만 보관하세요.');
+/* 공유 버튼: 누르면 바로 해당 앱·서비스로 */
+const TX=()=>g?`${g.title}님의 소원 나무와 양 목장`:'새해 소원 나무와 양 목장',MS=()=>g?`${TX()}에 새해 편지를 남겨 주세요.`:'2027 붉은 양의 해, 새해 편지를 주고받는 소원 나무에 놀러 오세요.';
+const MOB=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform)),IOS=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));
+async function kakao(){if(MOB&&navigator.share)try{return await navigator.share({title:TX(),text:MS(),url:link()})}catch(e){if(e.name=='AbortError')return}copy(MS()+'\n'+link(),'링크를 복사했어요. 카카오톡 대화방에 붙여 넣어 주세요.')}
+function sns(){const e=encodeURIComponent,l=link(),u=e(l),t=e(TX()),m=e(MS()),ml=e(MS()+'\n'+l),A=(c,n,h)=>{const a=el('a',{className:'btn '+c,textContent:n,href:h,rel:'noopener'});if(h.startsWith('http'))a.target='_blank';return a},B=(c,n,f)=>el('button',{type:'button',className:c,textContent:n,onclick:f});
+ $('sh').textContent=g?(key?'이제 친구를 초대하세요':'다른 친구도 초대하기'):'이 페이지 알리기';
+ $('sns').replaceChildren(...[/*SNS*/B('kk','카카오톡',kakao),A('bd','네이버 밴드',`https://band.us/plugin/share?body=${ml}&route=${u}`),MOB&&A('sm','문자 보내기',`sms:?&body=${ml}`),A('nv','네이버 블로그·카페',`https://share.naver.com/web/shareView?url=${u}&title=${t}`)/*/SNS*/,A('fb','페이스북',`https://www.facebook.com/sharer/sharer.php?u=${u}`),A('tg','텔레그램',`https://t.me/share/url?url=${u}&text=${m}`),A('xx','X',`https://twitter.com/intent/tweet?url=${u}&text=${m}`),B('cp2','링크 복사',()=>copy(l,'링크를 복사했어요. 대화방에 붙여 넣어 주세요.')),g&&B('qr','QR 초대 카드',ev=>card(ev.currentTarget))].filter(Boolean));
+ const L=$('lang');L.href=L.getAttribute('data-h')+(g?'?t='+g.id:'');$('top').style.order=g?0:9}
+$('lang').setAttribute('data-h',$('lang').getAttribute('href'));
+/* 푸시 알림: 편지가 열리는 달 1일 오전 9시(한국 시간) */
+const LG='ko',FN=()=>C.url.replace(/\/$/,'')+'/functions/v1/wish-push',ask1=async b=>{const r=await fetch(FN(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}),j=await r.json();if(!r.ok)E(j.error);return j};
+const canPush=()=>LIVE&&'serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window,INAPP=/KAKAOTALK|NAVER|BAND|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent);
+const reg=()=>navigator.serviceWorker.register(SWP,{scope:SWS}).then(()=>navigator.serviceWorker.getRegistration(SWS));
+const tip=t=>{$('ptip').hidden=!t;$('ptip').textContent=t};
+async function pushUI(){const b=$('push');$('nbox').hidden=!key||!LIVE;if(!key||!LIVE)return;b.textContent='매달 알림 받기';b.dataset.on='';tip('');if(!canPush())return;try{const w=await navigator.serviceWorker.getRegistration(SWS),s=w&&await w.pushManager.getSubscription(),on=(ls('wish-push')||{})[g.id];if(s&&on&&Notification.permission=='granted'){b.textContent='알림 끄기';b.dataset.on='1';tip('이 기기로 알림을 보내 드려요.')}}catch{}}
+$('push').onclick=()=>busy($('push'),async()=>{const id=g.id,k=key;
+ if(!canPush()){if(INAPP)return tip('카카오톡 같은 앱 안에서는 알림을 켤 수 없어요. 메뉴에서 "다른 브라우저로 열기"를 눌러 크롬이나 사파리로 열어 주세요.');
+  if(IOS){try{history.replaceState(null,'','?t='+id+'#k-'+k)}catch{}return tip('아이폰은 한 번만 준비하면 돼요. 사파리 아래쪽 공유 버튼을 누르고 "홈 화면에 추가"를 고른 뒤, 새로 생긴 붉은 양 아이콘으로 열어 이 버튼을 다시 눌러 주세요.')}return tip('이 브라우저는 알림을 지원하지 않아요. 아래 "구글 캘린더에 넣기"를 써 주세요.')}
+ const w=await reg();
+ if($('push').dataset.on){const s=await w.pushManager.getSubscription();if(s)await api('push_off',{p_id:id,p_key:k,p_endpoint:s.endpoint});ls('wish-push',{...(ls('wish-push')||{}),[id]:0});toast('알림을 껐어요.');return pushUI()}
+ if(await Notification.requestPermission()!='granted')return tip('알림이 막혀 있어요. 주소창 옆 자물쇠나 휴대폰 설정에서 이 사이트의 알림을 허용한 뒤 다시 눌러 주세요.');
+ const vk=(await ask1({action:'key'})).key,raw=Uint8Array.from(atob(vk.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-vk.length%4)%4)),c=>c.charCodeAt(0));await navigator.serviceWorker.ready;
+ const s=(await w.pushManager.getSubscription())||await w.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:raw}),j=s.toJSON();
+ await api('push_on',{p_id:id,p_key:k,p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_lang:LG});ls('wish-push',{...(ls('wish-push')||{}),[id]:1});await pushUI();
+ const h=await ask1({action:'hello',id,key:k,endpoint:j.endpoint});if(h.status<300)toast('알림을 켰어요. 확인용 알림을 하나 보냈어요.');else tip('알림을 켰지만 확인용 알림이 가지 않았어요. 껐다가 다시 켜 주세요.')});
 $('recv').onclick=()=>busy($('recv'),async()=>{await api('receive',{p_id:g.id,p_key:key,p_on:!g.receiving});await load()});
 $('own').onclick=()=>{url(location.pathname);home()};$('cx').onclick=()=>$('dc').close();
 const img=s=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=j;i.src=s});
-$('card').onclick=()=>busy($('card'),async()=>{await document.fonts.load('700 60px "Gowun Batang"').catch(()=>{});const[bg,sh,...p]=await Promise.all(['scene.jpg','sheep.png','p0.png','p1.png','p2.png'].map(n=>img('img/'+n)));
+const card=bt=>busy(bt,async()=>{await document.fonts.load('700 60px "Gowun Batang"').catch(()=>{});const[bg,sh,...p]=await Promise.all(['scene.jpg','sheep.png','p0.png','p1.png','p2.png'].map(n=>img('img/'+n)));
  const c=el('canvas',{width:1080,height:1390}),x=c.getContext('2d'),k=1080/1280;x.fillStyle='#b01f2e';x.fillRect(0,0,1080,90);x.fillStyle='#fff6e6';x.textAlign='center';x.font='700 40px "Gowun Batang",serif';x.fillText('2027 정미년 붉은 양의 해, 행복하고 건강하소서',540,59);x.textAlign='left';x.translate(0,90);x.drawImage(bg,0,0,1080,1547*k);
  SL.slice(0,Math.max(8,Math.min(SL.length,g.items.filter(i=>i.k=='pouch').length))).forEach(([a,b],i)=>x.drawImage(p[i%3],(a-45)*k,(b-6)*k,76,76*p[0].height/p[0].width));
  x.drawImage(sh,110,745,210,157);x.drawImage(sh,760,735,180,135);

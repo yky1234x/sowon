@@ -1,0 +1,1 @@
+{"name": "New Year Wishing Tree", "short_name": "Wishing Tree", "display": "standalone", "background_color": "#fdeee9", "theme_color": "#b01f2e", "icons": [{"src": "../img/icon-g192.png", "sizes": "192x192", "type": "image/png"}, {"src": "../img/icon-g512.png", "sizes": "512x512", "type": "image/png"}]}

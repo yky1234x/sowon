@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>New Year wishing tree</title>
+<meta name="claude:search" content="An interactive New Year page for collecting letters. Friends hang a wish tag with a four-leaf clover on a snowy wishing tree or send a sheep carrying a letter, choose the month it opens and add a small promise. The owner reads and replies. A group card and time capsule in a sunrise snowscape.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="../img/icon-g192.png"><link rel="icon" href="../img/icon-g192.png"><meta name="theme-color" content="#b01f2e">
+<link rel="alternate" hreflang="ko" href="https://yky1234x.github.io/sowon/"><link rel="alternate" hreflang="en" href="https://yky1234x.github.io/sowon/en/">
+<meta property="og:type" content="website"><meta property="og:title" content="New Year Wishing Tree">
+<meta property="og:description" content="Happy New Year 2027. Hang a wish on the tree or send a sheep with your letter.">
+<meta property="og:image" content="https://yky1234x.github.io/sowon/en/og.jpg?v=2"><meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdeee9;--card:#fffaf7;--ink:#3b1a28;--soft:#75505f;--red:#b01f2e;--line:#e6c5bd;--h:"Gowun Batang","Nanum Myeongjo",AppleMyungjo,Batang,serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;color-scheme:light;background:var(--bg);color:var(--ink);font:17px/1.6 "Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2,h3{font-family:var(--h);font-weight:700;line-height:1.25;margin:0;text-wrap:balance}h1{font-size:clamp(30px,4.4vw,42px)}h2{font-size:22px;margin-bottom:12px}p{margin:0}
+button,.btn{font:inherit;min-height:48px;padding:10px 16px;border:1.5px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);line-height:1.3;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.go{background:var(--red);border-color:var(--red);color:#fff;font-weight:700;font-size:18px;min-height:56px;width:100%}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #1d5c8a;outline-offset:3px}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+label.f{display:block;margin-bottom:16px}label.f>span,legend{display:block;font-weight:700;margin-bottom:6px;padding:0}fieldset{border:0;padding:0;margin:0 0 18px}
+small{font-size:14px;color:var(--soft);line-height:1.5;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pick{position:relative}.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.pick span{display:flex;align-items:center;justify-content:center;min-height:46px;border:1.5px solid var(--line);border-radius:14px;background:#fff;text-align:center;padding:6px}
+.pick input:checked+span{border-color:var(--red);background:#ffe5e0;box-shadow:inset 0 0 0 1px var(--red)}.pick input:focus-visible+span{outline:3px solid #1d5c8a}.pick input:disabled+span{opacity:.35}
+
+</style></head><body>
+<style>
+#luck{background:var(--red);color:#fff6e6;font:700 clamp(21px,3.4vw,30px)/1.35 var(--h);text-align:center;padding:14px 16px}#luck span{display:inline-block}#lang{display:block;width:max-content;margin:4px auto 0;font:700 15px/1 "Gowun Dodum",sans-serif;color:#fff6e6;padding:9px 14px;border:1.5px solid #fff6e699;border-radius:999px;text-decoration:none}@media(min-width:700px){#luck{position:relative}#lang{position:absolute;right:16px;top:50%;margin:0;transform:translateY(-50%)}}
+#trial{background:var(--ink);color:#fff;padding:8px 16px;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}#trial select{width:auto;padding:4px 8px;font-size:16px;min-height:44px}
+main{display:grid}
+#stage{position:relative;aspect-ratio:1280/1547;overflow:hidden;container-type:inline-size;background:#e7a7a0 url(../img/scene.jpg) center/100% 100%;user-select:none}
+#stage button{position:absolute;padding:0;border:0;background:none;min-height:0;border-radius:12px}
+#stage .pouch{z-index:12}.pouch{width:4.7%;transform-origin:50% 2%;animation:sway 5s ease-in-out infinite alternate;filter:drop-shadow(0 .5cqw .5cqw #5a203040)}
+.pouch img,.sheep img{display:block;width:100%;height:auto;pointer-events:none}
+.pouch.new{animation:drop 1.2s cubic-bezier(.3,1.5,.5,1)}
+@keyframes sway{from{rotate:-3deg}to{rotate:3deg}}@keyframes drop{from{translate:0 -30cqw;opacity:0}}
+#stage .sheep{left:0;top:0;width:20%;transform-origin:0 0;will-change:transform}
+.sheep .b::before{content:"";position:absolute;left:-6%;right:12%;bottom:-3%;height:17%;border-radius:50%;background:radial-gradient(closest-side,#7a3f6466,#7a3f6400)}
+.sheep .b{position:relative;display:block;width:100%;flex:none;transform:skewY(var(--sk,-6.8deg));transform-origin:50% 98%;transition:scale .5s ease-in-out;aspect-ratio:400/299}.sheep.flip .b{scale:-1 1}.sheep .b>*{position:absolute;inset:0}
+.sheep .m{left:71%;top:40%;right:auto;bottom:auto;width:19%;rotate:8deg}
+.l1{clip-path:polygon(0 66%,11.2% 66%,11.2% 100%,0 100%);transform-origin:6% 60.9%}.l2{clip-path:polygon(15% 73%,25.4% 73%,25.4% 100%,15% 100%);transform-origin:20% 56.9%}
+.l3{clip-path:polygon(58% 77%,65.6% 77%,65.6% 100%,58% 100%);transform-origin:62% 69.6%}.l4{clip-path:polygon(65.8% 76%,75% 76%,75% 100%,65.8% 100%);transform-origin:68% 65.2%}
+#say{position:absolute;left:0;top:0;width:max-content;max-width:min(68%,340px);background:var(--card);border-radius:18px;padding:12px 16px;box-shadow:0 6px 20px #5a203045;z-index:3000;font-size:16px;line-height:1.5}#say .sg{text-align:right;font-weight:700;margin-top:6px}#say b{color:var(--red);font-family:var(--h)}#say p{white-space:pre-wrap;max-height:44cqw;overflow:auto}#say::after{content:"";position:absolute;left:var(--ax,50%);bottom:-7px;width:16px;height:16px;margin-left:-8px;background:var(--card);rotate:45deg}#say.under::after{bottom:auto;top:-7px}#hill{position:absolute;inset:0;z-index:10;pointer-events:none;background:url(../img/scene.jpg) center/100% 100%;clip-path:polygon(0.00% 59.41%,7.81% 58.56%,15.62% 57.40%,24.22% 55.59%,31.25% 53.39%,37.50% 51.71%,42.19% 50.81%,53.91% 50.42%,62.50% 52.49%,70.31% 54.49%,76.56% 55.98%,85.94% 57.72%,93.75% 59.08%,100.00% 60.25%,100% 100%,0 100%)}#snow{position:absolute;inset:0;width:100%;height:100%;z-index:2800;pointer-events:none}.baa{position:absolute;z-index:2700;translate:-50% -100%;font:700 16px var(--h);color:#7a2738;text-shadow:0 0 4px #fff,0 0 8px #fff;pointer-events:none;animation:baa 1.9s ease-out forwards}@keyframes baa{0%{opacity:0;transform:translateY(8px)}18%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}#prints{z-index:11;position:absolute;left:0;bottom:0;width:100%;height:49.58%;pointer-events:none}#mv{right:12px;top:12px;z-index:2900}#stage #mv{padding:6px 14px;min-height:44px;border-radius:999px;background:#fffaf7d9;font-size:15px}
+#stage #say button{position:static;min-height:44px;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;margin-top:8px}
+#act{display:grid;grid-template-columns:1fr 1fr;gap:10px}#act button{background:var(--red);border-color:var(--red);color:#fff;font-weight:700;font-size:18px;min-height:60px;gap:8px;padding:6px 10px}#act #as{background:#fffaf7;color:var(--red)}#act img{height:44px;width:auto}
+.sns{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.sns>*{border:0;border-radius:14px;min-height:54px;font-weight:700;font-size:17px;color:#fff;background:var(--ink)}.sns .kk{background:#fee500;color:#2a1a1a}.sns .bd{background:#0b8f3c}.sns .nv{background:#027a37}.sns .sm{background:#2f6db3}.sns .wa{background:#0b7a5b}.sns .fb{background:#1b62c9}.sns .tg{background:#1a7aa8}.sns .xx{background:#1d1d1f}.sns .cp2,.sns .qr{background:#fffaf7;color:var(--ink);border:1.5px solid var(--ink)}#top h2{margin-bottom:10px}#act button{word-break:keep-all}
+.box{background:var(--card);border-radius:22px;padding:20px 18px}#cnt{text-align:right}
+#how{margin:0 0 22px;padding:14px 16px 14px 36px;background:var(--card);border-radius:18px;display:grid;gap:4px}#how b{color:var(--red)}
+@media(max-width:899px){#stage{width:min(100%,calc(66vh*.827));margin:auto}#act{position:fixed;left:0;right:0;bottom:0;z-index:4000;padding:10px 16px max(10px,env(safe-area-inset-bottom));background:#fdeee9f2;box-shadow:0 -4px 16px #5a203030}body{padding-bottom:84px}}
+#side{padding:22px 16px 40px;display:grid;gap:26px;align-content:start}
+@media(min-width:900px){main{grid-template-columns:min(56vw,80vh) minmax(340px,520px);justify-content:center;gap:clamp(20px,4vw,56px)}#stage{position:sticky;top:0;align-self:start}#side{padding:40px 20px 40px 0}}
+.sec{border-top:1.5px solid var(--line);padding-top:20px}
+#mine{display:grid;gap:8px}
+#goals{list-style:none;margin:0;padding:0;display:grid;gap:8px}#goals li{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:16px;padding:8px 8px 8px 16px}#goals span{flex:1}#goals .d span{text-decoration:line-through;opacity:.65}#goals button{flex:none;font-size:15px;min-height:44px}
+#months{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}#months div{background:var(--card);border-radius:12px;padding:6px 2px;text-align:center;font-size:14px;line-height:1.35}#months b{display:block;font-size:19px}#months .o{background:#ffd9a8}
+.note{background:var(--card);border-radius:18px;padding:14px 16px;margin-top:10px;display:grid;gap:8px}.note p{white-space:pre-wrap}.note button{font-size:15px;min-height:44px;padding:8px 14px}.row{display:flex;gap:8px;flex-wrap:wrap}.cp{background:#ffe9c9;border-radius:12px;padding:8px 12px}.used{opacity:.6;text-decoration:line-through}
+#dw{width:min(620px,calc(100vw - 24px))}#act #open{grid-column:1/-1;font-size:21px;min-height:62px;background:var(--red);color:#fff}dialog{border:0;border-radius:26px;padding:22px;width:min(480px,calc(100vw - 24px));max-height:92vh;background:var(--card);color:var(--ink)}dialog::backdrop{background:#3b1a28aa}
+.car span{flex-direction:column;gap:6px;padding:14px}.car img{height:84px;width:auto}.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.chips button{font-size:15px;min-height:44px;padding:6px 14px}
+#toast{position:fixed;left:50%;top:84px;translate:-50% 0;background:var(--ink);color:#fff;padding:12px 20px;border-radius:18px;width:max-content;max-width:calc(100vw - 32px);opacity:0;transition:opacity .2s;pointer-events:none;z-index:9999}#toast.on{opacity:1}
+</style>
+<p id="luck">Happy New Year 2027. <span>Peace, luck and good company all year</span><a id="lang" href="../" lang="ko">한국어</a></p>
+<div id="trial" hidden><label for="tm">Preview (saved on this device only)</label><select id="tm"></select></div>
+<main>
+<div id="stage"><div id="hill"></div><canvas id="prints" width="1280" height="767" aria-hidden="true"></canvas><div id="things"></div><div id="say" role="status" hidden></div><canvas id="snow" aria-hidden="true"></canvas><button id="mv" type="button"></button></div>
+<div id="side">
+<div id="act"><button class="go" id="open" type="button">Make my tree</button><button type="button" id="ap"><img src="../img/g0.png" alt="">Hang a wish</button><button type="button" id="as"><img src="../img/sheep.png" alt="">Send a sheep</button></div>
+<section id="top"><h2 id="sh"></h2><div class="sns" id="sns"></div></section>
+<div id="home" hidden>
+<h1>New Year Wishing Tree</h1><p style="margin:10px 0 20px">Make your tree, share the link, and friends will leave you New Year letters.</p>
+<small>What you see now is an example. Tap the golden sheep for a New Year wish.</small>
+<div class="sec" id="minebox" style="margin-top:24px" hidden><h2>Made on this device</h2><div id="mine"></div></div></div>
+<div id="garden" hidden style="display:grid;gap:26px">
+<div><h1 id="gt"></h1><p id="gs" style="margin-top:8px"></p></div>
+<p id="closed" hidden>This meadow isn't taking letters right now.</p>
+<section class="sec" id="gbox"><h2>Goals to cheer for</h2><ul id="goals"></ul></section>
+<section class="sec"><h2>Letters by opening month</h2><div id="months"></div></section>
+<section class="sec" id="sentbox" hidden><h2>Letters I sent</h2><div id="sent"></div></section>
+<section class="sec" id="owner" hidden><h2>My letters</h2><div class="box" id="nbox" style="margin-bottom:14px"><p style="margin-bottom:10px"><b>We'll notify you on the 1st of any month when letters open.</b></p><button id="push" class="go" type="button"></button><small id="ptip" style="margin-top:10px" hidden></small></div><p id="obs"></p><div id="box"></div>
+<div class="two" style="margin-top:16px"><button id="recv"></button><a class="btn" id="cal" target="_blank" rel="noopener">Add to Google Calendar</a></div>
+<p style="margin-top:10px"><button id="ck" style="width:100%">Copy my key link</button></p><small style="margin-top:8px">You need the key link to read your letters, and it can't be recovered if lost. Keep it to yourself and send friends the invite link instead.</small></section>
+<button id="own">Make my own</button></div>
+</div></main>
+
+<dialog id="dw" aria-labelledby="dt"><form id="wf"><h2 id="dt"></h2>
+<div data-s="0"><fieldset><legend>Who should carry it?</legend><div class="two car"><label class="pick"><input type="radio" name="k" id="k-p" value="pouch" checked><span><img src="../img/g0.png" alt="">A wish tag on the tree</span></label><label class="pick"><input type="radio" name="k" id="k-s" value="sheep"><span><img src="../img/sheep.png" alt="" style="height:auto;width:112px">A sheep in the snow</span></label></div></fieldset>
+<fieldset><legend>When should it open?</legend><div class="mg" id="mg"></div></fieldset></div>
+<div data-s="1" hidden><p style="font-weight:700;margin-bottom:6px">Need a first line? Pick one</p><div class="chips" id="chips"></div><label class="f" style="margin-bottom:6px"><span>Your letter</span><textarea id="body" rows="11" maxlength="2000" placeholder="A short wish or a long letter, both are welcome. Take your time."></textarea></label><small id="cnt" style="margin-bottom:14px"></small></div>
+<div data-s="2" hidden><label class="f"><span>Add a promise (optional)</span><input id="promise" maxlength="50" autocomplete="off" placeholder="e.g. Coffee on me"></label><div class="chips" id="pchips"></div>
+<label class="f"><span>Your name (optional)</span><input id="sender" maxlength="24" autocomplete="off" placeholder="Leave blank to stay anonymous"></label>
+<small style="margin-bottom:14px">Everyone can see the opening month and whether there's a promise. Only the owner can read the letter, from the 1st of that month, Korea time. The site operator can access letters for maintenance, so please leave out phone numbers and ID numbers.</small></div>
+<div class="two"><button type="button" id="back"></button><button class="go" id="next" style="min-height:48px"></button></div></form></dialog>
+<dialog id="dm" aria-labelledby="mt"><form id="mf"><h2 id="mt">Make my tree</h2>
+<label class="f" id="tl"><span>Your name</span><input id="title" maxlength="20" required autocomplete="off" placeholder="e.g. Sam"></label>
+<label class="f"><span>A New Year message your golden sheep will share</span><textarea id="bless" rows="5" maxlength="800"></textarea></label>
+<label class="f"><span>Signed by</span><input id="signer" maxlength="24" autocomplete="off" placeholder="Leave blank to use your name"></label>
+<div class="two"><button type="button" id="mx">Close</button><button class="go" id="makeb" style="min-height:48px"></button></div></form></dialog>
+<dialog id="dc" aria-label="QR invite card"><img id="ci" alt="QR invite card" style="width:100%;border-radius:14px;display:block"><small style="margin:10px 0">Press and hold the picture or tap Save, then use it on Instagram, in group chats or in print.</small><div class="two"><a class="btn" id="cd" download="sowon-card.jpg">Save</a><button id="cx">Close</button></div></dialog>
+<div id="toast" role="status"></div>
+<script src="../config.js"></script><script src="../qrcode.js"></script>
+<script>
+{
+const SWP='../sw.js',SWS='../',MN=m=>['','January','February','March','April','May','June','July','August','September','October','November','December'][m];
+const $=i=>document.getElementById(i),C=window.SOWON||{},LIVE=!!(C.url&&C.key);
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const ERR={closed:"This meadow isn't taking letters right now.",full:'This meadow is full.',busy:'Lots of visitors right now. Please try again in a minute.',past:'That month has passed. Please pick another.',not_owner:"That key doesn't match. Please open your key link again.",not_found:"We couldn't find that meadow. Please check the link."};
+let tt;const toast=m=>{$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),3400)};
+const fail=e=>toast(ERR[e.message]||"That didn't go through. Please try again shortly."),E=m=>{throw Error(m)};
+async function busy(b,f){b.disabled=true;try{await f()}catch(e){fail(e)}b.disabled=false}
+const mem={},ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k))??mem[k];mem[k]=v;localStorage.setItem(k,JSON.stringify(v))}catch{return mem[k]}};
+
+
+let fake=null;const now=()=>fake||new Date(),opens=(y,m)=>new Date(`${y}-${String(m).padStart(2,'0')}-01T00:00:00+09:00`);
+const isOpen=m=>opens(g.year,m)<=now(),past=(y,m)=>(m==12?opens(y+1,1):opens(y,m+1))<=now();
+
+
+const rid=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>b.toString(16).padStart(2,'0')).join('');
+const L={db:()=>ls('wish-db')||{},
+ u(id,key,f){const d=L.db(),x=d[id]||E('not_found');if(key!==null&&x.key!==key)E('not_owner');const r=f(x);ls('wish-db',d);return r},
+ start(a){const r=L.create({p_title:a.p_title,p_goals:[]}),d=L.db();d[r.id].b=a.p_blessing;d[r.id].s=a.p_signer;ls('wish-db',d);return r},bless:a=>L.u(a.p_id,a.p_key,x=>{x.b=a.p_blessing;x.s=a.p_signer}),
+ create(a){const d=L.db(),id=rid(),key=rid(),k=new Date(+now()+324e5);d[id]={id,key,title:a.p_title,year:k.getUTCFullYear()+(k.getUTCMonth()==11?1:0),receiving:true,goals:a.p_goals.filter(Boolean).map(t=>({t,d:false,c:0})),notes:[]};ls('wish-db',d);return{id,key}},
+ get(a){const x=L.db()[a.p_id];return x?{id:x.id,title:x.title,year:x.year,receiving:x.receiving,b:x.b,s:x.s,goals:x.goals,items:x.notes.map(n=>({id:n.id,k:n.k,m:n.m,p:!!n.promise}))}:null},
+ add:a=>L.u(a.p_id,null,x=>{if(!x.receiving)E('closed');if(past(x.year,a.p_month))E('past');const n={id:rid(),r:rid(),k:a.p_carrier,m:a.p_month,sender:a.p_sender,body:a.p_body,promise:a.p_promise,used:false,reply:''};x.notes.push(n);return{id:n.id,receipt:n.r}}),
+ read:a=>L.u(a.p_id,a.p_key,x=>x.notes.filter(n=>opens(x.year,n.m)<=now()).reverse().sort((p,q)=>q.m-p.m)),
+ receive:a=>L.u(a.p_id,a.p_key,x=>x.receiving=a.p_on),remove:a=>L.u(a.p_id,a.p_key,x=>{x.notes=x.notes.filter(n=>n.id!=a.p_note)}),
+ reply:a=>L.u(a.p_id,a.p_key,x=>{x.notes.find(n=>n.id==a.p_note).reply=a.p_text}),use:a=>L.u(a.p_id,a.p_key,x=>{x.notes.find(n=>n.id==a.p_note).used=a.p_on}),
+ done:a=>L.u(a.p_id,a.p_key,x=>{x.goals[a.p_pos].d=a.p_on}),cheer:a=>L.u(a.p_id,null,x=>{x.goals[a.p_pos].c++}),
+ replies:a=>Object.values(L.db()).flatMap(x=>x.notes).filter(n=>a.p_receipts.includes(n.r)).map(n=>({id:n.id,m:n.m,k:n.k,reply:n.reply}))};
+async function api(f,a){if(!LIVE)return JSON.parse(JSON.stringify(L[f](a)??null));
+ const h={'Content-Type':'application/json',apikey:C.key};if(C.key.startsWith('eyJ'))h.Authorization='Bearer '+C.key;
+ const r=await fetch(C.url.replace(/\/$/,'')+'/rest/v1/rpc/wish_'+f,{method:'POST',headers:h,body:JSON.stringify(a)}),j=await r.json();if(!r.ok)E(j.message||'net');return j}
+
+
+const SL=[[255,665],[870,640],[410,522],[805,505],[460,400],[850,384],[540,313],[765,282],[370,635],[940,647],[345,527],[930,514],[750,590],[520,465],[690,462],[320,657],[1005,630],[910,378],[400,413],[480,308],[820,292],[470,572],[690,578],[285,518],[990,495],[790,370],[580,190],[520,380],[200,675],[810,615],[730,362],[875,287]];
+const MAXS=60,herd=new Map();const still=false;
+const env='<svg class="m" viewBox="0 0 40 30"><rect x="1" y="1" width="38" height="28" rx="3" fill="#fff8ec" stroke="#b98a55" stroke-width="1.5"/><path d="M2 3L20 18L38 3" fill="none" stroke="#b98a55" stroke-width="1.5"/><circle cx="20" cy="17" r="5" fill="#b01f2e"/></svg>';
+
+
+const X0=150,X1=1130,R=(a,b)=>a+Math.random()*(b-a),RG=[[0,919],[100,906],[200,888],[310,860],[400,826],[480,800],[540,786],[690,780],[800,812],[900,843],[980,866],[1100,893],[1200,914],[1280,932]];
+const ridge=x=>{for(let i=1;i<RG.length;i++)if(x<=RG[i][0]){const[a,b]=RG[i-1],[c,d]=RG[i];return b+(d-b)*Math.max(0,(x-a)/(c-a))}return 932},fence=x=>1280+Math.max(0,x)*.17,size=y=>.24+.8*Math.max(0,(y-795)/490)**1.1;
+const near=(q,x,y)=>q.st?9999:Math.hypot(q.x-x,(q.y-y)*2)/size((q.y+y)/2);
+
+const SLOPE=.24,easy=(q,x,y)=>Math.abs(x-q.x)>170*size(q.y)&&Math.abs(y-q.y)<=SLOPE*Math.abs(x-q.x);
+function spot(me){let best,bd=-1;const go=me.x!==undefined;for(let i=0;i<60;i++){const x=R(X0,X1),a=ridge(x)+8;let y=a+(fence(x)-a)*Math.random();
+  if(go){const m=SLOPE*Math.abs(x-me.x);y=me.y+R(-m,m);if(y<a||y>fence(x)||!easy(me,x,y))continue}
+  const d=Math.min(420,...[...herd.values()].filter(q=>q!=me).map(q=>Math.min(near(q,x,y),near({x:q.tx,y:q.ty},x,y))));if(d>bd){bd=d;best=[x,y]}}
+ if(!best){const x=me.x>640?X0+40:X1-40;best=[x,Math.min(fence(x),Math.max(ridge(x)+8,me.y))]}return best}
+
+let marks=[],drawn=0;const LIFE=18,pc=$('prints').getContext('2d');
+
+const FT=[[21,272,0],[83,260,.5],[251,298,.25],[282,285,.75]],STR=34,DUTY=.6,AMP=16,TILT=.12,LEG=90;
+function gait(q,px,py,t,dt){const k=size(q.y),dx=q.x-px,dy=q.y-py,go=!q.st&&q.wait>0?0:Math.hypot(dx,dy)>1e-4?1:0,f=q.b.classList.contains('flip')?-1:1,u=.64*k,o=q.n||0;
+ q.amp=(q.amp||0)+((go?1:0)-(q.amp||0))*Math.min(1,dt*5);const m=go&&!q.st&&Math.abs(dx)>1e-5?Math.max(-.3,Math.min(.3,dy/Math.abs(dx))):0;q.m=(q.m||0)+(m-(q.m||0))*Math.min(1,dt*3);
+ q.n=o+Math.hypot(dx,dy)/(STR*k);const tn=q.m-TILT;q.b.style.setProperty('--sk',Math.atan(tn).toFixed(4)+'rad');
+ FT.forEach(([x,y,c],i)=>{const p=(q.n+c)%1,s=(p-DUTY)/(1-DUTY),w=p<DUTY?AMP*(1-2*p/DUTY):-AMP+2*AMP*s*s*(3-2*s),up=p<DUTY?0:Math.sin(s*Math.PI)*7,e=q.leg[i].style;
+  e.rotate=(-Math.asin(w*q.amp/LEG)).toFixed(4)+'rad';e.translate=`0 ${(-up*q.amp/2.99).toFixed(2)}%`;
+  if(go&&!q.st&&Math.floor(q.n+c)>Math.floor(o+c)){const fx=x+AMP*q.amp-200;marks.push({x:q.x+f*fx*u,y:q.y+(y-293+fx*tn)*u-1.5*k,a:Math.atan2(q.m,f),k,t})}});
+ q.leg[4].style.translate=`0 ${(-Math.abs(Math.sin(q.n*2*Math.PI))*q.amp*.6).toFixed(2)}%`;if(marks.length>1600)marks.splice(0,200)}
+function prints(t){if(t-drawn<90)return;drawn=t;pc.clearRect(0,0,1280,767);marks=marks.filter(m=>t-m.t<LIFE*1000);
+ for(const m of marks){const o=Math.min(1,(1-(t-m.t)/LIFE/1000)*1.8);pc.save();pc.translate(m.x,m.y-780);pc.scale(m.k,m.k*.62);pc.rotate(m.a);
+  for(const i of[-1,1]){pc.fillStyle=`rgba(255,255,255,${.75*o})`;pc.beginPath();pc.ellipse(0,i*2.9+2.2,6,2.4,0,0,7);pc.fill();pc.fillStyle=`rgba(136,84,128,${.62*o})`;pc.beginPath();pc.ellipse(0,i*2.9,6,2.3,i*.12,0,7);pc.fill()}pc.restore()}}
+function aim(q,v=R(19,30)){[q.tx,q.ty]=spot(q);q.v=v;q.wait=0}
+function place(q){const k=size(q.y);q.b.style.transform=`translate(${q.x/12.8}cqw,${(q.y+(q.drop||0))/12.8}cqw) scale(${k.toFixed(3)}) translate(-50%,-98%)`;q.b.style.zIndex=q.st?5:Math.round(q.y);return k}
+
+const MAXF=12;let nextUp=2;
+const field=()=>[...herd.values()].filter(q=>!q.st||q.st=='rise').length,floor=()=>{const n=Math.min(herd.size,MAXF);return n<4?n:Math.max(3,Math.ceil(n*.65))};
+const gate=()=>Math.random()<.5?R(170,440):R(760,1110);
+const floor0=n=>{n=Math.min(n,MAXF);return n<4?n:Math.max(3,Math.ceil(n*.65))};function hide(q){q.st='gone';q.at=performance.now();q.b.hidden=true;q.b.classList.remove('go1')}
+function rise(q){q.x=gate();q.st='rise';q.drop=230*size(ridge(q.x));q.y=ridge(q.x);q.dir=Math.random()<.5?-1:1;q.b.hidden=false;q.b.classList.toggle('flip',q.dir<0);q.b.classList.add('go1');0}
+function next(q){if(!q.red&&herd.size>3&&field()>floor()&&held!=q.b&&Math.random()<.6){for(let i=0;i<30;i++){const x=gate();if(easy(q,x,ridge(x))){q.over=1;q.tx=x;q.ty=ridge(x);q.v=R(24,32);q.wait=0;return}}
+  aim(q);for(let i=0;i<3;i++){const[x,y]=spot(q);if(y<q.ty){q.tx=x;q.ty=y}}return}aim(q)}
+function cross(dt){nextUp-=dt;if(nextUp>0)return;nextUp=R(3,6);const g=[...herd.values()].filter(q=>q.st=='gone').sort((a,b)=>a.at-b.at);if(g.length&&field()<Math.min(MAXF,herd.size)&&(performance.now()-g[0].at>3500||!g[0].seen)){g[0].seen=1;rise(g[0])}}
+function step1(q,dt){
+ if(q.st=='gone')return;
+ if(q.st){const k=size(ridge(q.x)),h=230*k;q.x+=q.dir*30*k*dt;q.y=ridge(q.x);q.drop+=(q.st=='down'?1:-1)*h/9*dt;if(q.st=='down'&&q.drop>h)hide(q);else if(q.st=='rise'&&q.drop<=0){q.st='';q.drop=0;q.age=0;aim(q)}return}
+ if(q.wait>0){q.wait-=dt;if(q.wait<=0)next(q);q.b.classList.remove('go1');return}
+ const dx=q.tx-q.x,dy=q.ty-q.y,d=Math.hypot(dx,dy);if(Math.abs(dx)<4){if(q.over&&Math.abs(dy)<14){q.over=0;if(field()>floor()&&held!=q.b){q.st='down';q.drop=0;q.dir=q.b.classList.contains('flip')?-1:1;return}}q.over=0;q.wait=R(2,6);return}
+ let vx=dx/d,vy=dy/d;for(const o of herd.values())if(o!=q){const n=near(o,q.x,q.y);if(n<190&&n>1){const f=(190-n)/190*.9;vy+=(q.y>=o.y?1:-1)*f;vx+=(q.x-o.x)/n*f*.4}}
+ const s=dx<0?-1:1;vx=s*Math.max(.5,Math.abs(vx));vy=Math.max(-.28*Math.abs(vx),Math.min(.28*Math.abs(vx),vy));const n=Math.hypot(vx,vy)||1,k=size(q.y),sp=q.v*k*Math.min(1,d/(40*k)+.35);q.x+=vx/n*sp*dt;q.y=Math.min(fence(q.x),Math.max(ridge(q.x)+(q.over?0:4),q.y+vy/n*sp*dt));q.age=(q.age||0)+dt;if(q.age>70){q.age=0;q.over=0;q.wait=R(1,3)}
+ q.b.classList.toggle('flip',dx<0);q.b.classList.add('go1');0}
+let last=0;function tick(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(!still&&!document.hidden){for(const q of herd.values()){const x=q.x,y=q.y;step1(q,dt);if(q.st!='gone')gait(q,x,y,t,dt);place(q)}cross(dt);prints(t);flock(t);snow(t,dt)}if(held)follow();requestAnimationFrame(tick)}
+
+const RED={id:'red',k:'sheep',red:1},LUCK=[
+'Happy New Year. May 2027 be kind to you.',
+'You found the golden sheep. May good things find you just as easily this year.',
+"I hope the idea you've been holding on to finally meets the world this year.",
+'You can cross the hill without hurrying. One step at a time, may your year be peaceful.',
+'May your effort come back to you, and may what you share be returned.',
+'May you have many reasons to laugh with the people beside you.',
+'Like footprints in the snow, every step that brought you here has mattered.'];let lk=0;
+function bless(b){if(held==b)return hush();hush();held=b;baa(herd.get('red'));const s=$('say'),own=g&&g.b;
+ if(own){const bt=[el('button',{textContent:'Close',onclick:hush})];if(key)bt.unshift(el('button',{textContent:'Edit message',onclick:()=>make(1)}));s.replaceChildren(el('b',{textContent:'A New Year wish'}),el('p',{textContent:g.b}),el('p',{className:'sg',textContent:`From ${g.s||g.title}`}),el('div',{className:'row'},...bt));s.hidden=false;return follow()}
+ const p=el('p'),show=()=>{p.textContent=LUCK[lk++%LUCK.length];follow()},bt=[el('button',{textContent:'One more',onclick:show}),el('button',{textContent:'Close',onclick:hush})];if(key)bt.unshift(el('button',{textContent:'Write my own',onclick:()=>make(1)}));
+ s.replaceChildren(el('b',{textContent:'A New Year wish'}),p,el('p',{className:'sg',textContent:'From Yoo Sangseok, Idea Consultant'}),el('div',{className:'row'},...bt));s.hidden=false;show()}
+function scene(items,fresh){
+ const P=items.filter(i=>i.k=='pouch').slice(-SL.length),H=items.filter(i=>i.k=='sheep').slice(-MAXS),T=$('things'),old=new Map([...T.children].map(b=>[b.dataset.id,b])),keep=new Set;
+ P.forEach((i,n)=>{let b=old.get(i.id);if(!b){b=el('button',{className:'pouch'+(i.id==fresh?' new':'')});b.dataset.id=i.id;b.innerHTML=`<img src="../img/g${n%3}.png" alt="">`;b.style.animationDelay=i.id==fresh?'0s':-(n*.7)+'s';T.append(b)}
+  b.style.left=(SL[n][0]-29)/12.8+'%';b.style.top=(SL[n][1]-8)/15.47+'%';b.setAttribute('aria-label',`Wish tag opening in ${MN(i.m)}`);b.onclick=()=>tap(i,b);keep.add(i.id)});
+ H.unshift(RED);H.forEach(i=>{let b=old.get(i.id);if(!b){b=el('button',{className:'sheep'});b.dataset.id=i.id;b.innerHTML='<span class="b"><img class="l2" src="../img/'+(i.red?'gold':'sheep')+'.png" alt=""><img class="l4" src="../img/'+(i.red?'gold':'sheep')+'.png" alt=""><img class="l1" src="../img/'+(i.red?'gold':'sheep')+'.png" alt=""><img class="l3" src="../img/'+(i.red?'gold':'sheep')+'.png" alt=""><span class="t"><img src="../img/'+(i.red?'goldbody':'body')+'.png" alt="">'+env.replace('class="m"','class="m" style="position:absolute"')+'</span></span>';T.append(b);
+   const q={b,leg:['.l1','.l2','.l3','.l4','.t'].map(c=>b.querySelector(c))},[x,y]=i.red?[R(480,760),R(1130,1210)]:spot(q);q.red=i.red;q.x=q.tx=x;q.y=q.ty=y;herd.set(i.id,q);if(i.id==fresh&&!still){q.x=-150;q.y=R(1150,1260);aim(q,85)}else{b.classList.toggle('flip',Math.random()<.4);if(Math.random()<.3)q.wait=R(1,4);else aim(q)}if(!i.red&&i.id!=fresh&&!still&&field()>floor0(H.length))hide(q);if(!i.red&&i.id!=fresh&&still&&field()>MAXF)hide(q);place(q)}
+  b.setAttribute('aria-label',i.red?'Golden sheep with a New Year wish':`Sheep with a letter opening in ${MN(i.m)}`);b.onclick=()=>i.red?bless(b):tap(i,b);keep.add(i.id)});
+ for(const[k,b]of old)if(!keep.has(k)){b.remove();herd.delete(k);if(held==b)hush()}}
+let held=null;function hush(){$('say').hidden=true;held=null}
+
+function follow(){const s=$('say');if(s.hidden||!held)return;const S=$('stage').getBoundingClientRect(),B=held.getBoundingClientRect(),w=s.offsetWidth,h=s.offsetHeight,cx=B.left+B.width/2-S.left,x=Math.min(S.width-w-10,Math.max(10,cx-w/2));let y=B.top-S.top-h-12;const u=y<8;if(u)y=B.bottom-S.top+12;s.classList.toggle('under',u);s.style.transform=`translate(${x}px,${y}px)`;s.style.setProperty('--ax',Math.min(w-20,Math.max(20,cx-x))+'px')}
+async function tap(i,b){if(held==b)return hush();held=b;const hq=herd.get(i.id);if(hq)baa(hq);
+ const s=$('say'),who=i.k=='sheep'?"This sheep's letter":'This wish';let msg=`${who} opens in ${MN(i.m)}.${i.p?' There is a promise inside, too.':''}`;
+ if(g&&key&&isOpen(i.m))try{notes=await api('read',{p_id:g.id,p_key:key});const n=notes.find(n=>n.id==i.id);if(n)msg=`From ${n.sender||'Anonymous'}\n${n.body}${n.promise?`\nPromise: ${n.promise}`:''}`}catch(e){fail(e)}
+ if(held!=b)return;s.replaceChildren(el('p',{textContent:msg}),el('button',{textContent:'Close',onclick:hush}));s.hidden=false;follow()}
+
+
+let ac=null,bufs=[],out,mute=ls('wish-mute')??false,baaAt=0;const sb=$('mv');
+const label=()=>{const on=ac&&!mute;sb.textContent=on?'Sound off':'Sound on';sb.setAttribute('aria-pressed',!!on)};
+async function wake(){if(ac){if(ac.state!='running')ac.resume().catch(()=>{});return}
+ const A=window.AudioContext||window.webkitAudioContext;if(!A)return sb.remove();ac=new A();ac.resume().catch(()=>{});out=ac.createGain();out.gain.value=mute?0:.8;out.connect(ac.destination);label();
+ const n=ac.sampleRate*1.4|0,ir=ac.createBuffer(2,n,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3.5}
+ const cv=ac.createConvolver(),wet=ac.createGain();cv.buffer=ir;wet.gain.value=.22;out.wet=cv;cv.connect(wet);wet.connect(out);
+ bufs=(await Promise.all([1,2,3].map(i=>fetch(`../snd/${i}.mp3`).then(r=>r.arrayBuffer()).then(b=>new Promise((y,x)=>ac.decodeAudioData(b,y,x))).catch(()=>null)))).filter(Boolean);baaAt=performance.now()+900}
+function baa(q){const k=size(q.y);if(ac&&!mute&&bufs.length){const v=q.voice??=[Math.random()*bufs.length|0,R(.92,1.1)],a=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();a.buffer=bufs[v[0]%bufs.length];a.playbackRate.value=v[1]*R(.97,1.03)*(1.12-.1*Math.min(k,1.3));
+  f.type='lowpass';f.frequency.value=900+5200*Math.min(1,k);g.gain.value=.22+.5*Math.min(1,k);a.connect(f);f.connect(g);let o=g;if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=Math.max(-.7,Math.min(.7,(q.x-640)/700));g.connect(p);o=p}o.connect(out);o.connect(out.wet);a.start()}
+ if(held==q.b)return;const m=el('i',{className:'baa',textContent:'baa~'});m.style.left=q.x/12.8+'%';m.style.top=(q.y-215*k)/15.47+'%';m.style.fontSize=11+7*Math.min(1,k)+'px';m.setAttribute('aria-hidden','true');$('stage').append(m);setTimeout(()=>m.remove(),1900)}
+function flock(t){if(!ac||mute||!bufs.length||document.hidden||t<baaAt)return;const c=[...herd.values()].filter(q=>!q.st);if(!c.length)return;baa(c[Math.random()*c.length|0]);baaAt=t+(Math.random()<.25?R(700,1500):R(5000,11000))}
+sb.onclick=e=>{e.stopPropagation();const was=ac&&!mute;mute=!!was;ls('wish-mute',mute);if(!mute)wake();if(ac){out.gain.setTargetAtTime(mute?0:.8,ac.currentTime,.08);baaAt=performance.now()+500}label()};
+addEventListener('click',e=>{if(!mute&&!sb.contains(e.target))wake()},true);
+document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend().catch(()=>{}):ac.resume().catch(()=>{})});label();
+
+const sn=$('snow'),sc=sn.getContext('2d');let SW=0,SH=0;const fl=Array.from({length:75},(_,i)=>{const z=i%3;return{x:Math.random(),y:Math.random(),r:[1,1.7,2.7][z],v:[.022,.034,.05][z],w:R(.3,.9),p:R(0,7),o:[.55,.75,.9][z]}});
+new ResizeObserver(()=>{const d=Math.min(2,devicePixelRatio||1),b=$('stage');SW=b.clientWidth;SH=b.clientHeight;sn.width=SW*d;sn.height=SH*d;sc.setTransform(d,0,0,d,0,0)}).observe($('stage'));
+function snow(t,dt){if(!SW)return;const z=Math.max(.8,Math.min(1.5,SW/480));sc.clearRect(0,0,SW,SH);for(const f of fl){f.y+=f.v*dt;if(f.y>1.02){f.y=-.02;f.x=Math.random()}const x=((f.x+Math.sin(t/1000*f.w+f.p)*.018)%1+1)%1*SW,q=f.y>.9?Math.max(0,(1.02-f.y)/.12):1;sc.globalAlpha=f.o*q;sc.fillStyle='#fff';sc.shadowColor='#a8627e80';sc.shadowBlur=2;sc.beginPath();sc.arc(x,f.y*SH,f.r*z,0,7);sc.fill()}}
+requestAnimationFrame(tick);
+const DEMO=['pouch','pouch','sheep','pouch','pouch','sheep','pouch','pouch','pouch','sheep','pouch','sheep','pouch','pouch','pouch','sheep','sheep','sheep','sheep'].map((k,i)=>({id:'demo'+i,k,m:i%12+1,p:i%4==0}));
+
+
+let g=null,key='',notes=null;
+const base=()=>location.origin+location.pathname,link=()=>g?base()+'?t='+g.id:base(),url=u=>{if(LIVE)try{history.pushState(null,'',u)}catch{}};
+function bar(h){$('open').hidden=!h;$('ap').hidden=$('as').hidden=h}
+function home(){setTimeout(sns);$('act').hidden=false;bar(true);g=null;key='';hush();$('garden').hidden=true;$('garden').style.display='none';$('home').hidden=false;$('things').replaceChildren();herd.clear();marks=[];scene(DEMO);
+ const l=ls('wish-mine')||[];$('minebox').hidden=!l.length;$('mine').replaceChildren(...l.map(o=>el('button',{type:'button',textContent:`${o.title}'s tree and meadow`,onclick(){url('?t='+o.id);enter(o.id,o.key)}})));scrollTo(0,0)}
+function draw(fresh){sns();scene(g.items,fresh);const p=g.items.filter(i=>i.k=='pouch').length,s=g.items.length-p,hid=Math.max(0,p-SL.length)+Math.max(0,s-MAXS),beh=s>3;
+ $('gt').textContent=`${g.title}'s Wishing Tree`;$('gs').textContent=g.items.length?`${p} ${p==1?'wish':'wishes'} and ${s} sheep with letters.${hid?' The picture shows the latest.':beh?' Some sheep are over the hill.':''}`:'Nothing here yet. Hang a wish or send a sheep to leave the first letter.';
+ $('act').hidden=!g.receiving;bar(false);$('closed').hidden=g.receiving;$('owner').hidden=!key;pushUI();$('recv').textContent=g.receiving?'Stop taking letters':'Take letters again';
+ $('gbox').hidden=!g.goals.length;const ch=ls('wish-cheer')||{};
+ $('goals').replaceChildren(...g.goals.map((w,i)=>{const b=el('button',{type:'button'}),id=g.id+i;
+  if(key){b.textContent=w.d?'Try again':'Done it';b.onclick=()=>busy(b,async()=>{await api('done',{p_id:g.id,p_key:key,p_pos:i,p_on:!w.d});await load()})}
+  else{b.textContent=ch[id]?'Cheered':'Cheer';b.disabled=!!ch[id];b.onclick=()=>busy(b,async()=>{await api('cheer',{p_id:g.id,p_pos:i});ls('wish-cheer',{...ch,[id]:1});await load();draw()})}
+  return el('li',{className:w.d?'d':''},el('span',{textContent:w.t}),el('small',{textContent:`${w.c} ${w.c==1?'cheer':'cheers'}`}),b)}));
+ $('months').replaceChildren(...Array.from({length:12},(_,i)=>el('div',{className:isOpen(i+1)?'o':''},MN(i+1).slice(0,3),el('b',{textContent:g.items.filter(n=>n.m==i+1).length}))));
+ const u=encodeURIComponent(link());
+ const nx=Array.from({length:12},(_,i)=>i+1).filter(m=>!isOpen(m)),c0=nx[0];$('cal').hidden=!c0;if(c0){const d=`${g.year}${String(c0).padStart(2,'0')}01`;$('cal').href=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Open my wishing tree letters')}&dates=${d}T090000/${d}T091500&ctz=Asia/Seoul&recur=RRULE:FREQ=MONTHLY;COUNT=${nx.length}&details=${u}`}
+ if(key)letters().catch(fail);sent().catch(()=>{})}
+async function load(){const id=g.id,r=await api('get',{p_id:id});if(!r)E('not_found');if(g&&g.id==id&&JSON.stringify(r)!=JSON.stringify(g)){g=r;draw()}}
+async function enter(id,k=''){try{const r=await api('get',{p_id:id});if(!r)E('not_found');g=r;key=k;notes=null;hush();$('home').hidden=true;$('garden').hidden=false;$('garden').style.display='grid';$('things').replaceChildren();herd.clear();marks=[];draw();scrollTo(0,0)}catch(e){fail(e);home()}}
+let boxs='';async function letters(force){notes=await api('read',{p_id:g.id,p_key:key});const wait=g.items.length-notes.length,sig=g.id+JSON.stringify(notes);
+ $('obs').textContent=`${notes.length} open, ${wait} waiting`;if(!force&&sig==boxs)return;boxs=sig;const a=(f,o)=>api(f,{p_id:g.id,p_key:key,...o});
+ $('box').replaceChildren(...notes.map(n=>{const r=el('div',{className:'row'}),q=el('button',{textContent:n.reply?'Edit reply':'Reply'}),x=el('button',{textContent:'Delete'});let sure=0;
+  const card=el('article',{className:'note'},el('b',{textContent:`${MN(n.m)}, from ${n.sender||'Anonymous'} ${n.k=='sheep'?'by sheep':'on the tree'}`}),el('p',{textContent:n.body}));
+  if(n.promise){const u=el('button',{textContent:n.used?'Undo':'Promise kept',onclick:()=>busy(u,async()=>{await a('use',{p_note:n.id,p_on:!n.used});await letters()})});card.append(el('div',{className:'cp'+(n.used?' used':''),textContent:`Promise: ${n.promise}`}));r.append(u)}
+  if(n.reply)card.append(el('p',{textContent:`My reply: ${n.reply}`}));
+  q.onclick=()=>{const t=el('textarea',{maxLength:1500,rows:6,value:n.reply});t.setAttribute('aria-label','Reply');const s=el('button',{textContent:'Send reply',onclick:()=>busy(s,async()=>{if(!t.value.trim())return toast('Please write a reply.');await a('reply',{p_note:n.id,p_text:t.value.trim()});toast('Reply sent.');await letters()})});r.replaceWith(t,s);t.focus()};
+  x.onclick=()=>{if(!sure){sure=1;x.textContent='Really delete?';setTimeout(()=>{sure=0;x.textContent='Delete'},4000);return}busy(x,async()=>{await a('remove',{p_note:n.id});await load();await letters()})};
+  r.append(q,x);card.append(r);return card}))}
+async function sent(){const l=(ls('wish-sent')||{})[g.id]||[],id=g.id;$('sentbox').hidden=!l.length;if(!l.length)return;const r=await api('replies',{p_receipts:l.slice(-50)});if(!g||g.id!=id)return;
+ $('sent').replaceChildren(...r.map(n=>el('div',{className:'note'},el('b',{textContent:`Opens in ${MN(n.m)}`}),el('p',{textContent:n.reply?`Reply: ${n.reply}`:'No reply yet.'}))))}
+const DEF='Happy New Year! Wishing you peace, good health and plenty of laughter in 2027. Thank you for stopping by.';let edit=false;
+function make(e){edit=!!e;$('mt').textContent=edit?'Edit my message':'Make my tree';$('makeb').textContent=edit?'Save':'Make it';$('tl').hidden=edit;$('title').required=!edit;$('bless').value=edit?(g.b||DEF):DEF;$('signer').value=edit?(g.s||''):'';hush();$('dm').showModal();(edit?$('bless'):$('title')).focus()}
+$('open').onclick=()=>make();$('mx').onclick=()=>$('dm').close();$('dm').onclose=()=>{if(!g)setTimeout(()=>{if(!g)want=''},3000)};
+$('mf').onsubmit=e=>{e.preventDefault();busy($('makeb'),async()=>{const b=$('bless').value.trim(),n=$('signer').value.trim();
+ if(edit){await api('bless',{p_id:g.id,p_key:key,p_blessing:b,p_signer:n});$('dm').close();await load();return toast('Your golden sheep has the new message.')}
+ const title=$('title').value.trim();if(!title)return toast('Please enter your name.');const r=await api('start',{p_title:title,p_blessing:b,p_signer:n});
+ ls('wish-mine',[{...r,title},...(ls('wish-mine')||[])]);$('title').value='';$('dm').close();url('?t='+r.id);await enter(r.id,r.key);if(want&&g){write(want);want=''}else toast('All set. Now invite your friends.')})};
+
+
+let step=0;const TT=['How should it travel?','Write your letter','One last thing'];
+function go(n){step=n;$('dt').textContent=TT[n];document.querySelectorAll('[data-s]').forEach(d=>d.hidden=d.dataset.s!=n);$('back').textContent=n?'Back':'Close';$('next').textContent=n<2?'Next':'Send'}
+let want='';function ask(k){if(!g){want=k;return make()}write(k)}
+$('ap').onclick=()=>ask('pouch');$('as').onclick=()=>ask('sheep');
+function write(k){$(k=='sheep'?'k-s':'k-p').checked=true;let first=1;$('mg').replaceChildren(...Array.from({length:12},(_,i)=>{const m=i+1,p=past(g.year,m),r=el('input',{type:'radio',name:'m',id:'m-'+m,value:m,disabled:p,checked:!p&&!!first});if(!p)first=0;return el('label',{className:'pick'},r,el('span',{textContent:MN(m).slice(0,3)}))}));go(0);$('dw').showModal()};
+for(const[t,s]of[['Family','Thank you for always being there. This year, '],['Friend','You made me laugh so much this year. In the new year, '],['Colleague','It was good to have you on the team. In the new year, '],['Customer or neighbor','Thank you for your trust this past year. In the new year, '],['Someone having a hard time','You have done so much just to get this far. In the new year, ']])$('chips').append(el('button',{type:'button',textContent:t,onclick(){const b=$('body');if(b.value&&!b.dataset.a)return toast('You already started writing, so we left it as is.');b.value=s;b.dataset.a=1;cnt();b.focus()}}));
+const cnt=()=>{$('cnt').textContent=`${$('body').value.length.toLocaleString('en')} / 2,000`};$('body').oninput=e=>{delete e.target.dataset.a;cnt()};cnt();
+for(const t of['A cup of coffee','A meal together','A walk together','A listening ear','A helping hand'])$('pchips').append(el('button',{type:'button',textContent:t,onclick(){$('promise').value=t}}));
+$('back').onclick=()=>step?go(step-1):$('dw').close();
+$('wf').onsubmit=e=>{e.preventDefault();if(step==1&&!$('body').value.trim())return toast('Please write your letter.');if(step<2)return go(step+1);
+ busy($('next'),async()=>{const f=new FormData(e.target),r=await api('add',{p_id:g.id,p_carrier:f.get('k'),p_month:+f.get('m'),p_sender:$('sender').value.trim(),p_body:$('body').value.trim(),p_promise:$('promise').value.trim()});
+ const s=ls('wish-sent')||{};ls('wish-sent',{...s,[g.id]:[...(s[g.id]||[]),r.receipt]});$('body').value=$('promise').value='';cnt();$('dw').close();hush();g=await api('get',{p_id:g.id});$('stage').scrollIntoView({block:'start'});draw(r.id);toast(f.get('k')=='sheep'?'Your sheep is walking in with the letter.':'Your wish is on the tree.')})};
+
+
+const copy=async(s,m)=>{try{await navigator.clipboard.writeText(s);toast(m)}catch{toast('Copying is blocked. Please copy the link from the address bar.')}};
+$('ck').onclick=()=>copy(link()+'#k-'+key,'Key link copied. Keep it to yourself.');
+
+const TX=()=>g?`${g.title}'s Wishing Tree`:'New Year Wishing Tree',MS=()=>g?`Leave a New Year letter at ${TX()}.`:'Happy New Year 2027! Come and trade New Year letters at the wishing tree.';
+const MOB=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform)),IOS=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));
+async function kakao(){if(MOB&&navigator.share)try{return await navigator.share({title:TX(),text:MS(),url:link()})}catch(e){if(e.name=='AbortError')return}copy(MS()+'\n'+link(),'Link copied. Paste it into a chat.')}
+function sns(){const e=encodeURIComponent,l=link(),u=e(l),t=e(TX()),m=e(MS()),ml=e(MS()+'\n'+l),A=(c,n,h)=>{const a=el('a',{className:'btn '+c,textContent:n,href:h,rel:'noopener'});if(h.startsWith('http'))a.target='_blank';return a},B=(c,n,f)=>el('button',{type:'button',className:c,textContent:n,onclick:f});
+ $('sh').textContent=g?(key?'Now invite your friends':'Invite more friends'):'Share this page';
+ $('sns').replaceChildren(...[MOB&&A('sm','Text message',`sms:?&body=${ml}`),A('wa','WhatsApp',`https://wa.me/?text=${ml}`),MOB&&navigator.share&&B('kk','More apps',kakao),A('fb','Facebook',`https://www.facebook.com/sharer/sharer.php?u=${u}`),A('tg','Telegram',`https://t.me/share/url?url=${u}&text=${m}`),A('xx','X',`https://twitter.com/intent/tweet?url=${u}&text=${m}`),B('cp2','Copy link',()=>copy(l,'Link copied. Paste it into a chat.')),g&&B('qr','QR invite card',ev=>card(ev.currentTarget))].filter(Boolean));
+ const L=$('lang');L.href=L.getAttribute('data-h')+(g?'?t='+g.id:'');$('top').style.order=g?0:9}
+$('lang').setAttribute('data-h',$('lang').getAttribute('href'));
+
+const LG='en',FN=()=>C.url.replace(/\/$/,'')+'/functions/v1/wish-push',ask1=async b=>{const r=await fetch(FN(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}),j=await r.json();if(!r.ok)E(j.error);return j};
+const canPush=()=>LIVE&&'serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window,INAPP=/KAKAOTALK|NAVER|BAND|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent);
+const reg=()=>navigator.serviceWorker.register(SWP,{scope:SWS}).then(()=>navigator.serviceWorker.getRegistration(SWS));
+const tip=t=>{$('ptip').hidden=!t;$('ptip').textContent=t};
+async function pushUI(){const b=$('push');$('nbox').hidden=!key||!LIVE;if(!key||!LIVE)return;b.textContent='Notify me every month';b.dataset.on='';tip('');if(!canPush())return;try{const w=await navigator.serviceWorker.getRegistration(SWS),s=w&&await w.pushManager.getSubscription(),on=(ls('wish-push')||{})[g.id];if(s&&on&&Notification.permission=='granted'){b.textContent='Turn off notifications';b.dataset.on='1';tip('Notifications are on for this device.')}}catch{}}
+$('push').onclick=()=>busy($('push'),async()=>{const id=g.id,k=key;
+ if(!canPush()){if(INAPP)return tip("Notifications can't be turned on inside chat apps. Please open this page in Chrome or Safari.");
+  if(IOS){try{history.replaceState(null,'','?t='+id+'#k-'+k)}catch{}return tip('iPhone needs one quick setup. In Safari, tap Share, choose "Add to Home Screen", open the new golden sheep icon and tap this button again.')}return tip("This browser doesn't support notifications. Please use Add to Google Calendar below.")}
+ const w=await reg();
+ if($('push').dataset.on){const s=await w.pushManager.getSubscription();if(s)await api('push_off',{p_id:id,p_key:k,p_endpoint:s.endpoint});ls('wish-push',{...(ls('wish-push')||{}),[id]:0});toast('Notifications are off.');return pushUI()}
+ if(await Notification.requestPermission()!='granted')return tip('Notifications are blocked. Allow them for this site in your browser or phone settings, then try again.');
+ const vk=(await ask1({action:'key'})).key,raw=Uint8Array.from(atob(vk.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-vk.length%4)%4)),c=>c.charCodeAt(0));await navigator.serviceWorker.ready;
+ const s=(await w.pushManager.getSubscription())||await w.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:raw}),j=s.toJSON();
+ await api('push_on',{p_id:id,p_key:k,p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_lang:LG});ls('wish-push',{...(ls('wish-push')||{}),[id]:1});await pushUI();
+ const h=await ask1({action:'hello',id,key:k,endpoint:j.endpoint});if(h.status<300)toast('Notifications are on. We sent you a test one.');else tip("Notifications are on, but the test one didn't go through. Please turn them off and on again.")});
+$('recv').onclick=()=>busy($('recv'),async()=>{await api('receive',{p_id:g.id,p_key:key,p_on:!g.receiving});await load()});
+$('own').onclick=()=>{url(location.pathname);home()};$('cx').onclick=()=>$('dc').close();
+const img=s=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=j;i.src=s});
+const card=bt=>busy(bt,async()=>{await document.fonts.load('700 60px "Gowun Batang"').catch(()=>{});const[bg,sh,...p]=await Promise.all(['scene.jpg','sheep.png','g0.png','g1.png','g2.png'].map(n=>img('../img/'+n)));
+ const c=el('canvas',{width:1080,height:1390}),x=c.getContext('2d'),k=1080/1280;x.fillStyle='#b01f2e';x.fillRect(0,0,1080,90);x.fillStyle='#fff6e6';x.textAlign='center';x.font='700 40px "Gowun Batang",serif';x.fillText('Happy New Year 2027',540,59);x.textAlign='left';x.translate(0,90);x.drawImage(bg,0,0,1080,1547*k);
+ SL.slice(0,Math.max(8,Math.min(SL.length,g.items.filter(i=>i.k=='pouch').length))).forEach(([a,b],i)=>x.drawImage(p[i%3],(a-29)*k,(b-8)*k,50,50*p[0].height/p[0].width));
+ x.drawImage(sh,110,745,210,157);x.drawImage(sh,760,735,180,135);
+ x.fillStyle='#fffaf7';x.beginPath();x.roundRect(60,925,960,335,36);x.fill();x.fillStyle='#3b1a28';let z=54;const t=`${g.title}'s`;x.font=`700 ${z}px "Gowun Batang",serif`;while(x.measureText(t).width>560)x.font=`700 ${--z}px "Gowun Batang",serif`;
+ x.fillText(t,110,1025);x.font='700 46px "Gowun Batang",serif';x.fillText('Wishing Tree',110,1095);x.font='30px "Gowun Dodum",sans-serif';x.fillText('Point your camera here',110,1165);x.fillText('and leave a New Year letter',110,1209);
+ const q=qrcode(0,'M');q.addData(link());q.make();const n=q.getModuleCount(),w=Math.floor(270/n),o=700+(290-w*n)/2|0;for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))x.fillRect(o+j*w,950+i*w,w,w);
+ $('ci').src=$('cd').href=c.toDataURL('image/jpeg',.9);$('dc').showModal()});
+
+$('trial').hidden=LIVE;if(!LIVE){const y=new Date(Date.now()+324e5+864e5).getUTCFullYear();$('tm').append(el('option',{value:'',textContent:'Use today'}),...Array.from({length:12},(_,i)=>el('option',{value:i+1,textContent:`Pretend it is ${MN(i+1)} ${y}`})));$('tm').onchange=e=>{fake=e.target.value?new Date(+opens(y,+e.target.value)+36e5):null;if(g)draw()}}
+function route(){const id=new URLSearchParams(location.search).get('t');if(!id)return home();let k=(location.hash.match(/^#k-(\w+)$/)||[])[1];const l=ls('wish-mine')||[];
+ if(k){try{history.replaceState(null,'','?t='+id)}catch{}api('get',{p_id:id}).then(r=>{if(r&&!l.some(o=>o.id==id))ls('wish-mine',[{id,key:k,title:r.title},...l])}).catch(()=>{})}else k=l.find(o=>o.id==id)?.key;enter(id,k||'')}
+addEventListener('popstate',route);route();setInterval(()=>{if(g&&!document.hidden)load().catch(()=>{})},30000);
+}
+</script></body></html>
