@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>New Year wishing tree</title>
+<!-- 자동 갱신 확인 --><title>New Year wishing tree</title>
 <meta name="claude:search" content="An interactive New Year page for collecting letters. Friends hang a wish tag with a four-leaf clover on a snowy wishing tree or send a sheep carrying a letter, choose the month it opens and add a small promise. The owner reads and replies. A group card and time capsule in a sunrise snowscape.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="../img/icon-g192.png"><link rel="icon" href="../img/icon-g192.png"><meta name="theme-color" content="#b01f2e">
@@ -372,7 +372,7 @@ $('trial').hidden=LIVE;if(!LIVE){const y=new Date(Date.now()+324e5+864e5).getUTC
 function route(){const id=new URLSearchParams(location.search).get('t')||HOST;if(!id)return home();if(!g)$('act').classList.add('ld');let k=(location.hash.match(/^#k-(\w+)$/)||[])[1];const l=ls('wish-mine')||[];
  if(k){try{history.replaceState(null,'',id==HOST?location.pathname:'?t='+id)}catch{}api('get',{p_id:id}).then(r=>{if(r&&!l.some(o=>o.id==id))ls('wish-mine',[{id,key:k,title:r.title},...l])}).catch(()=>{})}else k=l.find(o=>o.id==id)?.key;enter(id,k||'')}
 
-const VER='20261231201641';async function fresh(){if(!LIVE||document.hidden||document.querySelector('dialog[open]'))return;try{const r=await fetch(IM+'../ver.txt?'+Date.now(),{cache:'no-store'}),v=r.ok&&(await r.text()).trim();if(!v||v==VER||sessionStorage.getItem('sowon-ver')==v)return;await fetch(location.pathname+location.search,{cache:'reload'});if(document.querySelector('dialog[open]'))return;sessionStorage.setItem('sowon-ver',v);location.reload()}catch{}}
+const VER='20261231201719';async function fresh(){if(!LIVE||document.hidden||document.querySelector('dialog[open]'))return;try{const r=await fetch(IM+'../ver.txt?'+Date.now(),{cache:'no-store'}),v=r.ok&&(await r.text()).trim();if(!v||v==VER||sessionStorage.getItem('sowon-ver')==v)return;await fetch(location.pathname+location.search,{cache:'reload'});if(document.querySelector('dialog[open]'))return;sessionStorage.setItem('sowon-ver',v);location.reload()}catch{}}
 fresh();setInterval(fresh,120000);document.addEventListener('visibilitychange',fresh);addEventListener('pageshow',e=>{if(e.persisted)fresh()});
 addEventListener('popstate',route);addEventListener('hashchange',()=>{if(/^#k-\w/.test(location.hash))route()});document.addEventListener('visibilitychange',()=>{if(g&&!document.hidden)load().catch(()=>{})});addEventListener('pageshow',e=>{if(e.persisted&&g)load().catch(()=>{})});route();setInterval(()=>{if(g&&!document.hidden)load().catch(()=>{})},30000);
 }
