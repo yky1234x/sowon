@@ -131,7 +131,7 @@ dialog{border:9px solid #faf0e0;border-radius:12px;outline:1.5px solid var(--gol
 <script src="../config.js"></script><script src="../qrcode.js"></script>
 <script>
 {
-const VER='20261231222730',IM='../img/',SWP='../sw.js',SWS='../',MN=m=>['','January','February','March','April','May','June','July','August','September','October','November','December'][m];
+const VER='20261231222959',IM='../img/',SWP='../sw.js',SWS='../',MN=m=>['','January','February','March','April','May','June','July','August','September','October','November','December'][m];
 const $=i=>document.getElementById(i),C=window.SOWON||{},LIVE=!!(C.url&&C.key),HOST='';
 const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
 const ERR={closed:"This meadow isn't taking letters right now.",full:'This meadow is full.',busy:'Lots of visitors right now. Please try again in a minute.',past:'That month has passed. Please pick another.',not_owner:"That key doesn't match. Please open your key link again.",not_found:"We couldn't find that meadow. Please check the link."};
@@ -268,7 +268,7 @@ function trail(t,dt){tailUp();const many=plain().length>14,P=new Set(plain());fo
   q.st=c.st=='gone'?'gone':c.st;const rd=ridge(px),near1=Math.max(0,Math.min(1,(py-rd)/70)),goalLift=q.st?0:q.off*size(py)*near1;q.lift=(q.lift||0)+(goalLift-(q.lift||0))*Math.min(1,dt*1.5);
   q.x=px;q.y=q.st?py:Math.min(fence(px),Math.max(rd+2,py+q.lift));q.drop=b.cut?c.drop:a.drop+(b.drop-a.drop)*u;
   const hid=q.st=='gone'||q.st&&q.drop>205*size(rd);q.b.hidden=hid;if(hid){place(q,dt);continue}q.wait=0;gait(q,x,y,t,Math.hypot(q.x-x,q.y-y)>60?0:dt);place(q,dt)}}
-let last=0;function tick(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(!still&&!document.hidden){for(const q of herd.values()){const x=q.x,y=q.y;step1(q,dt);if(q.st!='gone')gait(q,x,y,t,dt);place(q,dt)}trail(t,dt);meet(t);hello(t);zoom(dt);cross(dt);prints(t);flock(t);snow(t,dt)}if(held)follow();requestAnimationFrame(tick)}
+let last=0;function tick(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(!still&&!document.hidden){for(const q of herd.values()){const x=q.x,y=q.y;step1(q,dt);if(q.st!='gone')gait(q,x,y,t,dt);place(q,dt)}trail(t,dt);meet(t);hello(t);zoom(dt);cross(dt);prints(t);flock(t);snow(t,dt)}if(held){follow();fade(t)}requestAnimationFrame(tick)}
 
 
 const CHEER=true,HEART='<svg class="m" viewBox="0 0 40 30"><rect x="1" y="1" width="38" height="28" rx="3" fill="#fff8ec" stroke="#3f6f9f" stroke-width="1.5"/><path d="M20 25C9 17 11 7 16 7c2.600 0 4 2.500 4 2.500S21.400 7 24 7c5 0 7 10-4 18z" fill="#2f6fb0"/></svg>';
@@ -295,6 +295,8 @@ function scene(items,fresh){
   if(i.cheer&&!b.querySelector('.dt')){b.append(el('span',{className:'dt'+(i.gold?' au':'')}));setTimeout(()=>typeof sit=='function'&&sit())}
   b.setAttribute('aria-label',i.red?'Golden sheep with a New Year wish':i.cheer?'Blue sheep standing with four workers':i.e?'Sheep waiting for a letter':`Sheep with a letter opening in ${MN(i.m)}`);b.onclick=()=>i.red?bless(b):i.cheer?sign(i.id):tap(i,b);keep.add(i.id)});
  for(const[k,b]of old)if(!keep.has(k)){if(herd.has(k)){b.dataset.id='';b.classList.add('bye');setTimeout(()=>b.remove(),1300)}else b.remove();herd.delete(k);if(held==b)hush()}}
+
+let sayT='',sayB=null,sayAt=0;const HOV=matchMedia('(hover:hover)').matches;function fade(t){const s=$('say');if(s.hidden)return;const x=[...s.querySelectorAll('p')].map(p=>p.textContent).join('');if(x!=sayT||held!=sayB||HOV&&s.matches(':hover')||s.contains(document.activeElement)&&document.activeElement.matches(':focus-visible')){sayT=x;sayB=held;sayAt=t;return}if(t-sayAt>Math.min(20000,4000+45*x.length)){hush();sayB=null}}
 let held=null;function hush(){$('say').hidden=true;held=null}
 
 function follow(){const s=$('say');if(s.hidden||!held)return;const S=$('stage').getBoundingClientRect(),B=held.getBoundingClientRect(),w=s.offsetWidth,h=s.offsetHeight,cx=B.left+B.width/2-S.left,x=Math.min(S.width-w-10,Math.max(10,cx-w/2));let y=B.top-S.top-h-12;const u=y<8;if(u)y=B.bottom-S.top+12;s.classList.toggle('under',u);s.style.transform=`translate(${x}px,${y}px)`;s.style.setProperty('--ax',Math.min(w-20,Math.max(20,cx-x))+'px')}
