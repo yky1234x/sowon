@@ -131,7 +131,7 @@ dialog{border:9px solid #faf0e0;border-radius:12px;outline:1.5px solid var(--gol
 <script src="../config.js"></script><script src="../qrcode.js"></script>
 <script>
 {
-const VER='20261231224517',IM='../img/',SWP='../sw.js',SWS='../',MN=m=>['','January','February','March','April','May','June','July','August','September','October','November','December'][m];
+const VER='20261231224830',IM='../img/',SWP='../sw.js',SWS='../',MN=m=>['','January','February','March','April','May','June','July','August','September','October','November','December'][m];
 const $=i=>document.getElementById(i),C=window.SOWON||{},LIVE=!!(C.url&&C.key),HOST='';
 const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
 const ERR={closed:"This meadow isn't taking letters right now.",full:'This meadow is full.',busy:'Lots of visitors right now. Please try again in a minute.',past:'That month has passed. Please pick another.',not_owner:"That key doesn't match. Please open your key link again.",not_found:"We couldn't find that meadow. Please check the link."};
@@ -225,7 +225,7 @@ let tryst=null,meetAt=performance.now()+9000,lastPair='';
 function meet(t){if(tryst){const{a,b,c}=tryst,gone=[a,b].some(q=>q.st||!herd.has(q.b.dataset.id)||herd.get(q.b.dataset.id)!=q);
   if(gone||!tryst.hi&&t-tryst.t>22000||tryst.hi&&t-tryst.hi>4600){for(const q of[a,b]){delete q.meet;if(!q.st)q.wait=q==a?.3:1.1}tryst=null;meetAt=t+R(12000,20000);return}
   if(!tryst.hi&&a.meet.ok&&b.meet.ok){tryst.hi=t+500;const nod=(q,d)=>q.leg[4].animate([{rotate:'0deg'},{rotate:'3.5deg'},{rotate:'0deg'},{rotate:'2.5deg'},{rotate:'0deg'}],{duration:1900,delay:d,easing:'ease-in-out'});nod(a,900);nod(b,1500);setTimeout(()=>{if(!tryst)return;baa(a);const k=size(a.y),h=el('i',{className:'luv',innerHTML:'<svg viewBox="0 0 24 24"><path d="M12 21C3 14 4 5 9 5c2 0 3 2 3 2s1-2 3-2c5 0 6 9-3 16z" fill="#c94a63"/></svg>'});h.setAttribute('aria-hidden','true');h.style.left=c/12.8+'%';h.style.top=(a.y-225*k)/15.47+'%';h.style.width=Math.max(4.5,8*k)+'%';$('stage').append(h);setTimeout(()=>h.remove(),3000)},1400);setTimeout(()=>tryst&&baa(b),2500)}return}
- if(t<meetAt)return;meetAt=t+1500;const v=['red','cheer','gold'].map(k=>herd.get(k)).filter(q=>q&&!q.st&&!q.over&&held!=q.b);let best=null;
+ if(t<meetAt)return;{const w=(t-2500)%42e3;if(w<21e3||w>33e3){meetAt=t+800;return}}meetAt=t+1500;const v=['red','cheer','gold'].map(k=>herd.get(k)).filter(q=>q&&!q.st&&!q.over&&held!=q.b);let best=null;
  for(let i=0;i<v.length;i++)for(let j=i+1;j<v.length;j++){const[a,b]=v[i].x<v[j].x?[v[i],v[j]]:[v[j],v[i]],id=a.b.dataset.id+b.b.dataset.id,W=b.x-a.x,H=Math.abs(a.y-b.y);for(let n=0;n<24;n++){const y=(a.y+b.y)/2+R(-40,110),k=size(y),g=122*k,c=R(Math.max(X0+g,a.x-150),Math.min(X1-g,b.x+150)),x1=c-g,x2=c+g;if(!(y>Math.max(ridge(x1),ridge(x2))+24&&y<Math.min(fence(x1),fence(x2))-6))continue;if(Math.abs(y-a.y)>.2*Math.abs(x1-a.x)+8||Math.abs(y-b.y)>.2*Math.abs(x2-b.x)+8)continue;const sc=Math.abs(x1-a.x)+Math.abs(x2-b.x)+([a,b].map(q=>q.b.dataset.id).sort().join()==lastPair?500:0)-(y-900)*.9+[...herd.values(),...tails].filter(q=>q!=a&&q!=b&&!q.st&&q.y>y-20&&Math.abs(q.x-c)<300*k&&q.y<y+260*k).length*260;if(!best||sc<best.sc)best={sc,a,b,c,y,x1,x2}}}
  if(!best)return;const{a,b,c,y,x1,x2}=best;lastPair=[a,b].map(q=>q.b.dataset.id).sort().join();tryst={a,b,c,t,hi:0};document.querySelectorAll('.dt.on').forEach(e=>e.classList.remove('on'));for(const[q,x,f]of[[a,x1,1],[b,x2,-1]]){q.meet={f};q.tx=x;q.ty=y;q.v=30;q.wait=0;q.over=0;q.age=0}}
 
@@ -409,7 +409,7 @@ const HRT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C3 14 4 5 
 ]};let bi={},bw=0;const LIVEB=w=>{const d=TD();return BOARD[w].filter(x=>(!x.from||x.from<=d)&&(!x.to||d<=x.to))},NOWB=w=>{const l=LIVEB(w);return l[(bi[w]||0)%l.length]},
 sign=w=>{const x=NOWB(w);x&&x.go?x.go():g&&g.u&&g.u.t?mine2():cheer()},DT=w=>document.querySelector(`.sheep[data-id=${w}] .dt`),
 board=()=>{for(const w in BOARD){const t=DT(w),x=NOWB(w);if(!t||!x||t.dataset.t==x.t())continue;t.dataset.t=x.t();t.innerHTML=x.heart?HRT:'';t.append(x.t());t.onclick=x.tag?e=>{if(x.tag()!==0)e.stopPropagation()}:null;if(x.ad)t.append(el('i',{textContent:'Ad'}))}},
-tag=()=>{const k=Object.keys(BOARD),w=k[bw++%k.length],t=DT(w);if(!document.hidden&&t&&!tryst){board();t.classList.add('on')}setTimeout(()=>{t&&t.classList.remove('on');setTimeout(()=>{bi[w]=(bi[w]||0)+1;tag()},3e3)},4e3)};setTimeout(tag,2500);
+tag=()=>{if(document.hidden)return;const t=performance.now(),w=(t-2500)%42e3,c=w<9e3?0:1;bi.cheer=c;bi.gold=t/14e3|0;board();const a=DT('cheer'),b=DT('gold');a&&a.classList.toggle('on',!(tryst&&tryst.hi)&&w>=0&&w<22e3);b&&b.classList.toggle('on',!tryst&&t%14e3>5e3&&t%14e3<9e3)};setTimeout(()=>setInterval(tag,300),2500);
 
 
 const SIT=[['2026-09-06',''],['2026-08-24','']],DAY=([a,z])=>Math.round((Date.parse(z||TD())-Date.parse(a))/864e5)+1,DTS=()=>SIT.map(DAY),sit=()=>{const[a,b]=DTS();$('sd1').textContent='Day '+a;$('sd2').textContent='Day '+b;board()};setInterval(sit,6e4);
