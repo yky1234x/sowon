@@ -161,9 +161,12 @@ const ridge=x=>{for(let i=1;i<RG.length;i++)if(x<=RG[i][0]){const[a,b]=RG[i-1],[
 const near=(q,x,y)=>q.st?9999:Math.hypot(q.x-x,(q.y-y)*2)/size((q.y+y)/2);
 /* 양 그림은 옆모습이라 옆으로 걷고, 언덕은 완만하게 비스듬히(지그재그) 오르내린다 */
 const SLOPE=.24,easy=(q,x,y)=>Math.abs(x-q.x)>170*size(q.y)&&Math.abs(y-q.y)<=SLOPE*Math.abs(x-q.x);
-function spot(me){let best,bd=-1;const go=me.x!==undefined;for(let i=0;i<60;i++){const x=R(X0,X1),a=ridge(x)+8;let y=a+(fence(x)-a)*Math.random();
-  if(go){const m=SLOPE*Math.abs(x-me.x);y=me.y+R(-m,m);if(y<a||y>fence(x)||!easy(me,x,y))continue}
-  const d=Math.min(420,...[...herd.values()].filter(q=>q!=me).map(q=>Math.min(near(q,x,y),near({x:q.tx,y:q.ty},x,y))));if(d>bd){bd=d;best=[x,y]}}
+/* 붉은 양과 짝 세 마리는 무리를 지어 다닌다 */
+let redAt=performance.now();const red=()=>herd.get('red'),mates=()=>[...herd.values()].filter(q=>!q.red).slice(0,3),pal=q=>q.red||mates().includes(q);
+const anchor=q=>{const r=red();if(!q.red)return r&&r!=q&&!r.st?[r.tx,r.ty]:null;const m=mates().filter(o=>!o.st);return m.length?[m.reduce((a,o)=>a+o.tx,0)/m.length,m.reduce((a,o)=>a+o.ty,0)/m.length]:null};
+function spot(me){let best,bd=-1e9;const go=me.x!==undefined,an=pal(me)?anchor(me):null;for(let i=0;i<60;i++){const x=R(X0,X1),a=ridge(x)+8;let y=a+(fence(x)-a)*Math.random();
+  if(go){const m=SLOPE*Math.abs(x-me.x);y=me.y+R(-m,m);if(y<a||y>fence(x)||me.red&&y>Math.max(me.y,a+(fence(x)-a)*.6)||!easy(me,x,y))continue}
+  const d=Math.min(420,...[...herd.values()].filter(q=>q!=me).map(q=>Math.min(near(q,x,y),near({x:q.tx,y:q.ty},x,y))))-0;const sc=an?Math.min(d,210)*1.6-Math.abs(near({x:an[0],y:an[1]},x,y)-250):d;if(sc>bd){bd=sc;best=[x,y]}}
  if(!best){const x=me.x>640?X0+40:X1-40;best=[x,Math.min(fence(x),Math.max(ridge(x)+8,me.y))]}return best}
 /* 발자국: 걸은 자리에 발굽 자국이 남고 18초에 걸쳐 눈에 덮이듯 사라진다 */
 let marks=[],drawn=0;const LIFE=18,pc=$('prints').getContext('2d');
@@ -186,15 +189,16 @@ const MAXF=12;let nextUp=2;
 const field=()=>[...herd.values()].filter(q=>!q.st||q.st=='rise').length,floor=()=>{const n=Math.min(herd.size,MAXF);return n<4?n:Math.max(3,Math.ceil(n*.65))};
 const gate=()=>Math.random()<.5?R(170,440):R(760,1110);
 const floor0=n=>{n=Math.min(n,MAXF);return n<4?n:Math.max(3,Math.ceil(n*.65))};function hide(q){q.st='gone';q.at=performance.now();q.b.hidden=true;q.b.classList.remove('go1')}
-function rise(q){q.x=gate();q.st='rise';q.drop=230*size(ridge(q.x));q.y=ridge(q.x);q.dir=Math.random()<.5?-1:1;q.b.hidden=false;q.b.classList.toggle('flip',q.dir<0);q.b.classList.add('go1');0}
-function next(q){if(!q.red&&herd.size>3&&field()>floor()&&held!=q.b&&Math.random()<.6){for(let i=0;i<30;i++){const x=gate();if(easy(q,x,ridge(x))){q.over=1;q.tx=x;q.ty=ridge(x);q.v=R(24,32);q.wait=0;return}}
-  aim(q);for(let i=0;i<3;i++){const[x,y]=spot(q);if(y<q.ty){q.tx=x;q.ty=y}}return}aim(q)}
-function cross(dt){nextUp-=dt;if(nextUp>0)return;nextUp=R(3,6);const g=[...herd.values()].filter(q=>q.st=='gone').sort((a,b)=>a.at-b.at);if(g.length&&field()<Math.min(MAXF,herd.size)&&(performance.now()-g[0].at>3500||!g[0].seen)){g[0].seen=1;rise(g[0])}}
+function rise(q){q.x=gate();const rd=red();if(q.red)redAt=performance.now();else if(pal(q)&&rd&&!rd.st&&performance.now()-redAt<15000){const x=rd.x+(Math.random()<.5?-1:1)*R(70,130);q.x=x>300&&x<440||x>760&&x<1100||x>170&&x<=300?x:q.x}q.st='rise';q.drop=230*size(ridge(q.x));q.y=ridge(q.x);q.dir=Math.random()<.5?-1:1;q.b.hidden=false;q.b.classList.toggle('flip',q.dir<0);q.b.classList.add('go1');0}
+const mayGo=q=>{if(held==q.b||herd.size<4)return false;const r=red();if(q.red)return performance.now()-redAt>14000&&field()>2;return pal(q)&&r&&(r.over||r.st=='down'||r.st=='gone')?field()>2:field()>floor()};
+function next(q){if(mayGo(q)&&Math.random()<(q.red?1:pal(q)&&red()&&(red().over||red().st)?.95:pal(q)?.25:.6)){for(let i=0;i<30;i++){const x=gate();if(easy(q,x,ridge(x))){q.over=1;q.tx=x;q.ty=ridge(x);q.v=q.red?38:R(24,32);q.wait=0;return}}
+  aim(q);if(q.red){q.wait0=1;q.v=40}for(let i=0;i<(q.red?25:3);i++){const[x,y]=spot(q);if(y<q.ty){q.tx=x;q.ty=y}}return}aim(q)}
+function cross(dt){nextUp-=dt;if(nextUp>0)return;nextUp=R(3,6);const rd=red();if(rd&&rd.st=='gone'){if(performance.now()-rd.at>4500){rise(rd);nextUp=1.4}else nextUp=.6;return}const g=[...herd.values()].filter(q=>q.st=='gone').sort((a,b)=>a.at-b.at);if(g.length&&field()<Math.min(MAXF,herd.size)&&(performance.now()-g[0].at>3500||!g[0].seen)){g[0].seen=1;rise(g[0])}}
 function step1(q,dt){
  if(q.st=='gone')return;
  if(q.st){const k=size(ridge(q.x)),h=230*k;q.x+=q.dir*30*k*dt;q.y=ridge(q.x);q.drop+=(q.st=='down'?1:-1)*h/9*dt;if(q.st=='down'&&q.drop>h)hide(q);else if(q.st=='rise'&&q.drop<=0){q.st='';q.drop=0;q.age=0;aim(q)}return}
  if(q.wait>0){q.wait-=dt;if(q.wait<=0)next(q);q.b.classList.remove('go1');return}
- const dx=q.tx-q.x,dy=q.ty-q.y,d=Math.hypot(dx,dy);if(Math.abs(dx)<4){if(q.over&&Math.abs(dy)<14){q.over=0;if(field()>floor()&&held!=q.b){q.st='down';q.drop=0;q.dir=q.b.classList.contains('flip')?-1:1;return}}q.over=0;q.wait=R(2,6);return}
+ const dx=q.tx-q.x,dy=q.ty-q.y,d=Math.hypot(dx,dy);if(Math.abs(dx)<4){if(q.over&&Math.abs(dy)<14){q.over=0;if((pal(q)?field()>2:field()>floor())&&held!=q.b){q.st='down';q.drop=0;q.dir=q.b.classList.contains('flip')?-1:1;return}}q.over=0;q.wait=q.wait0?.4:R(2,6);q.wait0=0;return}
  let vx=dx/d,vy=dy/d;for(const o of herd.values())if(o!=q){const n=near(o,q.x,q.y);if(n<190&&n>1){const f=(190-n)/190*.9;vy+=(q.y>=o.y?1:-1)*f;vx+=(q.x-o.x)/n*f*.4}}
  const s=dx<0?-1:1;vx=s*Math.max(.5,Math.abs(vx));vy=Math.max(-.28*Math.abs(vx),Math.min(.28*Math.abs(vx),vy));const n=Math.hypot(vx,vy)||1,k=size(q.y),sp=q.v*k*Math.min(1,d/(40*k)+.35);q.x+=vx/n*sp*dt;q.y=Math.min(fence(q.x),Math.max(ridge(q.x)+(q.over?0:4),q.y+vy/n*sp*dt));q.age=(q.age||0)+dt;if(q.age>70){q.age=0;q.over=0;q.wait=R(1,3)}
  q.b.classList.toggle('flip',dx<0);q.b.classList.add('go1');0}
