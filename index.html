@@ -34,13 +34,11 @@ main{display:grid}
 .pouch.new{animation:drop 1.2s cubic-bezier(.3,1.5,.5,1)}
 @keyframes sway{from{rotate:-3deg}to{rotate:3deg}}@keyframes drop{from{translate:0 -30cqw;opacity:0}}
 #stage .sheep{left:0;top:0;width:20%;transform-origin:0 0;will-change:transform}
-.sheep::before{content:"";position:absolute;left:-8%;right:14%;bottom:-3%;height:15%;border-radius:50%;background:radial-gradient(closest-side,#7a3f6466,#7a3f6400)}
-.sheep .b{position:relative;display:block;width:100%;flex:none;transition:scale .6s ease-in-out;aspect-ratio:400/299}.sheep.flip .b{scale:-1 1}.sheep .b>*{position:absolute;inset:0}
+.sheep .b::before{content:"";position:absolute;left:-6%;right:12%;bottom:-3%;height:17%;border-radius:50%;background:radial-gradient(closest-side,#7a3f6466,#7a3f6400)}
+.sheep .b{position:relative;display:block;width:100%;flex:none;transform:skewY(var(--sk,-6.8deg));transform-origin:50% 98%;transition:scale .5s ease-in-out;aspect-ratio:400/299}.sheep.flip .b{scale:-1 1}.sheep .b>*{position:absolute;inset:0}
 .sheep .m{left:71%;top:40%;right:auto;bottom:auto;width:19%;rotate:8deg}
-.l1{clip-path:polygon(0 66%,10.4% 66%,10.4% 100%,0 100%);transform-origin:6% 69%}.l2{clip-path:polygon(15% 73%,25.4% 73%,25.4% 100%,15% 100%);transform-origin:19% 76%}
-.l3{clip-path:polygon(58% 77%,65.7% 77%,65.7% 100%,58% 100%);transform-origin:62% 79%}.l4{clip-path:polygon(65.7% 76%,75% 76%,75% 100%,65.7% 100%);transform-origin:68% 78%}
-.go1 .l1,.go1 .l4{animation:leg var(--c,1s) ease-in-out infinite alternate}.go1 .l2,.go1 .l3{animation:leg var(--c,1s) ease-in-out infinite alternate-reverse}.go1 .t{animation:bob calc(var(--c,1s)/2) ease-in-out infinite alternate}
-@keyframes leg{from{rotate:-10deg}to{rotate:10deg}}@keyframes bob{to{translate:0 -1.2%}}
+.l1{clip-path:polygon(0 66%,11.2% 66%,11.2% 100%,0 100%);transform-origin:6% 60.9%}.l2{clip-path:polygon(15% 73%,25.4% 73%,25.4% 100%,15% 100%);transform-origin:20% 56.9%}
+.l3{clip-path:polygon(58% 77%,65.6% 77%,65.6% 100%,58% 100%);transform-origin:62% 69.6%}.l4{clip-path:polygon(65.8% 76%,75% 76%,75% 100%,65.8% 100%);transform-origin:68% 65.2%}
 #say{position:absolute;left:0;top:0;width:max-content;max-width:min(68%,340px);background:var(--card);border-radius:18px;padding:12px 16px;box-shadow:0 6px 20px #5a203045;z-index:3000;font-size:16px;line-height:1.5}#say p{white-space:pre-wrap;max-height:36cqw;overflow:auto}#say::after{content:"";position:absolute;left:var(--ax,50%);bottom:-7px;width:16px;height:16px;margin-left:-8px;background:var(--card);rotate:45deg}#say.under::after{bottom:auto;top:-7px}#hill{position:absolute;inset:0;z-index:10;pointer-events:none;background:url(img/scene.jpg) center/100% 100%;clip-path:polygon(0.00% 59.41%,7.81% 58.56%,15.62% 57.40%,24.22% 55.59%,31.25% 53.39%,37.50% 51.71%,42.19% 50.81%,53.91% 50.42%,62.50% 52.49%,70.31% 54.49%,76.56% 55.98%,85.94% 57.72%,93.75% 59.08%,100.00% 60.25%,100% 100%,0 100%)}#prints{z-index:11;position:absolute;left:0;bottom:0;width:100%;height:49.58%;pointer-events:none}#mv{right:12px;top:12px;z-index:2900}#stage #mv{padding:6px 14px;min-height:44px;border-radius:999px;background:#fffaf7d9;font-size:15px}
 #stage #say button{position:static;min-height:44px;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;margin-top:8px}
 #act{display:grid;grid-template-columns:1fr 1fr;gap:10px}#act button{background:var(--red);border-color:var(--red);color:#fff;font-weight:700;font-size:18px;min-height:60px;gap:8px;padding:6px 10px}#act button+button{background:#fffaf7;color:var(--red)}#act img{height:44px;width:auto}
@@ -134,18 +132,25 @@ const X0=150,X1=1130,R=(a,b)=>a+Math.random()*(b-a),RG=[[0,919],[100,906],[200,8
 const ridge=x=>{for(let i=1;i<RG.length;i++)if(x<=RG[i][0]){const[a,b]=RG[i-1],[c,d]=RG[i];return b+(d-b)*Math.max(0,(x-a)/(c-a))}return 932},fence=x=>1280+Math.max(0,x)*.17,size=y=>.24+.8*Math.max(0,(y-795)/490)**1.1;
 const near=(q,x,y)=>q.st?9999:Math.hypot(q.x-x,(q.y-y)*2)/size((q.y+y)/2);
 /* 양 그림은 옆모습이라 옆으로 걷고, 언덕은 완만하게 비스듬히(지그재그) 오르내린다 */
-const SLOPE=.34,easy=(q,x,y)=>Math.abs(x-q.x)>170*size(q.y)&&Math.abs(y-q.y)<=SLOPE*Math.abs(x-q.x);
+const SLOPE=.24,easy=(q,x,y)=>Math.abs(x-q.x)>170*size(q.y)&&Math.abs(y-q.y)<=SLOPE*Math.abs(x-q.x);
 function spot(me){let best,bd=-1;const go=me.x!==undefined;for(let i=0;i<60;i++){const x=R(X0,X1),a=ridge(x)+8;let y=a+(fence(x)-a)*Math.random();
   if(go){const m=SLOPE*Math.abs(x-me.x);y=me.y+R(-m,m);if(y<a||y>fence(x)||!easy(me,x,y))continue}
   const d=Math.min(420,...[...herd.values()].filter(q=>q!=me).map(q=>Math.min(near(q,x,y),near({x:q.tx,y:q.ty},x,y))));if(d>bd){bd=d;best=[x,y]}}
  if(!best){const x=me.x>640?X0+40:X1-40;best=[x,Math.min(fence(x),Math.max(ridge(x)+8,me.y))]}return best}
 /* 발자국: 걸은 자리에 발굽 자국이 남고 18초에 걸쳐 눈에 덮이듯 사라진다 */
 let marks=[],drawn=0;const LIFE=18,pc=$('prints').getContext('2d');
-function mark(q,px,py,t){const dx=q.x-px,d=Math.hypot(dx,q.y-py),k=size(q.y);q.gone=(q.gone||0)+d;if(!d||q.gone<21*k)return;q.gone=0;q.side=!q.side;const f=dx<0?-1:1;
- marks.push({x:q.x+f*(q.side?32:46)*k,y:q.y-(q.side?3:13)*k,a:Math.atan2(q.y-py,dx),k,t});if(marks.length>900)marks.shift()}
+/* 네 발굽의 실제 위치 [x, 바닥 y, 걸음 차례]. 디딘 발은 땅에 붙어 있고, 닿는 순간 그 자리에 자국이 찍힌다 */
+const FT=[[21,272,0],[83,260,.5],[251,298,.25],[282,285,.75]],STR=34,DUTY=.6,AMP=16,TILT=.12,LEG=90;
+function gait(q,px,py,t,dt){const k=size(q.y),dx=q.x-px,dy=q.y-py,go=!q.st&&q.wait>0?0:Math.hypot(dx,dy)>1e-4?1:0,f=q.b.classList.contains('flip')?-1:1,u=.64*k,o=q.n||0;
+ q.amp=(q.amp||0)+((go?1:0)-(q.amp||0))*Math.min(1,dt*5);const m=go&&!q.st&&Math.abs(dx)>1e-5?Math.max(-.3,Math.min(.3,dy/Math.abs(dx))):0;q.m=(q.m||0)+(m-(q.m||0))*Math.min(1,dt*3);
+ q.n=o+Math.hypot(dx,dy)/(STR*k);const tn=q.m-TILT;q.b.style.setProperty('--sk',Math.atan(tn).toFixed(4)+'rad');
+ FT.forEach(([x,y,c],i)=>{const p=(q.n+c)%1,s=(p-DUTY)/(1-DUTY),w=p<DUTY?AMP*(1-2*p/DUTY):-AMP+2*AMP*s*s*(3-2*s),up=p<DUTY?0:Math.sin(s*Math.PI)*7,e=q.leg[i].style;
+  e.rotate=(-Math.asin(w*q.amp/LEG)).toFixed(4)+'rad';e.translate=`0 ${(-up*q.amp/2.99).toFixed(2)}%`;
+  if(go&&!q.st&&Math.floor(q.n+c)>Math.floor(o+c)){const fx=x+AMP*q.amp-200;marks.push({x:q.x+f*fx*u,y:q.y+(y-293+fx*tn)*u-1.5*k,a:Math.atan2(q.m,f),k,t})}});
+ q.leg[4].style.translate=`0 ${(-Math.abs(Math.sin(q.n*2*Math.PI))*q.amp*.6).toFixed(2)}%`;if(marks.length>1600)marks.splice(0,200)}
 function prints(t){if(t-drawn<90)return;drawn=t;pc.clearRect(0,0,1280,767);marks=marks.filter(m=>t-m.t<LIFE*1000);
  for(const m of marks){const o=Math.min(1,(1-(t-m.t)/LIFE/1000)*1.8);pc.save();pc.translate(m.x,m.y-780);pc.scale(m.k,m.k*.62);pc.rotate(m.a);
-  for(const i of[-1,1]){pc.fillStyle=`rgba(255,255,255,${.75*o})`;pc.beginPath();pc.ellipse(0,i*3.6+2.4,7.5,3,0,0,7);pc.fill();pc.fillStyle=`rgba(136,84,128,${.62*o})`;pc.beginPath();pc.ellipse(0,i*3.6,7.5,2.8,i*.12,0,7);pc.fill()}pc.restore()}}
+  for(const i of[-1,1]){pc.fillStyle=`rgba(255,255,255,${.75*o})`;pc.beginPath();pc.ellipse(0,i*2.9+2.2,6,2.4,0,0,7);pc.fill();pc.fillStyle=`rgba(136,84,128,${.62*o})`;pc.beginPath();pc.ellipse(0,i*2.9,6,2.3,i*.12,0,7);pc.fill()}pc.restore()}}
 function aim(q,v=R(19,30)){[q.tx,q.ty]=spot(q);q.v=v;q.wait=0}
 function place(q){const k=size(q.y);q.b.style.transform=`translate(${q.x/12.8}cqw,${(q.y+(q.drop||0))/12.8}cqw) scale(${k.toFixed(3)}) translate(-50%,-98%)`;q.b.style.zIndex=q.st?5:Math.round(q.y);return k}
 /* 언덕 너머: 능선을 넘어 내려가면 뒤편에 숨고, 다른 양이 능선 위로 올라온다 */
@@ -153,7 +158,7 @@ const MAXF=12;let nextUp=2;
 const field=()=>[...herd.values()].filter(q=>!q.st||q.st=='rise').length,floor=()=>{const n=Math.min(herd.size,MAXF);return n<4?n:Math.max(3,Math.ceil(n*.65))};
 const gate=()=>Math.random()<.5?R(170,440):R(760,1110);
 const floor0=n=>{n=Math.min(n,MAXF);return n<4?n:Math.max(3,Math.ceil(n*.65))};function hide(q){q.st='gone';q.at=performance.now();q.b.hidden=true;q.b.classList.remove('go1')}
-function rise(q){q.x=gate();q.st='rise';q.drop=230*size(ridge(q.x));q.y=ridge(q.x);q.dir=Math.random()<.5?-1:1;q.b.hidden=false;q.b.classList.toggle('flip',q.dir<0);q.b.classList.add('go1');q.b.style.setProperty('--c','.9s')}
+function rise(q){q.x=gate();q.st='rise';q.drop=230*size(ridge(q.x));q.y=ridge(q.x);q.dir=Math.random()<.5?-1:1;q.b.hidden=false;q.b.classList.toggle('flip',q.dir<0);q.b.classList.add('go1');0}
 function next(q){if(herd.size>3&&field()>floor()&&held!=q.b&&Math.random()<.6){for(let i=0;i<30;i++){const x=gate();if(easy(q,x,ridge(x))){q.over=1;q.tx=x;q.ty=ridge(x);q.v=R(24,32);q.wait=0;return}}
   aim(q);for(let i=0;i<3;i++){const[x,y]=spot(q);if(y<q.ty){q.tx=x;q.ty=y}}return}aim(q)}
 function cross(dt){nextUp-=dt;if(nextUp>0)return;nextUp=R(3,6);const g=[...herd.values()].filter(q=>q.st=='gone').sort((a,b)=>a.at-b.at);if(g.length&&field()<Math.min(MAXF,herd.size)&&(performance.now()-g[0].at>3500||!g[0].seen)){g[0].seen=1;rise(g[0])}}
@@ -163,15 +168,15 @@ function step1(q,dt){
  if(q.wait>0){q.wait-=dt;if(q.wait<=0)next(q);q.b.classList.remove('go1');return}
  const dx=q.tx-q.x,dy=q.ty-q.y,d=Math.hypot(dx,dy);if(Math.abs(dx)<4){if(q.over&&Math.abs(dy)<14){q.over=0;if(field()>floor()&&held!=q.b){q.st='down';q.drop=0;q.dir=q.b.classList.contains('flip')?-1:1;return}}q.over=0;q.wait=R(2,6);return}
  let vx=dx/d,vy=dy/d;for(const o of herd.values())if(o!=q){const n=near(o,q.x,q.y);if(n<190&&n>1){const f=(190-n)/190*.9;vy+=(q.y>=o.y?1:-1)*f;vx+=(q.x-o.x)/n*f*.4}}
- const s=dx<0?-1:1;vx=s*Math.max(.5,Math.abs(vx));vy=Math.max(-.4*Math.abs(vx),Math.min(.4*Math.abs(vx),vy));const n=Math.hypot(vx,vy)||1,k=size(q.y),sp=q.v*k*Math.min(1,d/(40*k)+.35);q.x+=vx/n*sp*dt;q.y=Math.min(fence(q.x),Math.max(ridge(q.x)+(q.over?0:4),q.y+vy/n*sp*dt));q.age=(q.age||0)+dt;if(q.age>70){q.age=0;q.over=0;q.wait=R(1,3)}
- q.b.classList.toggle('flip',dx<0);q.b.classList.add('go1');q.b.style.setProperty('--c',(22/Math.max(sp/k,12)).toFixed(2)+'s')}
-let last=0;function tick(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(!still&&!document.hidden){for(const q of herd.values()){const x=q.x,y=q.y;step1(q,dt);if(!q.st)mark(q,x,y,t);place(q)}cross(dt);prints(t)}if(held)follow();requestAnimationFrame(tick)}
+ const s=dx<0?-1:1;vx=s*Math.max(.5,Math.abs(vx));vy=Math.max(-.28*Math.abs(vx),Math.min(.28*Math.abs(vx),vy));const n=Math.hypot(vx,vy)||1,k=size(q.y),sp=q.v*k*Math.min(1,d/(40*k)+.35);q.x+=vx/n*sp*dt;q.y=Math.min(fence(q.x),Math.max(ridge(q.x)+(q.over?0:4),q.y+vy/n*sp*dt));q.age=(q.age||0)+dt;if(q.age>70){q.age=0;q.over=0;q.wait=R(1,3)}
+ q.b.classList.toggle('flip',dx<0);q.b.classList.add('go1');0}
+let last=0;function tick(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(!still&&!document.hidden){for(const q of herd.values()){const x=q.x,y=q.y;step1(q,dt);if(q.st!='gone')gait(q,x,y,t,dt);place(q)}cross(dt);prints(t)}if(held)follow();requestAnimationFrame(tick)}
 function scene(items,fresh){
  const P=items.filter(i=>i.k=='pouch').slice(-SL.length),H=items.filter(i=>i.k=='sheep').slice(-MAXS),T=$('things'),old=new Map([...T.children].map(b=>[b.dataset.id,b])),keep=new Set;
  P.forEach((i,n)=>{let b=old.get(i.id);if(!b){b=el('button',{className:'pouch'+(i.id==fresh?' new':'')});b.dataset.id=i.id;b.innerHTML=`<img src="img/p${n%3}.png" alt="">`;b.style.animationDelay=i.id==fresh?'0s':-(n*.7)+'s';T.append(b)}
   b.style.left=(SL[n][0]-45)/12.8+'%';b.style.top=(SL[n][1]-6)/15.47+'%';b.setAttribute('aria-label',`${i.m}월에 열리는 복주머니`);b.onclick=()=>tap(i,b);keep.add(i.id)});
  H.forEach(i=>{let b=old.get(i.id);if(!b){b=el('button',{className:'sheep'});b.dataset.id=i.id;b.innerHTML='<span class="b"><img class="l2" src="img/sheep.png" alt=""><img class="l4" src="img/sheep.png" alt=""><img class="l1" src="img/sheep.png" alt=""><img class="l3" src="img/sheep.png" alt=""><span class="t"><img src="img/body.png" alt="">'+env.replace('class="m"','class="m" style="position:absolute"')+'</span></span>';T.append(b);
-   const q={b},[x,y]=spot(q);q.x=q.tx=x;q.y=q.ty=y;herd.set(i.id,q);if(i.id==fresh&&!still){q.x=-150;q.y=R(1150,1260);aim(q,85)}else{b.classList.toggle('flip',Math.random()<.4);if(Math.random()<.3)q.wait=R(1,4);else aim(q)}if(i.id!=fresh&&!still&&field()>floor0(H.length))hide(q);if(i.id!=fresh&&still&&field()>MAXF)hide(q);place(q)}
+   const q={b,leg:['.l1','.l2','.l3','.l4','.t'].map(c=>b.querySelector(c))},[x,y]=spot(q);q.x=q.tx=x;q.y=q.ty=y;herd.set(i.id,q);if(i.id==fresh&&!still){q.x=-150;q.y=R(1150,1260);aim(q,85)}else{b.classList.toggle('flip',Math.random()<.4);if(Math.random()<.3)q.wait=R(1,4);else aim(q)}if(i.id!=fresh&&!still&&field()>floor0(H.length))hide(q);if(i.id!=fresh&&still&&field()>MAXF)hide(q);place(q)}
   b.setAttribute('aria-label',`${i.m}월에 열리는 편지를 가진 양`);b.onclick=()=>tap(i,b);keep.add(i.id)});
  for(const[k,b]of old)if(!keep.has(k)){b.remove();herd.delete(k);if(held==b)hush()}}
 let held=null;function hush(){$('say').hidden=true;held=null}
