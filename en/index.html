@@ -37,7 +37,7 @@ main{display:grid}
 @keyframes sway{from{rotate:-3deg}to{rotate:3deg}}@keyframes drop{from{translate:0 -30cqw;opacity:0}}
 #stage .sheep{left:0;top:0;width:20%;transform-origin:0 0;will-change:transform}
 .sheep .b::before{content:"";position:absolute;left:-6%;right:12%;bottom:-3%;height:17%;border-radius:50%;opacity:var(--sh,1);background:radial-gradient(closest-side,#7a3f6466,#7a3f6400)}
-.sheep .b{position:relative;display:block;width:100%;flex:none;transform:skewY(var(--sk,-6.8deg));transform-origin:50% 98%;aspect-ratio:400/299}#stage .sheep{animation:come 1.2s ease-out}#stage .sheep.bye{opacity:0;transition:opacity 1.2s;pointer-events:none}@keyframes come{from{opacity:0}}.sheep .b>*{position:absolute;inset:0}
+.sheep .b{position:relative;display:block;width:100%;flex:none;transform:skewY(var(--sk,-6.8deg));transform-origin:50% 98%;aspect-ratio:400/299}#stage .sheep{animation:come 1.2s ease-out}#stage:not(.ok) .sheep{animation:none;visibility:hidden}#act.ld{visibility:hidden}#stage .sheep.bye{opacity:0;transition:opacity 1.2s;pointer-events:none}@keyframes come{from{opacity:0}}.sheep .b>*{position:absolute;inset:0}
 .sheep .m{left:71%;top:40%;right:auto;bottom:auto;width:19%;rotate:8deg}
 .l1{clip-path:polygon(0 66%,11.2% 66%,11.2% 100%,0 100%);transform-origin:6% 60.9%}.l2{clip-path:polygon(15% 73%,25.4% 73%,25.4% 100%,15% 100%);transform-origin:20% 56.9%}
 .l3{clip-path:polygon(58% 77%,65.6% 77%,65.6% 100%,58% 100%);transform-origin:62% 69.6%}.l4{clip-path:polygon(65.8% 76%,75% 76%,75% 100%,65.8% 100%);transform-origin:68% 65.2%}
@@ -119,7 +119,7 @@ dialog{border:9px solid #faf0e0;border-radius:12px;outline:1.5px solid var(--gol
 <script src="../config.js"></script><script src="../qrcode.js"></script>
 <script>
 {
-const SWP='../sw.js',SWS='../',MN=m=>['','January','February','March','April','May','June','July','August','September','October','November','December'][m];
+const IM='../img/',SWP='../sw.js',SWS='../',MN=m=>['','January','February','March','April','May','June','July','August','September','October','November','December'][m];
 const $=i=>document.getElementById(i),C=window.SOWON||{},LIVE=!!(C.url&&C.key),HOST='';
 const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
 const ERR={closed:"This meadow isn't taking letters right now.",full:'This meadow is full.',busy:'Lots of visitors right now. Please try again in a minute.',past:'That month has passed. Please pick another.',not_owner:"That key doesn't match. Please open your key link again.",not_found:"We couldn't find that meadow. Please check the link."};
@@ -254,17 +254,18 @@ const sn=$('snow'),sc=sn.getContext('2d');let SW=0,SH=0;const fl=Array.from({len
 new ResizeObserver(()=>{const d=Math.min(2,devicePixelRatio||1),b=$('stage');SW=b.clientWidth;SH=b.clientHeight;sn.width=SW*d;sn.height=SH*d;sc.setTransform(d,0,0,d,0,0)}).observe($('stage'));
 function snow(t,dt){if(!SW)return;const z=Math.max(.8,Math.min(1.5,SW/480));sc.clearRect(0,0,SW,SH);for(const f of fl){f.y+=f.v*dt;if(f.y>1.02){f.y=-.02;f.x=Math.random()}const x=((f.x+Math.sin(t/1000*f.w+f.p)*.018)%1+1)%1*SW,q=f.y>.9?Math.max(0,(1.02-f.y)/.12):1;sc.globalAlpha=f.o*q;sc.fillStyle='#fff';sc.shadowColor='#a8627e80';sc.shadowBlur=2;sc.beginPath();sc.arc(x,f.y*SH,f.r*z,0,7);sc.fill()}}
 requestAnimationFrame(tick);
+Promise.race([Promise.all(['sheep','body','gold','goldbody'].map(n=>{const i=new Image;i.src=IM+n+'.png';return i.decode().catch(()=>{})})),new Promise(y=>setTimeout(y,6000))]).then(()=>$('stage').classList.add('ok'));
 const DEMO=['pouch','pouch','sheep','pouch','pouch','sheep','pouch','pouch','pouch','sheep','pouch','sheep','pouch','pouch','pouch','sheep','sheep','sheep','sheep'].map((k,i)=>({id:'demo'+i,k,m:i%12+1,p:i%4==0}));
 
 
 let g=null,key='',notes=null;
 const base=()=>location.origin+location.pathname,link=()=>g?(g.id==HOST?base():base()+'?t='+g.id):base(),url=u=>{if(LIVE)try{history.pushState(null,'',u)}catch{}};
 function bar(h){if(h)$('who').hidden=$('more').hidden=true;$('open').hidden=!h;$('ap').hidden=$('as').hidden=h||!!(g&&!g.receiving)}
-function home(){$('home').before($('top'));$('by').textContent='From Yoo Sangseok, Idea Consultant';setTimeout(sns);$('act').hidden=false;bar(true);g=null;key='';hush();$('garden').hidden=true;$('garden').style.display='none';$('home').hidden=false;scene(DEMO);
+function home(){$('act').classList.remove('ld');$('home').before($('top'));$('by').textContent='From Yoo Sangseok, Idea Consultant';setTimeout(sns);$('act').hidden=false;bar(true);g=null;key='';hush();$('garden').hidden=true;$('garden').style.display='none';$('home').hidden=false;scene(DEMO);
  const l=ls('wish-mine')||[];$('minebox').hidden=!l.length;$('mine').replaceChildren(...l.map(o=>el('button',{type:'button',textContent:`${o.title}'s tree and meadow`,onclick(){url('?t='+o.id);enter(o.id,o.key)}})));scrollTo(0,0)}
 const EMP=()=>{const c=k=>g.items.filter(i=>i.k==k).length;return[...Array(Math.max(0,8-c('pouch')))].map((_,n)=>({id:'e-p'+n,k:'pouch',e:1})).concat([...Array(Math.max(0,5-c('sheep')))].map((_,n)=>({id:'e-s'+n,k:'sheep',e:1})))};
 const NM=()=>g.s&&g.s.includes(g.title)?g.s:g.title;
-function draw(fresh){sns();const em=g.receiving?EMP():[];scene([...em.filter(i=>i.k=='sheep'),...g.items,...em.filter(i=>i.k=='pouch')],fresh);const p=g.items.filter(i=>i.k=='pouch').length,s=g.items.length-p,hid=Math.max(0,p-SL.length)+Math.max(0,s-MAXS),beh=s>3;
+function draw(fresh){$('act').classList.remove('ld');sns();const em=g.receiving?EMP():[];scene([...em.filter(i=>i.k=='sheep'),...g.items,...em.filter(i=>i.k=='pouch')],fresh);const p=g.items.filter(i=>i.k=='pouch').length,s=g.items.length-p,hid=Math.max(0,p-SL.length)+Math.max(0,s-MAXS),beh=s>3;
  $('gt').textContent=`${g.title}'s Wishing Tree`;$('gs').textContent=g.items.length?`${p} ${p==1?'wish':'wishes'} and ${s} sheep with letters.${hid?' The picture shows the latest.':beh?' Some sheep are over the hill.':''}`:'Nothing here yet. Hang a wish or send a sheep to leave the first letter.';
  $('by').textContent=`From ${g.s||g.title}`;bar(false);key?$('home').before($('top')):$('sin').append($('top'));$('more').hidden=false;$('mk').textContent=key?'Write my message':mineOf()?'Go to my farm':'Make your own farm';$('shb').hidden=!!key;$('who').hidden=!!key||!g.receiving;$('who').textContent=`Leave ${g.title} a New Year wish`;$('closed').hidden=g.receiving;$('owner').hidden=!key;pushUI();$('recv').textContent=g.receiving?'Stop taking letters':'Take letters again';
  $('gbox').hidden=!g.goals.length;const ch=ls('wish-cheer')||{};
@@ -360,7 +361,7 @@ const card=bt=>busy(bt,async()=>{await document.fonts.load('700 60px "Gowun Bata
  $('ci').src=$('cd').href=c.toDataURL('image/jpeg',.9);$('dc').showModal()});
 
 $('trial').hidden=LIVE;if(!LIVE){const y=new Date(Date.now()+324e5+864e5).getUTCFullYear();$('tm').append(el('option',{value:'',textContent:'Use today'}),...Array.from({length:12},(_,i)=>el('option',{value:i+1,textContent:`Pretend it is ${MN(i+1)} ${y}`})));$('tm').onchange=e=>{fake=e.target.value?new Date(+opens(y,+e.target.value)+36e5):null;if(g)draw()}}
-function route(){const id=new URLSearchParams(location.search).get('t')||HOST;if(!id)return home();let k=(location.hash.match(/^#k-(\w+)$/)||[])[1];const l=ls('wish-mine')||[];
+function route(){const id=new URLSearchParams(location.search).get('t')||HOST;if(!id)return home();if(!g)$('act').classList.add('ld');let k=(location.hash.match(/^#k-(\w+)$/)||[])[1];const l=ls('wish-mine')||[];
  if(k){try{history.replaceState(null,'',id==HOST?location.pathname:'?t='+id)}catch{}api('get',{p_id:id}).then(r=>{if(r&&!l.some(o=>o.id==id))ls('wish-mine',[{id,key:k,title:r.title},...l])}).catch(()=>{})}else k=l.find(o=>o.id==id)?.key;enter(id,k||'')}
 addEventListener('popstate',route);route();setInterval(()=>{if(g&&!document.hidden)load().catch(()=>{})},30000);
 }
