@@ -126,7 +126,7 @@ async function api(f,a){if(!LIVE)return JSON.parse(JSON.stringify(L[f](a)??null)
 
 /* 장면 */
 const SL=[[255,665],[870,640],[410,522],[805,505],[460,400],[850,384],[540,313],[765,282],[370,635],[940,647],[345,527],[930,514],[750,590],[520,465],[690,462],[320,657],[1005,630],[910,378],[400,413],[480,308],[820,292],[470,572],[690,578],[285,518],[990,495],[790,370],[580,190],[520,380],[200,675],[810,615],[730,362],[875,287]];
-const MAXS=60,herd=new Map();let still=ls('wish-still')??matchMedia('(prefers-reduced-motion:reduce)').matches;
+const MAXS=60,herd=new Map();let still=ls('wish-still')??false;
 const env='<svg class="m" viewBox="0 0 40 30"><rect x="1" y="1" width="38" height="28" rx="3" fill="#fff8ec" stroke="#b98a55" stroke-width="1.5"/><path d="M2 3L20 18L38 3" fill="none" stroke="#b98a55" stroke-width="1.5"/><circle cx="20" cy="17" r="5" fill="#b01f2e"/></svg>';
 /* 양: 눈밭을 천천히 거닐다 쉬고, 서로 비켜 간다 (단위는 그림 1280x1547) */
 /* 위로는 언덕 능선(나무 밑동), 아래로는 울타리 앞까지. 멀수록 작고 느리다 */
