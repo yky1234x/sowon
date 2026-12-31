@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<!-- 자동 갱신 확인 --><title>새해 소원 나무와 양 목장</title>
+<title>새해 소원 나무와 양 목장</title>
 <meta name="claude:search" content="새해 인사를 모으는 참여형 페이지. 눈 덮인 소원 나무에 복주머니를 달거나, 편지를 품은 양을 눈밭에 보낸다. 보낸 사람이 편지가 열리는 달을 고르고 약속 쿠폰을 붙일 수 있으며, 주인은 답장하고 소원을 응원받는다. 해돋이 설경의 롤링페이퍼이자 타임캡슐.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="img/icon-192.png"><link rel="icon" href="img/icon-192.png"><meta name="theme-color" content="#b01f2e">
@@ -99,7 +99,7 @@ dialog{border:9px solid #faf0e0;border-radius:12px;outline:1.5px solid var(--gol
 <div class="two" style="margin-top:16px"><button id="recv"></button><a class="btn" id="cal" target="_blank" rel="noopener">구글 캘린더에 넣기</a></div>
 <div class="box" id="kbox" style="margin-top:16px"><p style="margin-bottom:6px"><b>내 농장 열쇠 보관하기</b></p><p style="margin-bottom:12px">이 기기에서는 열쇠 없이도 다시 들어올 수 있어요. 휴대폰을 바꿀 때를 위해 한 곳에 더 보관해 두세요.</p><div id="kb"><button type="button" id="k1" class="go">카톡 나에게 보내기</button><button type="button" id="k2">내 메일로 보내기</button><button type="button" id="k3">열쇠 사진 저장</button><button type="button" id="ck">열쇠 링크 복사</button></div><p id="kw" style="margin-top:12px" hidden></p><small style="margin-top:8px">열쇠가 있으면 누구나 편지를 읽을 수 있어요. 친구에게는 초대 링크를 보내세요.</small></div></section>
 </div>
-<div id="ak"><b>아이디어365 139Day</b><p>매일 새로운 아이디어를 아컨TV에서 만나 보세요. 구독과 좋아요도 부탁드려요.</p><a class="btn" href="https://www.youtube.com/@TV-iu6kv?sub_confirmation=1" target="_blank" rel="noopener">아컨TV 구독하기</a><small>아이디어 원안 디자인GPT<br>응용·제작 아이디어컨설턴트 유상석</small></div></div></main>
+<div id="ak"><b>아이디어365 139Day</b><p>매일 새로운 아이디어를 아컨TV에서 만나 보세요. 구독과 좋아요도 부탁드려요.</p><a class="btn" href="https://www.youtube.com/@TV-iu6kv?sub_confirmation=1" target="_blank" rel="noopener">아컨TV 구독하기</a><small>아이디어 원안 디자인GPT<br>응용·제작 아이디어컨설턴트 유상석</small><small id="ver" style="margin-top:8px"></small></div></div></main>
 
 <dialog id="dw" aria-labelledby="dt"><form id="wf"><h2 id="dt"></h2>
 <div data-s="0"><fieldset><legend>누구에게 맡길까요?</legend><div class="two car"><label class="pick"><input type="radio" name="k" id="k-p" value="pouch" checked><span><img src="img/p0.png" alt="">나무에 다는 복주머니</span></label><label class="pick"><input type="radio" name="k" id="k-s" value="sheep"><span><img src="img/sheep.png" alt="" style="height:auto;width:112px">눈밭을 걷는 양</span></label></div></fieldset>
@@ -271,7 +271,7 @@ const EMP=()=>{const c=k=>g.items.filter(i=>i.k==k).length;return[...Array(Math.
 const NM=()=>g.s&&g.s.includes(g.title)?g.s:g.title;
 function draw(fresh){$('act').classList.remove('ld');sns();const em=g.receiving?EMP():[];scene([...em.filter(i=>i.k=='sheep'),...g.items,...em.filter(i=>i.k=='pouch')],fresh);const p=g.items.filter(i=>i.k=='pouch').length,s=g.items.length-p,hid=Math.max(0,p-SL.length)+Math.max(0,s-MAXS),beh=s>3;
  $('gt').textContent=`${NM()}님의 2027년 양 농장`;$('gs').textContent=g.items.length?`복주머니 ${p}개, 편지를 품은 양 ${s}마리${hid?`. 그림에는 최근 것부터 보여요.`:`가 모였어요.${beh?' 언덕 너머에도 양이 있어요.':''}`}`:'복주머니와 양이 첫 인사를 기다리고 있어요.';
- $('by').textContent=`${g.s||g.title} 드림`;bar(false);key?$('home').before($('top')):$('sin').append($('top'));$('more').hidden=false;$('mk').textContent=key?'붉은 양에게 덕담 쓰기':'당신의 양 농장 만들기';$('shb').hidden=!!key;$('who').hidden=!!key||!g.receiving;$('who').textContent=`${NM()}님에게 새해 인사 남기기`;$('closed').hidden=g.receiving;$('owner').hidden=!key;if(key)KW();$('gob').hidden=!prev||prev.id==g.id;if(prev)$('bn').textContent=`${prev.name}님 농장으로`;pushUI();$('recv').textContent=g.receiving?'편지 그만 받기':'편지 다시 받기';
+ $('by').textContent=`${g.s||g.title} 드림`;bar(false);key?$('home').before($('top')):$('sin').append($('top'));$('more').hidden=false;$('mk').textContent=key?'붉은 양에게 덕담 쓰기':'내 양 농장 만들기';$('shb').hidden=!!key;$('who').hidden=!!key||!g.receiving;$('who').textContent=`${NM()}님에게 새해 인사 남기기`;$('closed').hidden=g.receiving;$('owner').hidden=!key;if(key)KW();$('gob').hidden=!prev||prev.id==g.id;if(prev)$('bn').textContent=`${prev.name}님 농장으로`;pushUI();$('recv').textContent=g.receiving?'편지 그만 받기':'편지 다시 받기';
  $('gbox').hidden=!g.goals.length;const ch=ls('wish-cheer')||{};
  $('goals').replaceChildren(...g.goals.map((w,i)=>{const b=el('button',{type:'button'}),id=g.id+i;
   if(key){b.textContent=w.d?'다시 도전':'이뤘어요';b.onclick=()=>busy(b,async()=>{await api('done',{p_id:g.id,p_key:key,p_pos:i,p_on:!w.d});await load()})}
@@ -382,8 +382,8 @@ $('trial').hidden=LIVE;if(!LIVE){const y=new Date(Date.now()+324e5+864e5).getUTC
 function route(){const id=new URLSearchParams(location.search).get('t')||HOST;if(!id)return home();if(!g)$('act').classList.add('ld');let k=(location.hash.match(/^#k-(\w+)$/)||[])[1];const l=ls('wish-mine')||[];
  if(k){try{history.replaceState(null,'',id==HOST?location.pathname:'?t='+id)}catch{}api('get',{p_id:id}).then(r=>{if(r&&!l.some(o=>o.id==id))ls('wish-mine',[{id,key:k,title:r.title},...l])}).catch(()=>{})}else k=l.find(o=>o.id==id)?.key;enter(id,k||'')}
 /* 새 버전이 나오면 스스로 새 화면으로 바뀐다. 글을 쓰는 중이면 기다린다 */
-const VER='20261231201719';async function fresh(){if(!LIVE||document.hidden||document.querySelector('dialog[open]'))return;try{const r=await fetch(IM+'../ver.txt?'+Date.now(),{cache:'no-store'}),v=r.ok&&(await r.text()).trim();if(!v||v==VER||sessionStorage.getItem('sowon-ver')==v)return;await fetch(location.pathname+location.search,{cache:'reload'});if(document.querySelector('dialog[open]'))return;sessionStorage.setItem('sowon-ver',v);location.reload()}catch{}}
-fresh();setInterval(fresh,120000);document.addEventListener('visibilitychange',fresh);addEventListener('pageshow',e=>{if(e.persisted)fresh()});
+const VER='20261231201935';async function fresh(){if(!LIVE||document.hidden||document.querySelector('dialog[open]'))return;try{const r=await fetch(IM+'../ver.txt?'+Date.now(),{cache:'no-store'}),v=r.ok&&(await r.text()).trim();if(!v||v==VER||sessionStorage.getItem('sowon-ver')==v)return;await fetch(location.pathname+location.search,{cache:'reload'});if(document.querySelector('dialog[open]'))return;sessionStorage.setItem('sowon-ver',v);location.reload()}catch{}}
+$('ver').textContent=VER.length>11?`버전 ${+VER.slice(4,6)}월 ${+VER.slice(6,8)}일 ${VER.slice(8,10)}:${VER.slice(10,12)}`:'';fresh();setInterval(fresh,60000);document.addEventListener('visibilitychange',fresh);addEventListener('pageshow',e=>{if(e.persisted)fresh()});
 addEventListener('popstate',route);addEventListener('hashchange',()=>{if(/^#k-\w/.test(location.hash))route()});/* 다시 돌아오면 바로 새 내용을 받는다 */document.addEventListener('visibilitychange',()=>{if(g&&!document.hidden)load().catch(()=>{})});addEventListener('pageshow',e=>{if(e.persisted&&g)load().catch(()=>{})});route();setInterval(()=>{if(g&&!document.hidden)load().catch(()=>{})},30000);
 }
 </script></body></html>
