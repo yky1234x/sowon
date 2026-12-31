@@ -68,14 +68,16 @@ dialog{border:9px solid #faf0e0;border-radius:12px;outline:1.5px solid var(--gol
 #zg{gap:12px 6px}#zg button{background:none;border-radius:10px;padding:4px 0 6px;font-size:16px}#zg img{border-radius:50%;box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px var(--gold);margin-bottom:8px}#zd .zh img{border-radius:50%;box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px var(--gold)}
 #months{gap:8px 6px}#months div{border-radius:4px 4px 10px 10px;background:#fffaf0;border-top:4px solid var(--red);box-shadow:0 1px 3px #7a553055}#months .o{background:#fbdf9f}
 .sns>*{border-radius:10px}input,textarea,select{border-radius:8px}.pick span{border-radius:10px}.chips button{border-radius:10px}#say{border-radius:10px;border:1.5px solid var(--gold)}#say::after{background:var(--card)}
+#way{display:grid;gap:10px}#way[hidden]{display:none}#way>div{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;background:#fffaf0;border:1.5px dashed var(--gold);border-radius:8px;padding:12px}#way b{width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center}#way p{line-height:1.4}#way button{width:124px;min-height:50px;padding:6px 8px;font-size:16px;font-weight:700}
+#who{grid-column:1/-1;text-align:center;font-weight:700;line-height:1.2;margin:0}#act{gap:8px 10px}.pouch.empty img{opacity:.42;filter:saturate(.55)}#luck{position:relative;padding:14px 84px 18px 16px}#luck #by{display:block;margin-top:5px;color:#ffe3ac;font:700 16px/1.3 "Gowun Dodum",sans-serif}#luck #lang{position:absolute;right:12px;top:50%;translate:0 -50%;margin:0;padding:11px 12px;font-size:14px}@media(max-width:699px){#luck{font-size:20px;text-align:left}}@media(min-width:700px){#luck{padding:14px 110px 18px}}
 #luck{box-shadow:inset 0 -5px 0 var(--red),inset 0 -6.5px 0 #e9c67a}
 </style>
-<p id="luck">Happy New Year 2027. <span>Peace, luck and good company all year</span><a id="lang" href="../" lang="ko">한국어</a></p>
+<p id="luck">Happy New Year 2027. <span>Peace, luck and good company all year</span><small id="by">From Yoo Sangseok, Idea Consultant</small><a id="lang" href="../" lang="ko">한국어</a></p>
 <div id="trial" hidden><label for="tm">Preview (saved on this device only)</label><select id="tm"></select></div>
 <main>
 <div id="stage"><div id="hill"></div><canvas id="prints" width="1280" height="767" aria-hidden="true"></canvas><div id="things"></div><div id="say" role="status" hidden></div><canvas id="snow" aria-hidden="true"></canvas><button id="mv" type="button"></button></div>
 <div id="side">
-<div id="act"><button class="go" id="open" type="button">Make my 2027 sheep farm</button><button type="button" id="ap"><img src="../img/g0.png" alt="">Hang a wish</button><button type="button" id="as"><img src="../img/sheep.png" alt="">Send a sheep</button></div>
+<div id="act"><p id="who" hidden></p><button class="go" id="open" type="button">Make my 2027 sheep farm</button><button type="button" id="ap"><img src="../img/g0.png" alt="">Hang a wish</button><button type="button" id="as"><img src="../img/sheep.png" alt="">Send a sheep</button></div>
 <section id="top"><h2 id="sh"></h2><div class="sns" id="sns"></div></section>
 <div id="home" hidden>
 <h1>New Year Wishing Tree</h1><p style="margin:10px 0 20px">Make your sheep farm, share the link, and friends will leave you New Year letters.</p>
@@ -83,6 +85,7 @@ dialog{border:9px solid #faf0e0;border-radius:12px;outline:1.5px solid var(--gol
 <div class="sec" id="minebox" style="margin-top:24px" hidden><h2>Made on this device</h2><div id="mine"></div></div></div>
 <div id="garden" hidden style="display:grid;gap:26px">
 <div><h1 id="gt"></h1><p id="gs" style="margin-top:8px"></p></div>
+<div id="way" hidden><div><b>1</b><p id="w1"></p><button class="go" id="wb1" type="button">Leave a wish</button></div><div><b>2</b><p>Make your own farm and collect wishes from friends</p><button id="wb2" type="button">Make mine</button></div><div><b>3</b><p>Tell another friend about this farm</p><button id="wb3" type="button">Share link</button></div></div>
 <p id="closed" hidden>This meadow isn't taking letters right now.</p>
 <section class="sec" id="gbox"><h2>Goals to cheer for</h2><ul id="goals"></ul></section>
 <section class="sec" id="mw"><h2>Letters by opening month</h2><div id="months"></div></section>
@@ -90,7 +93,7 @@ dialog{border:9px solid #faf0e0;border-radius:12px;outline:1.5px solid var(--gol
 <section class="sec" id="owner" hidden><h2>My letters</h2><div class="box" id="nbox" style="margin-bottom:14px"><p style="margin-bottom:10px"><b>We'll notify you on the 1st of any month when letters open.</b></p><button id="push" class="go" type="button"></button><small id="ptip" style="margin-top:10px" hidden></small></div><p id="obs"></p><div id="box"></div>
 <div class="two" style="margin-top:16px"><button id="recv"></button><a class="btn" id="cal" target="_blank" rel="noopener">Add to Google Calendar</a></div>
 <p style="margin-top:10px"><button id="ck" style="width:100%">Copy my key link</button></p><small style="margin-top:8px">You need the key link to read your letters, and it can't be recovered if lost. Keep it to yourself and send friends the invite link instead.</small></section>
-<button id="own">Make my own</button></div>
+<button id="own">Make my 2027 sheep farm</button></div>
 <div id="ak"><b>365 Ideas, Day 139</b><p>Find a new idea every day on Akon TV. Likes and subscriptions help a lot.</p><a class="btn" href="https://www.youtube.com/@TV-iu6kv?sub_confirmation=1" target="_blank" rel="noopener">Subscribe to Akon TV</a><small>Original idea by 디자인GPT (Design GPT)<br>Adapted and built by Yoo Sangseok, Idea Consultant</small></div></div></main>
 
 <dialog id="dw" aria-labelledby="dt"><form id="wf"><h2 id="dt"></h2>
@@ -106,6 +109,7 @@ dialog{border:9px solid #faf0e0;border-radius:12px;outline:1.5px solid var(--gol
 <label class="f"><span>A New Year message your golden sheep will share</span><textarea id="bless" rows="5" maxlength="800"></textarea></label>
 <label class="f"><span>Signed by</span><input id="signer" maxlength="24" autocomplete="off" placeholder="Leave blank to use your name"></label>
 <div class="two"><button type="button" id="mx">Close</button><button class="go" id="makeb" style="min-height:48px"></button></div></form></dialog>
+<dialog id="dn" aria-labelledby="nt"><h2 id="nt"></h2><p id="np" style="margin:10px 0 18px"></p><button class="go" id="nm" type="button" style="margin-bottom:8px">Make my own sheep farm</button><button id="nx" type="button" style="width:100%">Keep looking around</button></dialog>
 <dialog id="dv" aria-labelledby="vt"><h2 id="vt"></h2><video id="vv" muted loop playsinline controls preload="none" poster="../img/promo-en.jpg" style="width:100%;max-height:44vh;border-radius:14px;display:block;background:#b01f2e;object-fit:contain"></video><p id="vh" style="margin:12px 0"></p><button id="vs" class="go" type="button" style="width:100%;margin-bottom:8px"></button><div class="two"><button id="vc" type="button">Copy text and link</button><button id="vx" type="button">Close</button></div></dialog>
 <dialog id="dc" aria-label="QR invite card"><img id="ci" alt="QR invite card" style="width:100%;border-radius:14px;display:block"><small style="margin:10px 0">Press and hold the picture or tap Save, then use it on Instagram, in group chats or in print.</small><div class="two"><a class="btn" id="cd" download="sowon-card.jpg">Save</a><button id="cx">Close</button></div></dialog>
 <div id="toast" role="status"></div>
@@ -113,7 +117,7 @@ dialog{border:9px solid #faf0e0;border-radius:12px;outline:1.5px solid var(--gol
 <script>
 {
 const SWP='../sw.js',SWS='../',MN=m=>['','January','February','March','April','May','June','July','August','September','October','November','December'][m];
-const $=i=>document.getElementById(i),C=window.SOWON||{},LIVE=!!(C.url&&C.key);
+const $=i=>document.getElementById(i),C=window.SOWON||{},LIVE=!!(C.url&&C.key),HOST='';
 const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
 const ERR={closed:"This meadow isn't taking letters right now.",full:'This meadow is full.',busy:'Lots of visitors right now. Please try again in a minute.',past:'That month has passed. Please pick another.',not_owner:"That key doesn't match. Please open your key link again.",not_found:"We couldn't find that meadow. Please check the link."};
 let tt;const toast=m=>{$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),3400)};
@@ -206,16 +210,16 @@ function bless(b){if(held==b)return hush();hush();held=b;baa(herd.get('red'));co
  s.replaceChildren(el('b',{textContent:'A New Year wish'}),p,el('p',{className:'sg',textContent:'From Yoo Sangseok, Idea Consultant'}),el('div',{className:'row'},...bt));s.hidden=false;show()}
 function scene(items,fresh){
  const P=items.filter(i=>i.k=='pouch').slice(-SL.length),H=items.filter(i=>i.k=='sheep').slice(-MAXS),T=$('things'),old=new Map([...T.children].map(b=>[b.dataset.id,b])),keep=new Set;
- P.forEach((i,n)=>{let b=old.get(i.id);if(!b){b=el('button',{className:'pouch'+(i.id==fresh?' new':'')});b.dataset.id=i.id;b.innerHTML=`<img src="../img/g${n%3}.png" alt="">`;b.style.animationDelay=i.id==fresh?'0s':-(n*.7)+'s';T.append(b)}
-  b.style.left=(SL[n][0]-29)/12.8+'%';b.style.top=(SL[n][1]-8)/15.47+'%';b.setAttribute('aria-label',`Wish tag opening in ${MN(i.m)}`);b.onclick=()=>tap(i,b);keep.add(i.id)});
- H.unshift(RED);H.forEach(i=>{let b=old.get(i.id);if(!b){b=el('button',{className:'sheep'});b.dataset.id=i.id;b.innerHTML='<span class="b"><img class="l2" src="../img/'+(i.red?'gold':'sheep')+'.png" alt=""><img class="l4" src="../img/'+(i.red?'gold':'sheep')+'.png" alt=""><img class="l1" src="../img/'+(i.red?'gold':'sheep')+'.png" alt=""><img class="l3" src="../img/'+(i.red?'gold':'sheep')+'.png" alt=""><span class="t"><img src="../img/'+(i.red?'goldbody':'body')+'.png" alt="">'+env.replace('class="m"','class="m" style="position:absolute"')+'</span></span>';T.append(b);
+ P.forEach((i,n)=>{let b=old.get(i.id);if(!b){b=el('button',{className:'pouch'+(i.id==fresh?' new':'')+(i.e?' empty':'')});b.dataset.id=i.id;b.innerHTML=`<img src="../img/g${n%3}.png" alt="">`;b.style.animationDelay=i.id==fresh?'0s':-(n*.7)+'s';T.append(b)}
+  b.style.left=(SL[n][0]-29)/12.8+'%';b.style.top=(SL[n][1]-8)/15.47+'%';b.setAttribute('aria-label',i.e?'Empty wish tag':`Wish tag opening in ${MN(i.m)}`);b.onclick=()=>tap(i,b);keep.add(i.id)});
+ H.unshift(RED);H.forEach(i=>{let b=old.get(i.id);if(!b){b=el('button',{className:'sheep'});b.dataset.id=i.id;b.innerHTML='<span class="b"><img class="l2" src="../img/'+(i.red?'gold':'sheep')+'.png" alt=""><img class="l4" src="../img/'+(i.red?'gold':'sheep')+'.png" alt=""><img class="l1" src="../img/'+(i.red?'gold':'sheep')+'.png" alt=""><img class="l3" src="../img/'+(i.red?'gold':'sheep')+'.png" alt=""><span class="t"><img src="../img/'+(i.red?'goldbody':'body')+'.png" alt="">'+(i.e?'':env).replace('class="m"','class="m" style="position:absolute"')+'</span></span>';T.append(b);
    const q={b,leg:['.l1','.l2','.l3','.l4','.t'].map(c=>b.querySelector(c))},[x,y]=i.red?[R(480,760),R(1130,1210)]:spot(q);q.red=i.red;q.x=q.tx=x;q.y=q.ty=y;herd.set(i.id,q);if(i.id==fresh&&!still){q.x=-150;q.y=R(1150,1260);aim(q,85)}else{b.classList.toggle('flip',Math.random()<.4);if(Math.random()<.3)q.wait=R(1,4);else aim(q)}if(!i.red&&i.id!=fresh&&!still&&field()>floor0(H.length))hide(q);if(!i.red&&i.id!=fresh&&still&&field()>MAXF)hide(q);place(q)}
-  b.setAttribute('aria-label',i.red?'Golden sheep with a New Year wish':`Sheep with a letter opening in ${MN(i.m)}`);b.onclick=()=>i.red?bless(b):tap(i,b);keep.add(i.id)});
+  b.setAttribute('aria-label',i.red?'Golden sheep with a New Year wish':i.e?'Sheep waiting for a letter':`Sheep with a letter opening in ${MN(i.m)}`);b.onclick=()=>i.red?bless(b):tap(i,b);keep.add(i.id)});
  for(const[k,b]of old)if(!keep.has(k)){b.remove();herd.delete(k);if(held==b)hush()}}
 let held=null;function hush(){$('say').hidden=true;held=null}
 
 function follow(){const s=$('say');if(s.hidden||!held)return;const S=$('stage').getBoundingClientRect(),B=held.getBoundingClientRect(),w=s.offsetWidth,h=s.offsetHeight,cx=B.left+B.width/2-S.left,x=Math.min(S.width-w-10,Math.max(10,cx-w/2));let y=B.top-S.top-h-12;const u=y<8;if(u)y=B.bottom-S.top+12;s.classList.toggle('under',u);s.style.transform=`translate(${x}px,${y}px)`;s.style.setProperty('--ax',Math.min(w-20,Math.max(20,cx-x))+'px')}
-async function tap(i,b){if(held==b)return hush();held=b;const hq=herd.get(i.id);if(hq)baa(hq);
+async function tap(i,b){if(held==b)return hush();held=b;const hq=herd.get(i.id);if(hq)baa(hq);if(i.e){const s=$('say'),y=i.k=='sheep',t=key?'Still empty. Send your link to friends to collect wishes.':(y?`This sheep is waiting for a letter to ${g.title}.`:`Write a wish for ${g.title} on this tag.`);s.replaceChildren(el('p',{textContent:t}),el('div',{className:'row'},...(key?[]:[el('button',{textContent:y?'Give a letter':'Write a wish',onclick(){hush();write(i.k)}})]),el('button',{textContent:'Close',onclick:hush})));s.hidden=false;return follow()}
  const s=$('say'),who=i.k=='sheep'?"This sheep's letter":'This wish';let msg=`${who} opens in ${MN(i.m)}.${i.p?' There is a promise inside, too.':''}`;
  if(g&&key&&isOpen(i.m))try{notes=await api('read',{p_id:g.id,p_key:key});const n=notes.find(n=>n.id==i.id);if(n)msg=`From ${n.sender||'Anonymous'}\n${n.body}${n.promise?`\nPromise: ${n.promise}`:''}`}catch(e){fail(e)}
  if(held!=b)return;s.replaceChildren(el('p',{textContent:msg}),el('button',{textContent:'Close',onclick:hush}));s.hidden=false;follow()}
@@ -244,13 +248,14 @@ const DEMO=['pouch','pouch','sheep','pouch','pouch','sheep','pouch','pouch','pou
 
 
 let g=null,key='',notes=null;
-const base=()=>location.origin+location.pathname,link=()=>g?base()+'?t='+g.id:base(),url=u=>{if(LIVE)try{history.pushState(null,'',u)}catch{}};
-function bar(h){$('open').hidden=!h;$('ap').hidden=$('as').hidden=h}
-function home(){setTimeout(sns);$('act').hidden=false;bar(true);g=null;key='';hush();$('garden').hidden=true;$('garden').style.display='none';$('home').hidden=false;$('things').replaceChildren();herd.clear();marks=[];scene(DEMO);
+const base=()=>location.origin+location.pathname,link=()=>g?(g.id==HOST?base():base()+'?t='+g.id):base(),url=u=>{if(LIVE)try{history.pushState(null,'',u)}catch{}};
+function bar(h){if(h)$('who').hidden=true;$('open').hidden=!h;$('ap').hidden=$('as').hidden=h}
+function home(){$('home').before($('top'));$('by').textContent='From Yoo Sangseok, Idea Consultant';setTimeout(sns);$('act').hidden=false;bar(true);g=null;key='';hush();$('garden').hidden=true;$('garden').style.display='none';$('home').hidden=false;$('things').replaceChildren();herd.clear();marks=[];scene(DEMO);
  const l=ls('wish-mine')||[];$('minebox').hidden=!l.length;$('mine').replaceChildren(...l.map(o=>el('button',{type:'button',textContent:`${o.title}'s tree and meadow`,onclick(){url('?t='+o.id);enter(o.id,o.key)}})));scrollTo(0,0)}
-function draw(fresh){sns();scene(g.items,fresh);const p=g.items.filter(i=>i.k=='pouch').length,s=g.items.length-p,hid=Math.max(0,p-SL.length)+Math.max(0,s-MAXS),beh=s>3;
+const EMP=()=>{const c=k=>g.items.filter(i=>i.k==k).length;return[...Array(Math.max(0,8-c('pouch')))].map((_,n)=>({id:'e-p'+n,k:'pouch',e:1})).concat([...Array(Math.max(0,5-c('sheep')))].map((_,n)=>({id:'e-s'+n,k:'sheep',e:1})))};
+function draw(fresh){sns();const em=g.receiving?EMP():[];scene([...em.filter(i=>i.k=='sheep'),...g.items,...em.filter(i=>i.k=='pouch')],fresh);const p=g.items.filter(i=>i.k=='pouch').length,s=g.items.length-p,hid=Math.max(0,p-SL.length)+Math.max(0,s-MAXS),beh=s>3;
  $('gt').textContent=`${g.title}'s Wishing Tree`;$('gs').textContent=g.items.length?`${p} ${p==1?'wish':'wishes'} and ${s} sheep with letters.${hid?' The picture shows the latest.':beh?' Some sheep are over the hill.':''}`:'Nothing here yet. Hang a wish or send a sheep to leave the first letter.';
- $('act').hidden=!g.receiving;bar(false);$('closed').hidden=g.receiving;$('owner').hidden=!key;pushUI();$('recv').textContent=g.receiving?'Stop taking letters':'Take letters again';
+ $('by').textContent=`From ${g.s||g.title}`;$('act').hidden=!g.receiving;bar(false);$('way').hidden=!!key;key?$('home').before($('top')):$('way').after($('top'));$('who').hidden=!!key;$('who').textContent=`Leave ${g.title} a New Year wish`;$('w1').textContent=`Leave ${g.title} a New Year wish, on the tree or with a sheep`;$('wb1').hidden=!g.receiving;$('closed').hidden=g.receiving;$('owner').hidden=!key;pushUI();$('recv').textContent=g.receiving?'Stop taking letters':'Take letters again';
  $('gbox').hidden=!g.goals.length;const ch=ls('wish-cheer')||{};
  $('goals').replaceChildren(...g.goals.map((w,i)=>{const b=el('button',{type:'button'}),id=g.id+i;
   if(key){b.textContent=w.d?'Try again':'Done it';b.onclick=()=>busy(b,async()=>{await api('done',{p_id:g.id,p_key:key,p_pos:i,p_on:!w.d});await load()})}
@@ -293,7 +298,7 @@ for(const t of['A cup of coffee','A meal together','A walk together','A listenin
 $('back').onclick=()=>step?go(step-1):$('dw').close();
 $('wf').onsubmit=e=>{e.preventDefault();if(step==1&&!$('body').value.trim())return toast('Please write your letter.');if(step<2)return go(step+1);
  busy($('next'),async()=>{const f=new FormData(e.target),r=await api('add',{p_id:g.id,p_carrier:f.get('k'),p_month:+f.get('m'),p_sender:$('sender').value.trim(),p_body:$('body').value.trim(),p_promise:$('promise').value.trim()});
- const s=ls('wish-sent')||{};ls('wish-sent',{...s,[g.id]:[...(s[g.id]||[]),r.receipt]});$('body').value=$('promise').value='';cnt();$('dw').close();hush();g=await api('get',{p_id:g.id});$('stage').scrollIntoView({block:'start'});draw(r.id);toast(f.get('k')=='sheep'?'Your sheep is walking in with the letter.':'Your wish is on the tree.')})};
+ const s=ls('wish-sent')||{};ls('wish-sent',{...s,[g.id]:[...(s[g.id]||[]),r.receipt]});$('body').value=$('promise').value='';cnt();$('dw').close();hush();g=await api('get',{p_id:g.id});$('stage').scrollIntoView({block:'start'});draw(r.id);toast(f.get('k')=='sheep'?'Your sheep is walking in with the letter.':'Your wish is on the tree.');if(!key){const id=g.id,m=+f.get('m'),mine=(ls('wish-mine')||[]).length;$('nt').textContent=`Your wish is with ${g.title}`;$('np').textContent=`${g.title} can read it in ${MN(m)}.${mine?'':' Want to make your own farm and collect wishes too?'}`;$('nm').hidden=!!mine;setTimeout(()=>{if(g&&g.id==id&&!document.querySelector('dialog[open]'))$('dn').showModal()},4200)}})};
 
 
 const copy=async(s,m)=>{try{await navigator.clipboard.writeText(s);toast(m)}catch{toast('Copying is blocked. Please copy the link from the address bar.')}};
@@ -332,7 +337,7 @@ $('push').onclick=()=>busy($('push'),async()=>{const id=g.id,k=key;
  await api('push_on',{p_id:id,p_key:k,p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_lang:LG});ls('wish-push',{...(ls('wish-push')||{}),[id]:1});await pushUI();
  const h=await ask1({action:'hello',id,key:k,endpoint:j.endpoint});if(h.status<300)toast('Notifications are on. We sent you a test one.');else tip("Notifications are on, but the test one didn't go through. Please turn them off and on again.")});
 $('recv').onclick=()=>busy($('recv'),async()=>{await api('receive',{p_id:g.id,p_key:key,p_on:!g.receiving});await load()});
-$('own').onclick=()=>{url(location.pathname);home()};$('cx').onclick=()=>$('dc').close();
+$('own').onclick=$('wb2').onclick=()=>make();$('wb1').onclick=()=>write('pouch');$('wb3').onclick=()=>$('top').scrollIntoView({behavior:'smooth'});$('nm').onclick=()=>{$('dn').close();make()};$('nx').onclick=()=>$('dn').close();$('cx').onclick=()=>$('dc').close();
 const img=s=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=j;i.src=s});
 const card=bt=>busy(bt,async()=>{await document.fonts.load('700 60px "Gowun Batang"').catch(()=>{});const[bg,sh,...p]=await Promise.all(['scene.jpg','sheep.png','g0.png','g1.png','g2.png'].map(n=>img('../img/'+n)));
  const c=el('canvas',{width:1080,height:1390}),x=c.getContext('2d'),k=1080/1280;x.fillStyle='#b01f2e';x.fillRect(0,0,1080,90);x.fillStyle='#fff6e6';x.textAlign='center';x.font='700 40px "Gowun Batang",serif';x.fillText('Happy New Year 2027',540,59);x.textAlign='left';x.translate(0,90);x.drawImage(bg,0,0,1080,1547*k);
@@ -344,8 +349,8 @@ const card=bt=>busy(bt,async()=>{await document.fonts.load('700 60px "Gowun Bata
  $('ci').src=$('cd').href=c.toDataURL('image/jpeg',.9);$('dc').showModal()});
 
 $('trial').hidden=LIVE;if(!LIVE){const y=new Date(Date.now()+324e5+864e5).getUTCFullYear();$('tm').append(el('option',{value:'',textContent:'Use today'}),...Array.from({length:12},(_,i)=>el('option',{value:i+1,textContent:`Pretend it is ${MN(i+1)} ${y}`})));$('tm').onchange=e=>{fake=e.target.value?new Date(+opens(y,+e.target.value)+36e5):null;if(g)draw()}}
-function route(){const id=new URLSearchParams(location.search).get('t');if(!id)return home();let k=(location.hash.match(/^#k-(\w+)$/)||[])[1];const l=ls('wish-mine')||[];
- if(k){try{history.replaceState(null,'','?t='+id)}catch{}api('get',{p_id:id}).then(r=>{if(r&&!l.some(o=>o.id==id))ls('wish-mine',[{id,key:k,title:r.title},...l])}).catch(()=>{})}else k=l.find(o=>o.id==id)?.key;enter(id,k||'')}
+function route(){const id=new URLSearchParams(location.search).get('t')||HOST;if(!id)return home();let k=(location.hash.match(/^#k-(\w+)$/)||[])[1];const l=ls('wish-mine')||[];
+ if(k){try{history.replaceState(null,'',id==HOST?location.pathname:'?t='+id)}catch{}api('get',{p_id:id}).then(r=>{if(r&&!l.some(o=>o.id==id))ls('wish-mine',[{id,key:k,title:r.title},...l])}).catch(()=>{})}else k=l.find(o=>o.id==id)?.key;enter(id,k||'')}
 addEventListener('popstate',route);route();setInterval(()=>{if(g&&!document.hidden)load().catch(()=>{})},30000);
 }
 </script></body></html>
