@@ -145,7 +145,7 @@ dialog{border:9px solid #faf0e0;border-radius:12px;outline:1.5px solid var(--gol
 <script src="config.js"></script><script defer src="qrcode.js"></script>
 <script>
 {
-const VER='20261231230215',IM='img/',SWP='sw.js',SWS='./';
+const VER='20261231231848',IM='img/',SWP='sw.js',SWS='./';
 const $=i=>document.getElementById(i),C=window.SOWON||{},LIVE=!!(C.url&&C.key),HOST=C.host||'';
 const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
 const ERR={closed:'지금은 편지를 받지 않아요.',full:'자리가 가득 찼어요.',busy:'잠시 사람이 몰렸어요. 1분 뒤에 다시 해 주세요.',past:'이미 지난 달이에요. 다른 달을 골라 주세요.',not_owner:'열쇠가 맞지 않아요. 열쇠 링크로 다시 들어와 주세요.',not_found:'없는 곳이에요. 링크를 확인해 주세요.'};
@@ -174,7 +174,13 @@ const L={cheer_count:a=>{const n=(ls('wish-cheer-n')||0)+(a.p_add?1:0);ls('wish-
  replies:a=>Object.values(L.db()).flatMap(x=>x.notes).filter(n=>a.p_receipts.includes(n.r)).map(n=>({id:n.id,m:n.m,k:n.k,reply:n.reply}))};
 async function api(f,a){if(!LIVE)return JSON.parse(JSON.stringify(L[f](a)??null));
  const h={'Content-Type':'application/json',apikey:C.key};if(C.key.startsWith('eyJ'))h.Authorization='Bearer '+C.key;
- const r=await fetch(C.url.replace(/\/$/,'')+'/rest/v1/rpc/wish_'+f,{method:'POST',headers:h,body:JSON.stringify(a)}),j=await r.json();if(!r.ok)E(j.message||'net');return j}
+ 
+ const rd=['get','read','replies'].includes(f);for(let n=0;;n++){const x=new AbortController(),t=setTimeout(()=>x.abort(),rd?9e3:25e3);let m='net';
+  try{const r=await fetch(C.url.replace(/\/$/,'')+'/rest/v1/rpc/wish_'+f,{method:'POST',headers:h,body:JSON.stringify(a),signal:x.signal}),j=await r.json();if(r.ok)return j;m=j.message||'net'}catch{}finally{clearTimeout(t)}
+  if(ERR[m]||!rd||n>1)E(m);await new Promise(z=>setTimeout(z,(n+1)*900+Math.random()*900))}}
+
+const keepG=r=>{if(LIVE&&r&&JSON.stringify(r).length<2e5)ls('wish-last',{...Object.fromEntries(Object.entries(ls('wish-last')||{}).slice(-4)),[r.id]:r});return r},
+lastG=id=>LIVE&&((ls('wish-last')||{})[id]||(id==HOST?{id,title:'유상석',year:2027,receiving:true,b:'',s:'',goals:[],items:[]}:null));let offG=false,failG=0;
 
 
 const SL=[[255,665],[870,640],[410,522],[805,505],[460,400],[850,384],[540,313],[765,282],[370,635],[940,647],[345,527],[930,514],[750,590],[520,465],[690,462],[320,657],[1005,630],[910,378],[400,413],[480,308],[820,292],[470,572],[690,578],[285,518],[990,495],[790,370],[580,190],[520,380],[200,675],[810,615],[730,362],[875,287],[594,404],[403,610],[467,495],[757,470],[534,582],[848,516],[710,256],[1048,628],[665,212],[583,311],[627,178],[439,295],[681,165],[345,396],[582,255],[969,375],[1091,629],[518,202],[724,163],[1046,492],[252,621],[562,460],[237,514],[396,293],[965,595]];SL.push(...SL.map(([x,y],i)=>[x+(i%2?5:-5),y+42]));const PW=n=>n<=32?90:n<=SL.length/2?60:44;
@@ -387,9 +393,9 @@ function draw(fresh){$('act').classList.remove('ld');sns();const em=g.receiving?
  const u=encodeURIComponent(link());
  const nx=Array.from({length:12},(_,i)=>i+1).filter(m=>!isOpen(m)),c0=nx[0];$('cal').hidden=!c0;if(c0){const d=`${g.year}${String(c0).padStart(2,'0')}01`;$('cal').href=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('소원 나무 편지 열어 보는 날')}&dates=${d}T090000/${d}T091500&ctz=Asia/Seoul&recur=RRULE:FREQ=MONTHLY;COUNT=${nx.length}&details=${u}`}
  if(key)letters().catch(fail);sent().catch(()=>{})}
-const RN=r=>r;async function load(){const id=g.id,r=RN(await api('get',{p_id:id}),key);if(!r)E('not_found');if(g&&g.id==id&&JSON.stringify(r)!=JSON.stringify(g)){g=r;draw()}}
+const RN=r=>r;async function load(){const id=g.id;let r;try{r=keepG(RN(await api('get',{p_id:id}),key));failG=0}catch(e){failG++;throw e}if(!r)E('not_found');if(offG){offG=false;if(g&&g.id==id)toast('다시 연결됐어요.')}if(g&&g.id==id&&JSON.stringify(r)!=JSON.stringify(g)){g=r;draw()}}
 let prev=null;$('gob').onclick=()=>{if(!prev)return;url(prev.id==HOST?location.pathname:'?t='+prev.id);enter(prev.id,prev.key)};
-async function enter(id,k=''){try{const r=RN(await api('get',{p_id:id}),k);if(!r)E('not_found');if(g&&g.id!=id)prev={id:g.id,key,name:g.title};g=r;key=k;notes=null;hush();{const w=ls('wish-known')||[];if(!k&&!w.includes(id))ls('wish-known',[id,...w].slice(0,200))}$('home').hidden=true;$('act').hidden=false;placeZ('mw');$('garden').hidden=false;$('garden').style.display='grid';draw();scrollTo(0,0);const a=$('garden');a.style.animation='none';a.offsetWidth;a.style.animation=''}catch(e){fail(e);home()}}
+async function enter(id,k=''){try{let r;try{r=await Promise.race([api('get',{p_id:id}),...(lastG(id)?[new Promise((_,x)=>setTimeout(()=>x(Error('net')),5e3))]:[])]);r=keepG(RN(r,k));offG=false}catch(e){r=ERR[e.message]?null:RN(lastG(id),k);if(!r)throw e;offG=true;setTimeout(()=>toast('지금은 연결이 약해요. 농장을 먼저 보여 드리고 곧 새 소식을 받아 올게요.'),600)}if(!r)E('not_found');if(g&&g.id!=id)prev={id:g.id,key,name:g.title};g=r;key=k;notes=null;hush();{const w=ls('wish-known')||[];if(!k&&!w.includes(id))ls('wish-known',[id,...w].slice(0,200))}$('home').hidden=true;$('act').hidden=false;placeZ('mw');$('garden').hidden=false;$('garden').style.display='grid';draw();scrollTo(0,0);const a=$('garden');a.style.animation='none';a.offsetWidth;a.style.animation=''}catch(e){fail(e);home()}}
 let boxs='';async function letters(force){notes=await api('read',{p_id:g.id,p_key:key});const wait=g.items.length-notes.length,sig=g.id+JSON.stringify(notes);
  $('obs').textContent=`열린 편지 ${notes.length}통, 기다리는 편지 ${wait}통`;if(!force&&sig==boxs)return;boxs=sig;const a=(f,o)=>api(f,{p_id:g.id,p_key:key,...o});
  $('box').replaceChildren(...notes.map(n=>{const r=el('div',{className:'row'}),q=el('button',{textContent:n.reply?'답장 고치기':'답장하기'}),x=el('button',{textContent:'지우기'});let sure=0;
@@ -421,7 +427,7 @@ for(const t of['커피 한 잔','밥 한 끼','함께 산책','고민 들어주�
 $('back').onclick=()=>step?go(step-1):$('dw').close();
 $('wf').onsubmit=e=>{e.preventDefault();if(step==1&&!$('body').value.trim())return toast('편지를 적어 주세요.');if(step<2)return go(step+1);
  busy($('next'),async()=>{const f=new FormData(e.target),r=await api('add',{p_id:g.id,p_carrier:f.get('k'),p_month:+f.get('m'),p_sender:$('sender').value.trim(),p_body:$('body').value.trim(),p_promise:$('promise').value.trim()});
- const s=ls('wish-sent')||{};ls('wish-sent',{...s,[g.id]:[...(s[g.id]||[]),r.receipt]});$('body').value=$('promise').value='';cnt();$('dw').close();hush();g=await api('get',{p_id:g.id});$('stage').scrollIntoView({block:'start'});draw(r.id);toast(f.get('k')=='sheep'?'양이 편지를 품고 눈밭으로 들어왔어요.':'복주머니를 나무에 달았어요.');if(!key){const id=g.id,m=+f.get('m'),mine=(ls('wish-mine')||[]).length;$('nt').textContent=`${g.title}님에게 잘 전했어요`;$('np').textContent=`${m}월이 되면 ${g.title}님이 읽을 수 있어요.${mine?'':' 이번에는 내 양 농장을 만들어 친구들의 인사를 받아 볼까요?'}`;$('nm').hidden=!!mine;$('nl').hidden=!mine;tr1=[r.receipt];setTimeout(()=>{if(g&&g.id==id&&!document.querySelector('dialog[open]'))$('dn').showModal()},4200)}})};
+ const s=ls('wish-sent')||{};ls('wish-sent',{...s,[g.id]:[...(s[g.id]||[]),r.receipt]});$('body').value=$('promise').value='';cnt();$('dw').close();hush();try{g=keepG(await api('get',{p_id:g.id}))}catch{g={...g,items:[...g.items,{id:r.id,k:f.get('k'),m:+f.get('m'),p:false,d:TD(),l:0}]}}$('stage').scrollIntoView({block:'start'});draw(r.id);toast(f.get('k')=='sheep'?'양이 편지를 품고 눈밭으로 들어왔어요.':'복주머니를 나무에 달았어요.');if(!key){const id=g.id,m=+f.get('m'),mine=(ls('wish-mine')||[]).length;$('nt').textContent=`${g.title}님에게 잘 전했어요`;$('np').textContent=`${m}월이 되면 ${g.title}님이 읽을 수 있어요.${mine?'':' 이번에는 내 양 농장을 만들어 친구들의 인사를 받아 볼까요?'}`;$('nm').hidden=!!mine;$('nl').hidden=!mine;tr1=[r.receipt];setTimeout(()=>{if(g&&g.id==id&&!document.querySelector('dialog[open]'))$('dn').showModal()},4200)}})};
 
 $('s1').onclick=e=>tell(e.currentTarget,recs(g.id),true,'보낸 편지에 내 농장을 알렸어요.');$('s0').onclick=e=>tell(e.currentTarget,recs(g.id),false,'보낸 편지에서 내 농장 이름을 뺐어요.');
 
@@ -535,7 +541,7 @@ function route(){const id=new URLSearchParams(location.search).get('t')||HOST;if
  if(k){try{history.replaceState(null,'',id==HOST?location.pathname:'?t='+id)}catch{}api('get',{p_id:id}).then(r=>{if(r&&!l.some(o=>o.id==id))ls('wish-mine',[{id,key:k,title:r.title},...l])}).catch(()=>{})}else k=l.find(o=>o.id==id)?.key;enter(id,k||'')}
 
 async function fresh(){if(!LIVE||document.hidden||document.querySelector('dialog[open]'))return;try{const r=await fetch(IM+'../ver.txt?'+Date.now(),{cache:'no-store'}),v=r.ok&&(await r.text()).trim();if(!v||v==VER||sessionStorage.getItem('sowon-ver')==v)return;await fetch(location.pathname+location.search,{cache:'reload'});if(document.querySelector('dialog[open]'))return;sessionStorage.setItem('sowon-ver',v);location.reload()}catch{}}
-$('ver').textContent=VER.length>11?`버전 ${+VER.slice(4,6)}월 ${+VER.slice(6,8)}일 ${VER.slice(8,10)}:${VER.slice(10,12)}`:'';fresh();setInterval(fresh,60000);document.addEventListener('visibilitychange',fresh);addEventListener('pageshow',e=>{if(e.persisted)fresh()});
-addEventListener('popstate',route);addEventListener('hashchange',()=>{if(/^#k-\w/.test(location.hash))route()});document.addEventListener('visibilitychange',()=>{if(g&&!document.hidden)load().catch(()=>{})});addEventListener('pageshow',e=>{if(e.persisted&&g)load().catch(()=>{})});route();setInterval(()=>{if(g&&!document.hidden)load().catch(()=>{})},30000);
+$('ver').textContent=VER.length>11?`버전 ${+VER.slice(4,6)}월 ${+VER.slice(6,8)}일 ${VER.slice(8,10)}:${VER.slice(10,12)}`:'';fresh();setInterval(fresh,15e4+Math.random()*6e4);document.addEventListener('visibilitychange',fresh);addEventListener('pageshow',e=>{if(e.persisted)fresh()});
+addEventListener('popstate',route);addEventListener('hashchange',()=>{if(/^#k-\w/.test(location.hash))route()});document.addEventListener('visibilitychange',()=>{if(g&&!document.hidden)load().catch(()=>{})});addEventListener('pageshow',e=>{if(e.persisted&&g)load().catch(()=>{})});route();(function again(){const n=g?g.items.length:0;setTimeout(async()=>{if(g&&!document.hidden)try{await load()}catch{}again()},(offG?12e3:n>300?12e4:n>80?6e4:4e4)*Math.min(5,1+failG)*(.8+Math.random()*.4))})();
 }
 </script></body></html>
