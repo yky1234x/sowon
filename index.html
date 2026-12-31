@@ -381,6 +381,9 @@ const card=bt=>busy(bt,async()=>{await document.fonts.load('700 60px "Gowun Bata
 $('trial').hidden=LIVE;if(!LIVE){const y=new Date(Date.now()+324e5+864e5).getUTCFullYear();$('tm').append(el('option',{value:'',textContent:'오늘 날짜로'}),...Array.from({length:12},(_,i)=>el('option',{value:i+1,textContent:`${y}년 ${i+1}월로 가정`})));$('tm').onchange=e=>{fake=e.target.value?new Date(+opens(y,+e.target.value)+36e5):null;if(g)draw()}}
 function route(){const id=new URLSearchParams(location.search).get('t')||HOST;if(!id)return home();if(!g)$('act').classList.add('ld');let k=(location.hash.match(/^#k-(\w+)$/)||[])[1];const l=ls('wish-mine')||[];
  if(k){try{history.replaceState(null,'',id==HOST?location.pathname:'?t='+id)}catch{}api('get',{p_id:id}).then(r=>{if(r&&!l.some(o=>o.id==id))ls('wish-mine',[{id,key:k,title:r.title},...l])}).catch(()=>{})}else k=l.find(o=>o.id==id)?.key;enter(id,k||'')}
+/* 새 버전이 나오면 스스로 새 화면으로 바뀐다. 글을 쓰는 중이면 기다린다 */
+const VER='20261231201641';async function fresh(){if(!LIVE||document.hidden||document.querySelector('dialog[open]'))return;try{const r=await fetch(IM+'../ver.txt?'+Date.now(),{cache:'no-store'}),v=r.ok&&(await r.text()).trim();if(!v||v==VER||sessionStorage.getItem('sowon-ver')==v)return;await fetch(location.pathname+location.search,{cache:'reload'});if(document.querySelector('dialog[open]'))return;sessionStorage.setItem('sowon-ver',v);location.reload()}catch{}}
+fresh();setInterval(fresh,120000);document.addEventListener('visibilitychange',fresh);addEventListener('pageshow',e=>{if(e.persisted)fresh()});
 addEventListener('popstate',route);addEventListener('hashchange',()=>{if(/^#k-\w/.test(location.hash))route()});/* 다시 돌아오면 바로 새 내용을 받는다 */document.addEventListener('visibilitychange',()=>{if(g&&!document.hidden)load().catch(()=>{})});addEventListener('pageshow',e=>{if(e.persisted&&g)load().catch(()=>{})});route();setInterval(()=>{if(g&&!document.hidden)load().catch(()=>{})},30000);
 }
 </script></body></html>
