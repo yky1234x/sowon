@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="img/icon-192.png"><link rel="icon" href="img/icon-192.png"><meta name="theme-color" content="#b01f2e">
 <link rel="alternate" hreflang="ko" href="https://yky1234x.github.io/sowon/"><link rel="alternate" hreflang="en" href="https://yky1234x.github.io/sowon/en/">
-<meta property="og:type" content="website"><meta property="og:title" content="새해 소원 나무와 양 목장">
-<meta property="og:description" content="2027 정미년 붉은 양의 해, 행복하고 건강하소서. 복주머니를 달거나 양에게 편지를 맡겨 주세요.">
-<meta property="og:image" content="https://yky1234x.github.io/sowon/og.jpg?v=3"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="아이디어컨설턴트 유상석이 보내 드리는 새해 인사"><meta property="og:site_name" content="아이디어컨설팅연구소 유상석">
+<meta property="og:description" content="2027년 붉은 양의 해, 행복하고 건강하세요. 앱 설치나 로그인 없이 바로 열립니다.">
+<meta property="og:image" content="https://yky1234x.github.io/sowon/og-host.jpg?v=1"><meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fdeee9;--card:#fffaf7;--ink:#3b1a28;--soft:#75505f;--red:#b01f2e;--line:#e6c5bd;--h:"Gowun Batang","Nanum Myeongjo",AppleMyungjo,Batang,serif}
@@ -242,15 +242,15 @@ async function tap(i,b){if(held==b)return hush();held=b;const hq=herd.get(i.id);
 let ac=null,bufs=[],out,mute=!ls('wish-sound'),baaAt=0;const sb=$('mv');
 const label=()=>{const on=ac&&!mute;sb.textContent=on?'소리 끄기':'소리 켜기';sb.setAttribute('aria-pressed',!!on)};
 async function wake(){if(ac){if(ac.state!='running')ac.resume().catch(()=>{});return}
- const A=window.AudioContext||window.webkitAudioContext;if(!A)return sb.remove();ac=new A();ac.resume().catch(()=>{});out=ac.createGain();out.gain.value=mute?0:.36;out.connect(ac.destination);label();/*BGM*/fetch('snd/bgm.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((y,x)=>ac.decodeAudioData(b,y,x))).then(b=>{const a=ac.createBufferSource(),v=ac.createGain();a.buffer=b;a.loop=true;a.loopStart=.7;a.loopEnd=.7+39.68;v.gain.setValueAtTime(0,ac.currentTime);v.gain.linearRampToValueAtTime(.34,ac.currentTime+2.5);a.connect(v);v.connect(out);a.start()}).catch(()=>{});document.addEventListener('visibilitychange',()=>document.hidden?ac.suspend():ac.resume());/*/BGM*/
+ const A=window.AudioContext||window.webkitAudioContext;if(!A)return sb.remove();try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}ac=new A();ac.resume().catch(()=>{});out=ac.createGain();out.gain.value=mute?0:.25;{const c=ac.createDynamicsCompressor();c.threshold.value=-12;c.ratio.value=8;c.attack.value=.004;c.release.value=.2;out.connect(c);c.connect(ac.destination)};label();/*BGM*/fetch('snd/bgm.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((y,x)=>ac.decodeAudioData(b,y,x))).then(b=>{const a=ac.createBufferSource(),v=ac.createGain();a.buffer=b;a.loop=true;a.loopStart=.7;a.loopEnd=.7+39.68;v.gain.setValueAtTime(0,ac.currentTime);v.gain.linearRampToValueAtTime(.34,ac.currentTime+2.5);a.connect(v);v.connect(out);a.start()}).catch(()=>{});document.addEventListener('visibilitychange',()=>document.hidden?ac.suspend():ac.resume());/*/BGM*/
  const n=ac.sampleRate*1.4|0,ir=ac.createBuffer(2,n,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3.5}
  const cv=ac.createConvolver(),wet=ac.createGain();cv.buffer=ir;wet.gain.value=.22;out.wet=cv;cv.connect(wet);wet.connect(out);
  bufs=(await Promise.all([1,2,3].map(i=>fetch(`snd/${i}.mp3`).then(r=>r.arrayBuffer()).then(b=>new Promise((y,x)=>ac.decodeAudioData(b,y,x))).catch(()=>null)))).filter(Boolean);baaAt=performance.now()+900}
 function baa(q){const k=size(q.y);if(ac&&!mute&&bufs.length){const v=q.voice??=[Math.random()*bufs.length|0,R(.92,1.1)],a=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();a.buffer=bufs[v[0]%bufs.length];a.playbackRate.value=v[1]*R(.97,1.03)*(1.12-.1*Math.min(k,1.3));
   f.type='lowpass';f.frequency.value=1700+3000*Math.min(1,k);{const pk=.55+.75*Math.min(1,k),n=ac.currentTime;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(pk,n+.14)};a.connect(f);f.connect(g);let o=g;if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=Math.max(-.7,Math.min(.7,(q.x-640)/700));g.connect(p);o=p}o.connect(out);o.connect(out.wet);a.start()}
  if(held==q.b)return;const m=el('i',{className:'baa',textContent:'메에~'});m.style.left=q.x/12.8+'%';m.style.top=(q.y-215*k)/15.47+'%';m.style.fontSize=11+7*Math.min(1,k)+'px';m.setAttribute('aria-hidden','true');$('stage').append(m);setTimeout(()=>m.remove(),1900)}
-function flock(t){if(!ac||mute||!bufs.length||document.hidden||t<baaAt)return;const c=[...herd.values()].filter(q=>!q.st);if(!c.length)return;baa(c[Math.random()*c.length|0]);baaAt=t+(Math.random()<.12?R(1200,2200):R(6000,12000))}
-sb.onclick=e=>{e.stopPropagation();const was=ac&&!mute;mute=!!was;ls('wish-sound',!mute);if(!mute)wake();if(ac){out.gain.setTargetAtTime(mute?0:.36,ac.currentTime,.08);baaAt=performance.now()+500}label()};
+function flock(t){if(!ac||mute||!bufs.length||document.hidden||t<baaAt)return;const c=[...herd.values()].filter(q=>!q.st);if(!c.length)return;{const n=c.sort((a,b)=>b.y-a.y);baa(n[Math.random()<.6?0:Math.random()*n.length|0])}baaAt=t+(Math.random()<.12?R(1200,2200):R(6000,12000))}
+sb.onclick=e=>{e.stopPropagation();const was=ac&&!mute;mute=!!was;ls('wish-sound',!mute);if(!mute)wake();if(ac){out.gain.setTargetAtTime(mute?0:.25,ac.currentTime,.08);baaAt=performance.now()+400}label();if(!mute)toast('소리를 켰어요. 양을 누르면 바로 울어요.'+(IOS?' 안 들리면 휴대폰의 무음 모드와 음량을 확인해 주세요.':' 안 들리면 기기 음량을 확인해 주세요.'))};
 addEventListener('click',e=>{if(!mute&&!sb.contains(e.target))wake()},true);
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend().catch(()=>{}):ac.resume().catch(()=>{})});label();
 /* 눈: 살짝, 멀고 가까운 세 겹 */
@@ -263,7 +263,7 @@ const DEMO=['pouch','pouch','sheep','pouch','pouch','sheep','pouch','pouch','pou
 
 /* 화면 */
 let g=null,key='',notes=null;
-const base=()=>location.origin+location.pathname,link=()=>g?(g.id==HOST?base():base()+'?t='+g.id):base(),url=u=>{if(LIVE)try{history.pushState(null,'',u)}catch{}};
+const base=()=>location.origin+location.pathname,link=()=>g?(g.id==HOST?base()+(C.from?'?from='+C.from:''):base()+(LIVE?'f/':'')+'?t='+g.id):base(),own=()=>g.id==HOST?base():base()+'?t='+g.id,url=u=>{if(LIVE)try{history.pushState(null,'',u)}catch{}};
 function bar(h){if(h)$('who').hidden=$('more').hidden=true;$('open').hidden=!h;$('ap').hidden=$('as').hidden=h||!!(g&&!g.receiving)}
 function home(){$('gob').hidden=true;$('act').classList.remove('ld');$('home').before($('top'));$('by').textContent='아이디어컨설턴트 유상석 드림';setTimeout(sns);$('act').hidden=false;bar(true);g=null;key='';hush();$('garden').hidden=true;$('garden').style.display='none';$('home').hidden=false;placeZ('minebox');scene(DEMO);
  const l=ls('wish-mine')||[];$('minebox').hidden=!l.length;$('mine').replaceChildren(...l.map(o=>el('button',{type:'button',textContent:`${o.title}님의 나무와 목장`,onclick(){url('?t='+o.id);enter(o.id,o.key)}})));scrollTo(0,0)}
@@ -320,7 +320,7 @@ $('wf').onsubmit=e=>{e.preventDefault();if(step==1&&!$('body').value.trim())retu
 /* 공유 */
 const copy=async(s,m)=>{try{await navigator.clipboard.writeText(s);toast(m)}catch{toast('복사가 막혀 있어요. 주소창의 링크를 복사해 주세요.')}};
 /* 열쇠 보관: 나중에 찾을 말과 마지막으로 고른 보관 방법을 남긴다 */
-const KL=()=>link()+'#k-'+key,KT=()=>`[양 농장 열쇠] ${g.title}님의 2027년 양 농장\n나만 보는 주인용 링크예요. 나중에 '양 농장 열쇠'로 검색하면 찾을 수 있어요.`,KW=()=>{const w=(ls('wish-kept')||{})[g.id];$('kw').hidden=!w;if(w)$('kw').textContent=`마지막으로 고른 보관 방법: ${w[0]} (${w[1]})`},kept=w=>{ls('wish-kept',{...(ls('wish-kept')||{}),[g.id]:[w,new Date().toLocaleDateString('ko-KR',{month:'long',day:'numeric'})]});KW()};
+const KL=()=>own()+'#k-'+key,KT=()=>`[양 농장 열쇠] ${g.title}님의 2027년 양 농장\n나만 보는 주인용 링크예요. 나중에 '양 농장 열쇠'로 검색하면 찾을 수 있어요.`,KW=()=>{const w=(ls('wish-kept')||{})[g.id];$('kw').hidden=!w;if(w)$('kw').textContent=`마지막으로 고른 보관 방법: ${w[0]} (${w[1]})`},kept=w=>{ls('wish-kept',{...(ls('wish-kept')||{}),[g.id]:[w,new Date().toLocaleDateString('ko-KR',{month:'long',day:'numeric'})]});KW()};
 $('ck').onclick=()=>{copy(KL(),'열쇠 링크를 복사했어요. 메모장이나 나와의 채팅에 붙여 넣어 주세요.');kept('링크 복사')};
 $('k1').onclick=async()=>{if(MOB&&navigator.share)try{await navigator.share({text:KT(),url:KL()});return kept('카톡이나 메시지')}catch(e){if(e.name=='AbortError')return}copy(KT()+'\n'+KL(),'복사했어요. 카카오톡 나와의 채팅에 붙여 넣어 주세요.');kept('카톡 나와의 채팅')};
 $('k2').onclick=()=>{location.href='mailto:?subject='+encodeURIComponent('양 농장 열쇠 (2027년, 지우지 마세요)')+'&body='+encodeURIComponent(KT()+'\n\n'+KL());kept('내 메일')};
@@ -334,7 +334,7 @@ function zopen(i){zk=i;const z=ZO[i],h=(t,x)=>[el('h3',{textContent:t}),el('p',{
 $('zg').append(...ZO.map((z,i)=>el('button',{type:'button',onclick:()=>zopen(i)},el('img',{src:`img/z-${z[0]}.png`,alt:'',loading:'lazy'}),z[1]+'띠')));
 $('zx').onclick=()=>$('zd').close();$('zs').onclick=async()=>{const z=ZO[zk],t=`2027년 ${z[1]}띠 운세\n${z[2]}\n\n${z[7]}\n\n다른 띠도 보기`;if(MOB&&navigator.share)try{return await navigator.share({text:t,url:link()})}catch(e){if(e.name=='AbortError')return}copy(t+'\n'+link(),'운세와 링크를 복사했어요. 대화방에 붙여 넣어 주세요.')};/*/ZOD*/
 /* 공유 버튼: 누르면 바로 해당 앱·서비스로 */
-const TX=()=>g?`${NM()}님의 2027년 양 농장`:'새해 소원 나무와 양 목장',MS=()=>g?`${TX()}이 열렸어요. 복주머니나 양으로 새해 인사를 남겨 주세요.`:'2027 붉은 양의 해, 새해 편지를 주고받는 소원 나무에 놀러 오세요.';
+const TX=()=>g?`${NM()}님의 2027년 양 농장`:'새해 소원 나무와 양 목장',MS=()=>g?(key?`${NM()}입니다. 새해 인사를 담은 양 농장을 보내 드려요. 복주머니나 양으로 답장을 남겨 주세요. 앱 설치나 로그인 없이 바로 열립니다.`:`${NM()}님의 새해 인사 페이지예요. 복주머니나 양으로 새해 인사를 남길 수 있어요. 앱 설치나 로그인 없이 바로 열립니다.`):'2027 붉은 양의 해, 새해 편지를 주고받는 소원 나무에 놀러 오세요.';
 const MOB=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform)),IOS=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));
 async function kakao(){if(MOB&&navigator.share)try{return await navigator.share({title:TX(),text:MS(),url:link()})}catch(e){if(e.name=='AbortError')return}copy(MS()+'\n'+link(),'링크를 복사했어요. 카카오톡 대화방에 붙여 넣어 주세요.')}
 /* 인스타그램·틱톡: 웹 주소로 글을 올리는 기능이 없어, 세로 영상을 앱으로 넘기고 글과 링크는 복사해 준다 */
@@ -382,7 +382,7 @@ $('trial').hidden=LIVE;if(!LIVE){const y=new Date(Date.now()+324e5+864e5).getUTC
 function route(){const id=new URLSearchParams(location.search).get('t')||HOST;if(!id)return home();if(!g)$('act').classList.add('ld');let k=(location.hash.match(/^#k-(\w+)$/)||[])[1];const l=ls('wish-mine')||[];
  if(k){try{history.replaceState(null,'',id==HOST?location.pathname:'?t='+id)}catch{}api('get',{p_id:id}).then(r=>{if(r&&!l.some(o=>o.id==id))ls('wish-mine',[{id,key:k,title:r.title},...l])}).catch(()=>{})}else k=l.find(o=>o.id==id)?.key;enter(id,k||'')}
 /* 새 버전이 나오면 스스로 새 화면으로 바뀐다. 글을 쓰는 중이면 기다린다 */
-const VER='20261231202051';async function fresh(){if(!LIVE||document.hidden||document.querySelector('dialog[open]'))return;try{const r=await fetch(IM+'../ver.txt?'+Date.now(),{cache:'no-store'}),v=r.ok&&(await r.text()).trim();if(!v||v==VER||sessionStorage.getItem('sowon-ver')==v)return;await fetch(location.pathname+location.search,{cache:'reload'});if(document.querySelector('dialog[open]'))return;sessionStorage.setItem('sowon-ver',v);location.reload()}catch{}}
+const VER='20261231203159';async function fresh(){if(!LIVE||document.hidden||document.querySelector('dialog[open]'))return;try{const r=await fetch(IM+'../ver.txt?'+Date.now(),{cache:'no-store'}),v=r.ok&&(await r.text()).trim();if(!v||v==VER||sessionStorage.getItem('sowon-ver')==v)return;await fetch(location.pathname+location.search,{cache:'reload'});if(document.querySelector('dialog[open]'))return;sessionStorage.setItem('sowon-ver',v);location.reload()}catch{}}
 $('ver').textContent=VER.length>11?`버전 ${+VER.slice(4,6)}월 ${+VER.slice(6,8)}일 ${VER.slice(8,10)}:${VER.slice(10,12)}`:'';fresh();setInterval(fresh,60000);document.addEventListener('visibilitychange',fresh);addEventListener('pageshow',e=>{if(e.persisted)fresh()});
 addEventListener('popstate',route);addEventListener('hashchange',()=>{if(/^#k-\w/.test(location.hash))route()});/* 다시 돌아오면 바로 새 내용을 받는다 */document.addEventListener('visibilitychange',()=>{if(g&&!document.hidden)load().catch(()=>{})});addEventListener('pageshow',e=>{if(e.persisted&&g)load().catch(()=>{})});route();setInterval(()=>{if(g&&!document.hidden)load().catch(()=>{})},30000);
 }

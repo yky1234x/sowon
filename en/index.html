@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="../img/icon-g192.png"><link rel="icon" href="../img/icon-g192.png"><meta name="theme-color" content="#b01f2e">
 <link rel="alternate" hreflang="ko" href="https://yky1234x.github.io/sowon/"><link rel="alternate" hreflang="en" href="https://yky1234x.github.io/sowon/en/">
-<meta property="og:type" content="website"><meta property="og:title" content="New Year Wishing Tree">
-<meta property="og:description" content="Happy New Year 2027. Hang a wish on the tree or send a sheep with your letter.">
-<meta property="og:image" content="https://yky1234x.github.io/sowon/en/og.jpg?v=2"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="New Year wishes from Yoo Sangseok, Idea Consultant"><meta property="og:site_name" content="Idea Consulting Lab, Yoo Sangseok">
+<meta property="og:description" content="Happy New Year 2027. Opens right away, with no app or sign-in needed.">
+<meta property="og:image" content="https://yky1234x.github.io/sowon/en/og-host.jpg?v=1"><meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fdeee9;--card:#fffaf7;--ink:#3b1a28;--soft:#75505f;--red:#b01f2e;--line:#e6c5bd;--h:"Gowun Batang","Nanum Myeongjo",AppleMyungjo,Batang,serif}
@@ -238,15 +238,15 @@ async function tap(i,b){if(held==b)return hush();held=b;const hq=herd.get(i.id);
 let ac=null,bufs=[],out,mute=!ls('wish-sound'),baaAt=0;const sb=$('mv');
 const label=()=>{const on=ac&&!mute;sb.textContent=on?'Sound off':'Sound on';sb.setAttribute('aria-pressed',!!on)};
 async function wake(){if(ac){if(ac.state!='running')ac.resume().catch(()=>{});return}
- const A=window.AudioContext||window.webkitAudioContext;if(!A)return sb.remove();ac=new A();ac.resume().catch(()=>{});out=ac.createGain();out.gain.value=mute?0:.36;out.connect(ac.destination);label();fetch('../snd/bgm.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((y,x)=>ac.decodeAudioData(b,y,x))).then(b=>{const a=ac.createBufferSource(),v=ac.createGain();a.buffer=b;a.loop=true;a.loopStart=.7;a.loopEnd=.7+39.68;v.gain.setValueAtTime(0,ac.currentTime);v.gain.linearRampToValueAtTime(.34,ac.currentTime+2.5);a.connect(v);v.connect(out);a.start()}).catch(()=>{});document.addEventListener('visibilitychange',()=>document.hidden?ac.suspend():ac.resume());
+ const A=window.AudioContext||window.webkitAudioContext;if(!A)return sb.remove();try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}ac=new A();ac.resume().catch(()=>{});out=ac.createGain();out.gain.value=mute?0:.25;{const c=ac.createDynamicsCompressor();c.threshold.value=-12;c.ratio.value=8;c.attack.value=.004;c.release.value=.2;out.connect(c);c.connect(ac.destination)};label();fetch('../snd/bgm.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((y,x)=>ac.decodeAudioData(b,y,x))).then(b=>{const a=ac.createBufferSource(),v=ac.createGain();a.buffer=b;a.loop=true;a.loopStart=.7;a.loopEnd=.7+39.68;v.gain.setValueAtTime(0,ac.currentTime);v.gain.linearRampToValueAtTime(.34,ac.currentTime+2.5);a.connect(v);v.connect(out);a.start()}).catch(()=>{});document.addEventListener('visibilitychange',()=>document.hidden?ac.suspend():ac.resume());
  const n=ac.sampleRate*1.4|0,ir=ac.createBuffer(2,n,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3.5}
  const cv=ac.createConvolver(),wet=ac.createGain();cv.buffer=ir;wet.gain.value=.22;out.wet=cv;cv.connect(wet);wet.connect(out);
  bufs=(await Promise.all([1,2,3].map(i=>fetch(`../snd/${i}.mp3`).then(r=>r.arrayBuffer()).then(b=>new Promise((y,x)=>ac.decodeAudioData(b,y,x))).catch(()=>null)))).filter(Boolean);baaAt=performance.now()+900}
 function baa(q){const k=size(q.y);if(ac&&!mute&&bufs.length){const v=q.voice??=[Math.random()*bufs.length|0,R(.92,1.1)],a=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();a.buffer=bufs[v[0]%bufs.length];a.playbackRate.value=v[1]*R(.97,1.03)*(1.12-.1*Math.min(k,1.3));
   f.type='lowpass';f.frequency.value=1700+3000*Math.min(1,k);{const pk=.55+.75*Math.min(1,k),n=ac.currentTime;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(pk,n+.14)};a.connect(f);f.connect(g);let o=g;if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=Math.max(-.7,Math.min(.7,(q.x-640)/700));g.connect(p);o=p}o.connect(out);o.connect(out.wet);a.start()}
  if(held==q.b)return;const m=el('i',{className:'baa',textContent:'baa~'});m.style.left=q.x/12.8+'%';m.style.top=(q.y-215*k)/15.47+'%';m.style.fontSize=11+7*Math.min(1,k)+'px';m.setAttribute('aria-hidden','true');$('stage').append(m);setTimeout(()=>m.remove(),1900)}
-function flock(t){if(!ac||mute||!bufs.length||document.hidden||t<baaAt)return;const c=[...herd.values()].filter(q=>!q.st);if(!c.length)return;baa(c[Math.random()*c.length|0]);baaAt=t+(Math.random()<.12?R(1200,2200):R(6000,12000))}
-sb.onclick=e=>{e.stopPropagation();const was=ac&&!mute;mute=!!was;ls('wish-sound',!mute);if(!mute)wake();if(ac){out.gain.setTargetAtTime(mute?0:.36,ac.currentTime,.08);baaAt=performance.now()+500}label()};
+function flock(t){if(!ac||mute||!bufs.length||document.hidden||t<baaAt)return;const c=[...herd.values()].filter(q=>!q.st);if(!c.length)return;{const n=c.sort((a,b)=>b.y-a.y);baa(n[Math.random()<.6?0:Math.random()*n.length|0])}baaAt=t+(Math.random()<.12?R(1200,2200):R(6000,12000))}
+sb.onclick=e=>{e.stopPropagation();const was=ac&&!mute;mute=!!was;ls('wish-sound',!mute);if(!mute)wake();if(ac){out.gain.setTargetAtTime(mute?0:.25,ac.currentTime,.08);baaAt=performance.now()+400}label();if(!mute)toast('Sound is on. Tap a sheep to hear it.'+(IOS?' If it is quiet, check silent mode and volume.':' If it is quiet, check your volume.'))};
 addEventListener('click',e=>{if(!mute&&!sb.contains(e.target))wake()},true);
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend().catch(()=>{}):ac.resume().catch(()=>{})});label();
 
@@ -259,7 +259,7 @@ const DEMO=['pouch','pouch','sheep','pouch','pouch','sheep','pouch','pouch','pou
 
 
 let g=null,key='',notes=null;
-const base=()=>location.origin+location.pathname,link=()=>g?(g.id==HOST?base():base()+'?t='+g.id):base(),url=u=>{if(LIVE)try{history.pushState(null,'',u)}catch{}};
+const base=()=>location.origin+location.pathname,link=()=>g?(g.id==HOST?base()+(C.from?'?from='+C.from:''):base()+(LIVE?'f/':'')+'?t='+g.id):base(),own=()=>g.id==HOST?base():base()+'?t='+g.id,url=u=>{if(LIVE)try{history.pushState(null,'',u)}catch{}};
 function bar(h){if(h)$('who').hidden=$('more').hidden=true;$('open').hidden=!h;$('ap').hidden=$('as').hidden=h||!!(g&&!g.receiving)}
 function home(){$('gob').hidden=true;$('act').classList.remove('ld');$('home').before($('top'));$('by').textContent='From Yoo Sangseok, Idea Consultant';setTimeout(sns);$('act').hidden=false;bar(true);g=null;key='';hush();$('garden').hidden=true;$('garden').style.display='none';$('home').hidden=false;scene(DEMO);
  const l=ls('wish-mine')||[];$('minebox').hidden=!l.length;$('mine').replaceChildren(...l.map(o=>el('button',{type:'button',textContent:`${o.title}'s tree and meadow`,onclick(){url('?t='+o.id);enter(o.id,o.key)}})));scrollTo(0,0)}
@@ -316,7 +316,7 @@ $('wf').onsubmit=e=>{e.preventDefault();if(step==1&&!$('body').value.trim())retu
 
 const copy=async(s,m)=>{try{await navigator.clipboard.writeText(s);toast(m)}catch{toast('Copying is blocked. Please copy the link from the address bar.')}};
 
-const KL=()=>link()+'#k-'+key,KT=()=>`[Sheep farm key] ${g.title}'s 2027 sheep farm\nThis is my private owner link. Search for "Sheep farm key" to find it later.`,KW=()=>{const w=(ls('wish-kept')||{})[g.id];$('kw').hidden=!w;if(w)$('kw').textContent=`Last saved to: ${w[0]} (${w[1]})`},kept=w=>{ls('wish-kept',{...(ls('wish-kept')||{}),[g.id]:[w,new Date().toLocaleDateString('en-US',{month:'long',day:'numeric'})]});KW()};
+const KL=()=>own()+'#k-'+key,KT=()=>`[Sheep farm key] ${g.title}'s 2027 sheep farm\nThis is my private owner link. Search for "Sheep farm key" to find it later.`,KW=()=>{const w=(ls('wish-kept')||{})[g.id];$('kw').hidden=!w;if(w)$('kw').textContent=`Last saved to: ${w[0]} (${w[1]})`},kept=w=>{ls('wish-kept',{...(ls('wish-kept')||{}),[g.id]:[w,new Date().toLocaleDateString('en-US',{month:'long',day:'numeric'})]});KW()};
 $('ck').onclick=()=>{copy(KL(),'Key link copied. Paste it into your notes.');kept('Copied link')};
 $('k1').onclick=async()=>{if(MOB&&navigator.share)try{await navigator.share({text:KT(),url:KL()});return kept('Message')}catch(e){if(e.name=='AbortError')return}copy(KT()+'\n'+KL(),'Copied. Paste it into a chat with yourself.');kept('Message')};
 $('k2').onclick=()=>{location.href='mailto:?subject='+encodeURIComponent('Sheep farm key (2027, keep this)')+'&body='+encodeURIComponent(KT()+'\n\n'+KL());kept('Email')};
@@ -324,7 +324,7 @@ $('k3').onclick=ev=>busy(ev.currentTarget,async()=>{await document.fonts.ready;c
  q.addData(KL());q.make();const n=q.getModuleCount(),w=Math.floor(620/n),o=(900-w*n)/2|0;x.fillStyle='#fff';x.fillRect(o-20,290,w*n+40,w*n+40);x.fillStyle='#2b1118';for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))x.fillRect(o+j*w,310+i*w,w,w);
  x.fillStyle='#4a1f2b';x.font='34px "Gowun Dodum",sans-serif';x.fillText('Scan with another phone to open your letters.',450,1050,780);x.fillText('Keep it to yourself.',450,1100);$('ci').src=$('cd').href=c.toDataURL('image/jpeg',.92);$('cd').download='sheep-farm-key.jpg';$('dc').querySelector('small').textContent='Press and hold the picture or tap Save to keep it in your photos. It opens your letters, so do not send it to anyone.';$('dc').showModal();kept('Photo')});
 
-const TX=()=>g?`${g.title}'s Wishing Tree`:'New Year Wishing Tree',MS=()=>g?`Leave a New Year letter at ${TX()}.`:'Happy New Year 2027! Come and trade New Year letters at the wishing tree.';
+const TX=()=>g?`${g.title}'s Wishing Tree`:'New Year Wishing Tree',MS=()=>g?(key?`Happy New Year from ${NM()}! Please leave me a wish or send a sheep. No app or sign-in needed.`:`New Year page by ${NM()}. Leave a wish or send a sheep. No app or sign-in needed.`):'Happy New Year 2027! Come and trade New Year letters at the wishing tree.';
 const MOB=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform)),IOS=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));
 async function kakao(){if(MOB&&navigator.share)try{return await navigator.share({title:TX(),text:MS(),url:link()})}catch(e){if(e.name=='AbortError')return}copy(MS()+'\n'+link(),'Link copied. Paste it into a chat.')}
 
@@ -372,7 +372,7 @@ $('trial').hidden=LIVE;if(!LIVE){const y=new Date(Date.now()+324e5+864e5).getUTC
 function route(){const id=new URLSearchParams(location.search).get('t')||HOST;if(!id)return home();if(!g)$('act').classList.add('ld');let k=(location.hash.match(/^#k-(\w+)$/)||[])[1];const l=ls('wish-mine')||[];
  if(k){try{history.replaceState(null,'',id==HOST?location.pathname:'?t='+id)}catch{}api('get',{p_id:id}).then(r=>{if(r&&!l.some(o=>o.id==id))ls('wish-mine',[{id,key:k,title:r.title},...l])}).catch(()=>{})}else k=l.find(o=>o.id==id)?.key;enter(id,k||'')}
 
-const VER='20261231202051';async function fresh(){if(!LIVE||document.hidden||document.querySelector('dialog[open]'))return;try{const r=await fetch(IM+'../ver.txt?'+Date.now(),{cache:'no-store'}),v=r.ok&&(await r.text()).trim();if(!v||v==VER||sessionStorage.getItem('sowon-ver')==v)return;await fetch(location.pathname+location.search,{cache:'reload'});if(document.querySelector('dialog[open]'))return;sessionStorage.setItem('sowon-ver',v);location.reload()}catch{}}
+const VER='20261231203159';async function fresh(){if(!LIVE||document.hidden||document.querySelector('dialog[open]'))return;try{const r=await fetch(IM+'../ver.txt?'+Date.now(),{cache:'no-store'}),v=r.ok&&(await r.text()).trim();if(!v||v==VER||sessionStorage.getItem('sowon-ver')==v)return;await fetch(location.pathname+location.search,{cache:'reload'});if(document.querySelector('dialog[open]'))return;sessionStorage.setItem('sowon-ver',v);location.reload()}catch{}}
 $('ver').textContent=VER.length>11?`Version ${VER.slice(4,6)}/${VER.slice(6,8)} ${VER.slice(8,10)}:${VER.slice(10,12)}`:'';fresh();setInterval(fresh,60000);document.addEventListener('visibilitychange',fresh);addEventListener('pageshow',e=>{if(e.persisted)fresh()});
 addEventListener('popstate',route);addEventListener('hashchange',()=>{if(/^#k-\w/.test(location.hash))route()});document.addEventListener('visibilitychange',()=>{if(g&&!document.hidden)load().catch(()=>{})});addEventListener('pageshow',e=>{if(e.persisted&&g)load().catch(()=>{})});route();setInterval(()=>{if(g&&!document.hidden)load().catch(()=>{})},30000);
 }
