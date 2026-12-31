@@ -1,0 +1,20 @@
+Copyright (c) 2026 아이디어컨설팅연구소 (Idea Consulting Lab). All rights reserved.
+
+[한국어]
+이 저장소의 코드, 그림, 글, 소리와 영상은 공개 라이선스로 배포하는 것이 아닙니다.
+아이디어컨설팅연구소의 사전 서면 동의 없이 복제, 수정, 재배포, 상업적 이용을 할 수 없습니다.
+페이지를 열어 보고 이용하는 것과 링크를 공유하는 것은 자유입니다.
+동의 요청: 페이지 아래의 '특별한 양 신청·의견 보내기'로 보내 주세요.
+
+[English]
+Nothing in this repository is offered under an open license.
+You may not copy, modify, redistribute or use the code, images, text, sound or video commercially
+without prior written permission from Idea Consulting Lab.
+You are free to open and use the page and to share its link.
+
+[제3자 저작물 / Third-party material]
+아래 항목은 각 권리자의 조건을 따르며 위 제한이 적용되지 않습니다.
+- qrcode.js: Copyright (c) 2009 Kazuhiko Arase, MIT License
+- 웹 글꼴: 각 글꼴의 라이선스
+- GitHub 이용약관이 이용자에게 허용하는 범위(이 사이트에서 보기와 포크)
+- 아이디어 원안: 디자인GPT
